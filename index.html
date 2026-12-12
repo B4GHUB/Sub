@@ -11,15 +11,15 @@
   <script id="qr-lib" src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js';s.onload=function(){window.dispatchEvent(new Event('qr-ready'));};document.head.appendChild(s);" defer></script>
   <style>
     body{font-family:'Vazirmatn',system-ui,sans-serif;margin:0;min-height:100vh;overflow-x:hidden}
-    .bg-d{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.22),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(139,92,246,.17),transparent 60%),radial-gradient(45rem 30rem at 50% 105%,rgba(16,185,129,.12),transparent 60%),#030712;color:#f1f5f9}
+    .bg-d{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.22),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(139,92,246,.18),transparent 60%),radial-gradient(45rem 30rem at 50% 105%,rgba(16,185,129,.14),transparent 60%),#030712;color:#f1f5f9}
     .bg-l{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.16),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(59,130,246,.12),transparent 60%),#f1f5f9;color:#0f172a}
-    .cd{background:linear-gradient(155deg,rgba(15,23,42,.9),rgba(15,23,42,.68));backdrop-filter:blur(22px);border:1px solid rgba(148,163,184,.18);box-shadow:0 20px 50px -15px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.07)}
+    .cd{background:linear-gradient(155deg,rgba(15,23,42,.92),rgba(15,23,42,.7));backdrop-filter:blur(22px);border:1px solid rgba(148,163,184,.18);box-shadow:0 22px 55px -15px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08)}
     .cl{background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border:1px solid rgba(15,23,42,.08);box-shadow:0 20px 45px -16px rgba(15,23,42,.13),inset 0 1px 0 rgba(255,255,255,.9)}
     .bd{background:rgba(2,6,23,.65);border:1px solid rgba(148,163,184,.15)}
     .bl{background:rgba(248,250,252,.94);border:1px solid rgba(15,23,42,.08)}
     .inp{background:rgba(2,6,23,.85);border:1px solid rgba(51,65,85,.9);border-radius:.85rem;padding:.55rem .8rem;font-size:.75rem;color:#f1f5f9;outline:none;transition:border-color .15s,box-shadow .15s}
-    .inp:focus{border-color:#06b6d4;box-shadow:0 0 0 3px rgba(6,182,212,.15)}
-    .btn-g{transition:transform .16s,box-shadow .18s}.btn-g:hover{transform:translateY(-1px);box-shadow:0 12px 26px -6px rgba(6,182,212,.45)}.btn-g:active{transform:scale(.98)}
+    .inp:focus{border-color:#06b6d4;box-shadow:0 0 0 3px rgba(6,182,212,.16)}
+    .btn-g{transition:transform .16s,box-shadow .18s}.btn-g:hover{transform:translateY(-1px);box-shadow:0 12px 28px -6px rgba(6,182,212,.48)}.btn-g:active{transform:scale(.98)}
     .acc-h{transition:background .18s}.acc-h:hover{background:rgba(255,255,255,.03)}
     .qr-box svg{display:block;border-radius:.85rem}
     @keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin .7s linear infinite}
@@ -35,11 +35,12 @@
 <script>
 (function(){
   const SK='hamid_sub_v4',GHK='hamid_sub_panel_gh_auth_v1',PGK='hamid_sub_panel_pg_auth_v1',
-        PLK='hamid_sub_panels_list_v1',ULK='hamid_sub_panel_unlocked_hash_v1',THK='hamid_sub_panel_theme_v1',BDBK='hamid_bot_db_v1';
+        PLK='hamid_sub_panels_list_v1',ULK='hamid_sub_panel_unlocked_hash_v1',THK='hamid_sub_panel_theme_v1',
+        BDBK='hamid_bot_db_v1',LBOTK='hamid_live_bot_v1';
   const PROTO_RE=/^(vless|vmess|trojan|ss|ssr|hy2|hysteria2|hysteria|tuic|wireguard|wg):\/\//i;
   const PROTO_EX=/(vless|vmess|trojan|ss|ssr|hy2|hysteria2|hysteria|tuic|wireguard|wg):\/\/[^\s"'<>\\`]+/gi;
   const DEF_AI_URL='https://b4ghub.github.io/Site-ai/';
-  const DEF_AI_TPL='🤖 <b>هوش مصنوعی همه‌کاره و کاملاً رایگان!</b> ✨\n╭───────────────────╮\n│ 🎨 <b>تولید عکس حرفه‌ای</b> با متن\n│ 🖼 <b>ویرایش و تحلیل عکس</b> (با ارسال تصویر)\n│ 🌐 <b>طراحی سایت و کدنویسی</b> کامل\n│ 🧠 <b>پاسخ فوری به هر سوالی</b>\n│ 🔓 <b>بدون ثبت‌نام و بدون نیاز به جیمیل!</b>\n│ ⚡ <b>رایگانِ رایگان</b> — فقط پیام بدید و جواب بگیرید!\n╰───────────────────╯\n\n🔗 <b>لینک ورود به هوش مصنوعی (لمس = کپی):</b>\n<code>{ai_url}</code>\n\n👇 <i>برای ورود مستقیم روی دکمه زیر بزنید:</i>';
+  const DEF_AI_TPL='🤖 <b>هوش مصنوعی همه‌کاره و کاملاً رایگان!</b> ✨\n╭───────────────────╮\n│ 🎨 <b>تولید عکس حرفه‌ای</b> با متن\n│ 🖼 <b>ویرایش و تحلیل عکس</b> (با ارسال تصویر)\n│ 🌐 <b>طراحی سایت و کدنویسی</b> کامل\n│ 🧠 <b>پاسخ فوری به هر سوالی</b>\n│ 🔓 <b>بدون ثبت‌نام و بدون نیاز به جیمیل!</b>\n│ ⚡ <b>رایگانِ رایگان</b> — فقط پیام بدید و جواب بگیرید!\n╰───────────────────╯\n\n👇 <i>برای ورود مستقیم روی دکمه زیر بزنید:</i>';
 
   const PANEL_TYPES=[
     ['pasarguard','🛡️ پاسارگاد / مرزبان'],
@@ -71,8 +72,16 @@
   }
 };`;
 
+  function cleanAiMsg(txt){
+    let s=String(txt||'');
+    if(s.includes('{ai_url}')||/Site-ai/i.test(s)){
+      s=s.replace(/\n*🔗[^\n]*\n*(?:<code>)?(?:\{ai_url\}|https?:\/\/[^\s<]+)(?:<\/code>)?\n*/gi,'\n');
+    }
+    return s.replace(/\n{3,}/g,'\n\n').trim()||DEF_AI_TPL;
+  }
+
   function buildBotWorker(c){
-    return `// Cloudflare Worker Turbo Bot (Multi-Panel + Web/Bot Test Approval + AI + Short Link)
+    return `// Cloudflare Worker Turbo Bot (Multi-Panel + Web/Bot Test Approval + Clean AI + Short Link)
 const BOT_TOKEN=${JSON.stringify(c.botToken||'')}, ADMIN_ID=${JSON.stringify(c.chatId||'')};
 const PANEL_TYPE=${JSON.stringify(c.panelType||'pasarguard')}, PANEL_URL=${JSON.stringify(c.panelOrigin||'')}, PANEL_BASE=${JSON.stringify(c.panelBase||c.panelOrigin||'')};
 const PANEL_USER=${JSON.stringify(c.panelUser||'')}, PANEL_PASS=${JSON.stringify(c.panelPass||'')}, PANEL_SUB=${JSON.stringify(c.panelSub||'')};
@@ -85,8 +94,7 @@ const b64d=s=>{let b=atob(s.replace(/\\n/g,'').replace(/-/g,'+').replace(/_/g,'/
 const uid4=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});
 const makeD=s=>{
   const o={i:s.id,n:s.name};
-  if(s.externalSubUrl)o.u=s.externalSubUrl;
-  else if(s.rawConfigs)o.rc=s.rawConfigs;
+  if(s.externalSubUrl)o.u=s.externalSubUrl;else if(s.rawConfigs)o.rc=s.rawConfigs;
   if(s.totalBytes)o.tb=s.totalBytes;if(s.usedBytes)o.ub=s.usedBytes;
   if(s.expireTimestamp)o.et=s.expireTimestamp;if(s.maxConfigs)o.mc=s.maxConfigs;
   return b64e(JSON.stringify(o)).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
@@ -295,7 +303,9 @@ export default{
       }
       function doAi(targetCid){
         const aUrl=bc.aiUrl||FB_BOT.aiUrl;
-        return tgSafe({chat_id:targetCid,parse_mode:'HTML',text:String(bc.aiText||FB_BOT.aiText).replace(/{ai_url}/g,hEsc(aUrl)),disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🚀 ورود به هوش مصنوعی رایگان',url:aUrl,style:'success'}]]}});
+        let msg=String(bc.aiText||FB_BOT.aiText);
+        if(msg.includes('{ai_url}')||/Site-ai/i.test(msg))msg=msg.replace(/\\n*🔗[^\\n]*\\n*(?:<code>)?(?:\\{ai_url\\}|https?:\\/\\/[^\\s<]+)(?:<\\/code>)?\\n*/gi,'\\n').trim()||FB_BOT.aiText;
+        return tgSafe({chat_id:targetCid,parse_mode:'HTML',text:msg,disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🚀 ورود به هوش مصنوعی رایگان',url:aUrl,style:'success'}]]}});
       }
       if(cq){
         cid=String(cq.from.id);const d=String(cq.data||'');
@@ -346,9 +356,9 @@ export default{
       const usr=db.users[cid]||(db.users[cid]={id:cid,name:m.from.first_name||'کاربر',username:m.from.username||'',balance:0,testUsed:0,testBonus:0,services:[],step:''});
       usr.name=m.from.first_name||usr.name;usr.username=m.from.username||usr.username;
       async function doTest(){
-        const tc=bc.testConfig||{enabled:true,gb:1,hours:24,maxPerUser:0};
+        const tc=bc.testConfig||{enabled:true,gb:1,hours:24,maxPerUser:1};
         if(tc.enabled===false)return tg('sendMessage',{chat_id:cid,text:'⚠️ سرویس تست غیرفعال است.',reply_markup:kb});
-        const baseMax=tc.maxPerUser!==undefined?Number(tc.maxPerUser):0;
+        const baseMax=tc.maxPerUser!==undefined?Number(tc.maxPerUser):1;
         if(baseMax>0&&Number(usr.testUsed||0)>=baseMax+(Number(usr.testBonus)||0)){
           return tgSafe({chat_id:cid,parse_mode:'HTML',text:'⛔️ <b>سقف دریافت سرویس تست پر شده!</b>\\nبرای دریافت مجدد درخواست بدهید تا ادمین تایید کند:',reply_markup:{inline_keyboard:[[{text:'💎 خرید سرویس',callback_data:'open_buy',style:'success'},{text:'🙏 درخواست تست مجدد',callback_data:'req_test',style:'primary'}]]}});
         }
@@ -440,12 +450,11 @@ export default{
   const qrCache=new Map();
   const defPg=()=>({id:'p1',title:'پنل اصلی',type:'pasarguard',panelUrl:'',subBase:'',username:'',password:'',token:'',groups:[]});
   function loadPanels(){
-    const cur=loadJson(PGK,defPg());
-    let list=loadJson(PLK,null);
+    const cur=loadJson(PGK,defPg());let list=loadJson(PLK,null);
     if(!Array.isArray(list)||!list.length)list=[Object.assign(defPg(),cur)];
     return{cur:Object.assign(defPg(),cur),list:list.map(x=>Object.assign(defPg(),x))};
   }
-  const initP=loadPanels();
+  const initP=loadPanels(), savedLive=loadJson(LBOTK,{on:false,offset:0});
 
   let S={
     data:loadData(),gh:loadJson(GHK,{repo:detectRepo(),branch:'main',token:''}),
@@ -458,9 +467,9 @@ export default{
     busy:{gh:false,pgLog:false,pgNew:false,pgUsers:false,quick:false,botDb:false},pgInit:false,
     pgUsers:[],pgSearch:'',pgErr:'',pgImp:'',newU:{u:'',gb:'50',days:'30',gids:[]},
     qUrl:'',qId:'',botDb:loadJson(BDBK,{users:{},hourlyCounter:0}),botDbSha:null,secPass:'',toastT:null,syncing:{},autoSynced:{},
-    liveBot:{on:false,offset:0,timer:null},webhookInfo:null,manualAllowUid:'',botDbInit:false
+    liveBot:{on:Boolean(savedLive.on),offset:Number(savedLive.offset)||0,timer:null},webhookInfo:null,manualAllowUid:'',botDbInit:false
   };
-  if(S.pg.groups.length)S.newU.gids=S.pg.groups.map(g=>g.id);
+  if(S.pg.groups.length)S.newU.gids=S.pg.type==='3xui'?[S.pg.groups[0].id]:S.pg.groups.map(g=>g.id);
 
   function savePanels(){
     saveJson(PGK,S.pg);
@@ -468,6 +477,7 @@ export default{
     if(i!==-1)S.pgList[i]=Object.assign({},S.pg);else S.pgList.unshift(Object.assign({},S.pg));
     try{localStorage.setItem(PLK,JSON.stringify(S.pgList));}catch{}
   }
+  function saveLiveState(){saveJson(LBOTK,{on:S.liveBot.on,offset:S.liveBot.offset});}
   function loadJson(k,fb){try{const r=localStorage.getItem(k);if(!r)return fb;const p=JSON.parse(r);return Array.isArray(fb)?(Array.isArray(p)?p:fb):Object.assign({},fb,p);}catch{return fb;}}
   function saveJson(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
   function detectRepo(){try{const h=location.hostname;if(h.endsWith('.github.io')){const o=h.replace('.github.io',''),p=location.pathname.split('/').filter(Boolean);return o+'/'+(p[0]||o+'.github.io');}}catch{}return'';}
@@ -480,8 +490,9 @@ export default{
     const rs=raw.settings||{},rb=rs.botConfig||{};
     let btns=Array.isArray(rb.buttons)&&rb.buttons.length?rb.buttons.slice():JSON.parse(JSON.stringify(DEF_BOT.buttons));
     if(rb.aiUrl===undefined&&!btns.some(x=>x.action==='ai'))btns.push({text:'🤖 | هوش مصنوعی رایگان',action:'ai',style:'success',row:5,enabled:true,customReply:''});
+    const cleanAi=cleanAiMsg(rb.aiText!==undefined?rb.aiText:DEF_AI_TPL);
     const bc=Object.assign({},DEF_BOT,rb,{
-      buttons:btns,plans:Array.isArray(rb.plans)?rb.plans:JSON.parse(JSON.stringify(DEF_BOT.plans)),
+      aiText:cleanAi,buttons:btns,plans:Array.isArray(rb.plans)?rb.plans:JSON.parse(JSON.stringify(DEF_BOT.plans)),
       testConfig:Object.assign({},DEF_BOT.testConfig,rb.testConfig||{}),
       hourlyPost:Object.assign({},DEF_BOT.hourlyPost,rb.hourlyPost||{})
     });
@@ -546,11 +557,7 @@ export default{
   const panelOrigin=u=>{const r=String(u||'').trim();if(!r)return'';try{return new URL(/^https?:\/\//i.test(r)?r:'https://'+r).origin;}catch{return'';}};
   function panelBaseUrl(u){
     const r=String(u||'').trim();if(!r)return'';
-    try{
-      const url=new URL(/^https?:\/\//i.test(r)?r:'https://'+r);
-      let p=url.pathname.replace(/\/+(dashboard|panel|admin|login|users).*$/i,'').replace(/\/+$/,'');
-      return url.origin+p;
-    }catch{return'';}
+    try{const url=new URL(/^https?:\/\//i.test(r)?r:'https://'+r);return url.origin+url.pathname.replace(/\/+(dashboard|panel|admin|login|users).*$/i,'').replace(/\/+$/,'');}catch{return'';}
   }
   function toPanelUser(inp){
     const r=String(inp||'').trim();if(/^[a-zA-Z0-9._@-]{3,}$/.test(r))return r;
@@ -671,10 +678,8 @@ export default{
     return up;
   }
 
-  // ==================== MULTI-PANEL REQUEST ENGINE ====================
   async function rawPanelFetch(fullUrl,opts){
-    const o=Object.assign({method:'GET',headers:{}},opts||{});
-    const proxy=S.data.settings.proxyUrl;
+    const o=Object.assign({method:'GET',headers:{}},opts||{}),proxy=S.data.settings.proxyUrl;
     let r=null;
     if(!o.forceProxy){try{r=await fSig(fullUrl,5000,null,o);}catch{}}
     if(!r){
@@ -741,11 +746,12 @@ export default{
       if(S.pg.type==='pasarguard'){
         const r=await pgReq('/api/groups?offset=0&limit=100'),l=Array.isArray(r)?r:(r.groups||r.items||[]);
         S.pg.groups=l.map(g=>({id:g.id,name:g.name||('گروه '+g.id)}));
+        if(!S.newU.gids.length&&S.pg.groups.length)S.newU.gids=S.pg.groups.map(g=>g.id);
       }else if(S.pg.type==='3xui'){
         const r=await pgReq('/panel/api/inbounds/list'),l=Array.isArray(r.obj)?r.obj:[];
         S.pg.groups=l.map(ib=>({id:ib.id,name:(ib.remark||ib.protocol)+' :'+ib.port}));
+        if(!S.newU.gids.length&&S.pg.groups.length)S.newU.gids=[S.pg.groups[0].id];
       }else S.pg.groups=[];
-      if(!S.newU.gids.length&&S.pg.groups.length)S.newU.gids=[S.pg.groups[0].id];
       savePanels();
     }catch{}
   }
@@ -763,8 +769,7 @@ export default{
         const r=await pgReq('/api/v2/admin/user/'),l=Array.isArray(r)?r:(r.users||[]);
         S.pgUsers=l.map(u=>({username:u.name||u.uuid,uuid:u.uuid,used_traffic:Math.round((Number(u.current_usage_GB)||0)*1073741824),data_limit:Math.round((Number(u.usage_limit_GB)||0)*1073741824),expire:u.package_days?Date.now()+u.package_days*86400000:0,status:u.is_active===false?'disabled':'active',subscription_url:(S.pg.subBase||panelOrigin(S.pg.panelUrl))+'/'+u.uuid+'/sub/'}));
       }else{
-        let got=[];
-        for(const ep of ['/api/users','/users']){try{const r=await pgReq(ep);const l=Array.isArray(r)?r:(r.users||r.items||r.data||[]);if(l.length){got=l;break;}}catch{}}
+        let got=[];for(const ep of ['/api/users','/users']){try{const r=await pgReq(ep);const l=Array.isArray(r)?r:(r.users||r.items||r.data||[]);if(l.length){got=l;break;}}catch{}}
         S.pgUsers=got;
       }
     }catch(e){if(S.pg.type==='pasarguard'||S.pg.type==='3xui'||S.pg.type==='hiddify')S.pgErr=e.message;}
@@ -963,8 +968,8 @@ export default{
       return tgSafe({chat_id:targetCid,parse_mode:'HTML',text:'💎 <b>فروشگاه سرویس‌های اختصاصی</b>\n━━━━━━━━━━━━━━━━━━\n💳 <b>موجودی شما:</b> <code>'+tm(usr.balance||0)+'</code>\n\n👇 پکیج مورد نظر را انتخاب کنید:',reply_markup:{inline_keyboard:pls.map((p,i)=>[{text:'💎 '+p.title+' — '+tm(p.price),callback_data:'buy:'+i,style:'success'}])}});
     }
     function doAi(targetCid){
-      const aUrl=bc.aiUrl||DEF_AI_URL;
-      return tgSafe({chat_id:targetCid,parse_mode:'HTML',text:String(bc.aiText||DEF_AI_TPL).replace(/{ai_url}/g,hEsc(aUrl)),disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🚀 ورود به هوش مصنوعی رایگان',url:aUrl,style:'success'}]]}});
+      const aUrl=bc.aiUrl||DEF_AI_URL,msg=cleanAiMsg(bc.aiText||DEF_AI_TPL);
+      return tgSafe({chat_id:targetCid,parse_mode:'HTML',text:msg,disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🚀 ورود به هوش مصنوعی رایگان',url:aUrl,style:'success'}]]}});
     }
     if(upd.callback_query){
       const cq=upd.callback_query,cid=String(cq.from.id),d=String(cq.data||'');
@@ -1051,17 +1056,25 @@ export default{
     try{
       const res=await tgCall('getUpdates',{offset:S.liveBot.offset,timeout:20});
       if(Array.isArray(res)&&res.length){
-        S.liveBot.offset=res[res.length-1].update_id+1;
+        S.liveBot.offset=res[res.length-1].update_id+1;saveLiveState();
         res.forEach(u=>handleLiveBotUpdate(u).catch(e=>{const cid=(u.message&&u.message.chat.id)||(u.callback_query&&u.callback_query.from.id);if(cid)tgCall('sendMessage',{chat_id:cid,text:'❌ خطا: '+e.message}).catch(()=>{});}));
       }
     }catch{}
     if(S.liveBot.on)S.liveBot.timer=setTimeout(livePollLoop,0);
   }
+  async function startLiveBot(silent){
+    if(!S.data.settings.telegramBotToken){S.liveBot.on=false;saveLiveState();if(!silent)toast('ابتدا توکن ربات تلگرام را وارد کنید',true);return;}
+    try{
+      const[,me]=await Promise.all([tgCall('deleteWebhook',{drop_pending_updates:false}),tgCall('getMe',{})]);
+      S.data.settings.botConfig.botUsername=me.username;S.webhookInfo={url:''};silentSave();
+      S.liveBot.on=true;saveLiveState();
+      if(!silent)toast('ربات زنده روشن شد! (بعد از رفرش هم روشن می‌ماند)');
+      render();clearTimeout(S.liveBot.timer);livePollLoop();
+    }catch(e){if(!silent){S.liveBot.on=false;saveLiveState();toast('خطا: '+e.message,true);}}
+  }
   async function toggleLiveBot(){
-    if(S.liveBot.on){S.liveBot.on=false;clearTimeout(S.liveBot.timer);toast('ربات زنده متوقف شد');render();return;}
-    if(!S.data.settings.telegramBotToken)return toast('ابتدا توکن ربات تلگرام را وارد کنید',true);
-    try{const[,me]=await Promise.all([tgCall('deleteWebhook',{drop_pending_updates:false}),tgCall('getMe',{})]);S.data.settings.botConfig.botUsername=me.username;S.webhookInfo={url:''};silentSave();S.liveBot.on=true;toast('ربات زنده روشن شد!');render();livePollLoop();}
-    catch(e){toast('خطا: '+e.message,true);}
+    if(S.liveBot.on){S.liveBot.on=false;saveLiveState();clearTimeout(S.liveBot.timer);toast('ربات زنده متوقف شد');render();return;}
+    await startLiveBot(false);
   }
 
   const L=()=>Object.assign({},DEF_LABELS,(S.remoteSet&&S.remoteSet.labels)||{},S.data.settings.labels||{});
@@ -1139,7 +1152,7 @@ export default{
     const isWarn=sub.status===l.statusExpired||sub.status===l.statusFinished||sub.status===l.statusBanned;
     const liveExp=sub.expireTimestamp>0?fmtExp(sub.expireTimestamp,l.noExpireText):(sub.expireDate||l.noExpireText);
     const cn=st.creatorName||rs.creatorName||'',sup=st.supportUrl||rs.supportUrl||'',ch=st.channelUrl||rs.channelUrl||'';
-    const r=32,circ=2*Math.PI*r,offset=circ-(pct/100)*circ;
+    const r=36,circ=2*Math.PI*r,offset=circ-(pct/100)*circ;
 
     const appBase=hasExt?impUrl:(cfgs[0]?cfgs[0].uri:'');
     const apps=appBase?[
@@ -1150,59 +1163,60 @@ export default{
     ]:[];
 
     document.getElementById('app').innerHTML=`<div class="min-h-screen pb-14"><main class="max-w-xl mx-auto px-3.5 pt-5 space-y-4">
-      <div class="${card} rounded-[28px] p-4 sm:p-5 space-y-4 fade-up">
-        <div class="flex items-center justify-between border-b ${lt?'border-slate-200':'border-slate-800/80'} pb-3 gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600 flex items-center justify-center text-white font-black shadow-lg shadow-cyan-500/25 shrink-0">⚡</div>
-            <div class="min-w-0"><b class="text-sm font-extrabold block truncate">${esc(l.headerTitle)}</b><span class="text-xs ${mut} truncate block">${esc(sub.name||sub.id)}</span></div>
+      <div class="${card} rounded-[30px] p-4 sm:p-6 space-y-4 fade-up relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-emerald-400"></div>
+        <div class="flex items-center justify-between border-b ${lt?'border-slate-200':'border-slate-800/80'} pb-3.5 pt-1 gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-blue-600 flex items-center justify-center text-white text-lg font-black shadow-lg shadow-cyan-500/30 shrink-0">⚡</div>
+            <div class="min-w-0"><b class="text-sm sm:text-base font-extrabold block truncate">${esc(l.headerTitle)}</b><span class="text-xs ${mut} truncate block">${esc(sub.name||sub.id)}</span></div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${isWarn?'bg-rose-500/15 text-rose-400 border-rose-500/40':'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'}"><span class="w-1.5 h-1.5 rounded-full pulse-dot bg-current"></span>${esc(sub.status)}</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-bold ${isWarn?'bg-rose-500/15 text-rose-400 border-rose-500/40':'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'}"><span class="w-1.5 h-1.5 rounded-full pulse-dot bg-current"></span>${esc(sub.status)}</span>
             ${hasExt?`<button id="rfbtn" class="w-8 h-8 flex items-center justify-center rounded-full ${box} text-xs"><span class="${S.syncing[sub.id]?'inline-block spin':''}">🔄</span></button>`:''}
             <button id="thbtn" class="w-8 h-8 flex items-center justify-center rounded-full ${box} text-xs">${lt?'🌙':'☀️'}</button>
           </div>
         </div>
 
-        <div class="${box} rounded-2xl p-3.5 flex items-center gap-4">
-          <div class="relative w-20 h-20 flex items-center justify-center shrink-0">
-            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
-              <circle cx="40" cy="40" r="${r}" stroke="${lt?'rgba(15,23,42,.08)':'rgba(148,163,184,.15)'}" stroke-width="6" fill="none"/>
-              <circle cx="40" cy="40" r="${r}" stroke="url(#gP)" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${isLim?offset:0}" style="transition:stroke-dashoffset .7s ease"/>
+        <div class="${box} rounded-3xl p-4 flex items-center justify-between gap-4">
+          <div class="space-y-1.5 text-xs flex-1 min-w-0">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-bold text-cyan-400 mb-0.5">${esc(l.usagePctLabel)}</div>
+            <div class="${mut} flex items-center gap-1.5"><span>📊</span><span>${esc(l.usedLabel)}:</span><b class="font-mono ${lt?'text-slate-900':'text-white'}" dir="ltr">${esc(sub.used||'0 MB')}</b></div>
+            <div class="${mut} flex items-center gap-1.5"><span>📦</span><span>${esc(l.totalLabel)}:</span><b class="font-mono ${lt?'text-slate-900':'text-white'}" dir="ltr">${esc(sub.totalSize||'∞')}</b></div>
+            <div class="${mut} flex items-center gap-1.5"><span>💎</span><span>${esc(l.remainingLabel)}:</span><b class="font-mono text-emerald-400" dir="ltr">${esc(sub.remainingSize||'∞')}</b></div>
+          </div>
+          <div class="relative w-[88px] h-[88px] flex items-center justify-center shrink-0">
+            <svg class="w-[88px] h-[88px] -rotate-90 drop-shadow-[0_0_12px_rgba(6,182,212,0.28)]" viewBox="0 0 88 88">
+              <circle cx="44" cy="44" r="${r}" stroke="${lt?'rgba(15,23,42,.08)':'rgba(148,163,184,.14)'}" stroke-width="7" fill="none"/>
+              <circle cx="44" cy="44" r="${r}" stroke="url(#gP)" stroke-width="7" stroke-linecap="round" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${isLim?offset:0}" style="transition:stroke-dashoffset .7s ease"/>
               <defs><linearGradient id="gP" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
             </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <b class="font-mono text-sm font-black ${isWarn?'text-rose-400':'text-cyan-400'}">${isLim?(pct+'%'):'∞'}</b>
-              <span class="text-[9px] ${mut}">${esc(l.usagePctLabel)}</span>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <b class="font-mono text-lg font-black tracking-tight ${isWarn?'text-rose-400':'text-cyan-400'}">${isLim?(pct+'%'):'∞'}</b>
             </div>
           </div>
-          <div class="space-y-1 text-xs">
-            <div class="${mut}">📊 ${esc(l.usedLabel)}: <b class="font-mono ${lt?'text-slate-900':'text-white'}" dir="ltr">${esc(sub.used||'0 MB')}</b></div>
-            <div class="${mut}">📦 ${esc(l.totalLabel)}: <b class="font-mono ${lt?'text-slate-900':'text-white'}" dir="ltr">${esc(sub.totalSize||'∞')}</b></div>
-            <div class="${mut}">💎 ${esc(l.remainingLabel)}: <b class="font-mono text-emerald-400" dir="ltr">${esc(sub.remainingSize||'∞')}</b></div>
-          </div>
         </div>
 
-        <div class="${box} rounded-3xl p-4 flex flex-col items-center space-y-3">
-          <div class="bg-white p-3 rounded-2xl qr-box shadow-lg ring-4 ring-cyan-500/10">${qrSvg(impUrl,165)}</div>
+        <div class="${box} rounded-3xl p-4 sm:p-5 flex flex-col items-center space-y-3.5">
+          <div class="bg-white p-3 rounded-2xl qr-box shadow-xl ring-4 ring-cyan-500/15">${qrSvg(impUrl,165)}</div>
           <div class="w-full flex flex-col sm:flex-row gap-2">
-            <button id="cpsub" class="btn-g flex-1 py-2.5 px-4 bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">📋 ${esc(l.copySubBtn)}</button>
-            ${hasExt?`<button id="cppg" class="py-2.5 px-3 ${box} rounded-xl text-xs font-bold">🔗 ${esc(l.copyPageBtn)}</button>`:''}
+            <button id="cpsub" class="btn-g flex-1 py-3 px-4 bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-500 text-slate-950 font-extrabold rounded-2xl text-xs shadow-lg shadow-cyan-500/20">📋 ${esc(l.copySubBtn)}</button>
+            ${hasExt?`<button id="cppg" class="py-3 px-4 ${box} rounded-2xl text-xs font-bold hover:border-cyan-500/40 transition">🔗 ${esc(l.copyPageBtn)}</button>`:''}
           </div>
-          ${apps.length?`<div class="w-full pt-1"><span class="text-[10px] ${mut} block text-center mb-1.5">📲 اتصال سریع در اپلیکیشن‌ها:</span><div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${apps.map(a=>`<a href="${esc(a.u)}" class="py-1.5 px-2 rounded-xl border ${a.c} text-[11px] font-bold text-center hover:scale-[1.02] transition">${esc(a.n)}</a>`).join('')}</div></div>`:''}
+          ${apps.length?`<div class="w-full pt-1"><span class="text-[10px] ${mut} block text-center mb-1.5">📲 اتصال سریع در اپلیکیشن‌ها:</span><div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${apps.map(a=>`<a href="${esc(a.u)}" class="py-1.5 px-2 rounded-xl border ${a.c} text-[11px] font-bold text-center hover:scale-[1.03] transition">${esc(a.n)}</a>`).join('')}</div></div>`:''}
         </div>
 
-        <div class="${box} rounded-2xl divide-y ${lt?'divide-slate-200':'divide-slate-800/80'} text-xs">
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">🆔 ${esc(l.idLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.id)}</span></div>
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">📥 ${esc(l.downloadLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.download||'0 MB')}</span></div>
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">📤 ${esc(l.uploadLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.upload||'0 MB')}</span></div>
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">🕒 ${esc(l.lastActivityLabel)}</span><span class="text-[11px]">${esc(sub.lastActivity||nowFa())}</span></div>
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">⏳ ${esc(l.expireLabel)}</span><span class="text-[11px] font-semibold text-cyan-400">${esc(liveExp)}</span></div>
+        <div class="${box} rounded-2xl divide-y ${lt?'divide-slate-200':'divide-slate-800/80'} text-xs overflow-hidden">
+          <div class="flex justify-between px-4 py-2.5"><span class="${mut}">🆔 ${esc(l.idLabel)}</span><span class="font-mono font-semibold" dir="ltr">${esc(sub.id)}</span></div>
+          <div class="flex justify-between px-4 py-2.5"><span class="${mut}">📥 ${esc(l.downloadLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.download||'0 MB')}</span></div>
+          <div class="flex justify-between px-4 py-2.5"><span class="${mut}">📤 ${esc(l.uploadLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.upload||'0 MB')}</span></div>
+          <div class="flex justify-between px-4 py-2.5"><span class="${mut}">🕒 ${esc(l.lastActivityLabel)}</span><span class="text-[11px]">${esc(sub.lastActivity||nowFa())}</span></div>
+          <div class="flex justify-between px-4 py-2.5"><span class="${mut}">⏳ ${esc(l.expireLabel)}</span><span class="text-[11px] font-semibold text-cyan-400">${esc(liveExp)}</span></div>
         </div>
       </div>
 
-      ${cfgs.length?`<div class="flex justify-between items-center px-1"><b class="text-xs">${esc(l.configsTitle)} (${cfgs.length})</b><button id="cpall" class="px-3 py-1.5 ${box} rounded-xl text-xs font-bold text-cyan-400">📋 ${esc(l.copyAllBtn)}</button></div>`:''}
-      ${cfgs.map(c=>`<div class="${card} rounded-3xl p-4 space-y-2.5 fade-up"><div class="flex justify-between items-center gap-2"><b class="text-xs truncate">${esc(c.tag)}</b><span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${protoBadge(c.pr)}">${esc(c.pr)}</span></div><div class="${box} p-2.5 rounded-xl font-mono text-[11px] break-all select-all max-h-20 overflow-y-auto" dir="ltr">${esc(c.uri)}</div><div class="flex justify-end gap-2"><button data-q="${c.i}" class="qbtn px-3 py-1.5 ${box} rounded-xl text-xs">${esc(l.qrBtn)}</button><button data-c="${c.i}" class="cbtn btn-g px-4 py-1.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-bold rounded-xl text-xs">${esc(l.copyConfigBtn)}</button></div></div>`).join('')}
-      ${(cn||sup||ch)?`<div class="${card} rounded-3xl p-4 space-y-2.5">${cn?`<div class="flex justify-between text-xs"><span class="${mut}">${esc(l.creatorLabel)}</span><b class="text-cyan-400">${esc(cn)}</b></div>`:''}${(sup||ch)?`<div class="grid ${sup&&ch?'grid-cols-2':'grid-cols-1'} gap-2">${sup?`<a href="${esc(sup.startsWith('@')?'https://t.me/'+sup.slice(1):sup)}" target="_blank" class="py-2 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-bold text-center">💬 ${esc(l.supportBtnText)}</a>`:''}${ch?`<a href="${esc(ch.startsWith('@')?'https://t.me/'+ch.slice(1):ch)}" target="_blank" class="py-2 bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 rounded-xl text-xs font-bold text-center">📢 ${esc(l.channelBtnText)}</a>`:''}</div>`:''}</div>`:''}
+      ${cfgs.length?`<div class="flex justify-between items-center px-1"><b class="text-xs flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>${esc(l.configsTitle)} (${cfgs.length})</b><button id="cpall" class="px-3 py-1.5 ${box} rounded-xl text-xs font-bold text-cyan-400">📋 ${esc(l.copyAllBtn)}</button></div>`:''}
+      ${cfgs.map(c=>`<div class="${card} rounded-3xl p-4 space-y-2.5 fade-up"><div class="flex justify-between items-center gap-2"><b class="text-xs truncate">${esc(c.tag)}</b><span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border ${protoBadge(c.pr)}">${esc(c.pr)}</span></div><div class="${box} p-2.5 rounded-xl font-mono text-[11px] break-all select-all max-h-20 overflow-y-auto" dir="ltr">${esc(c.uri)}</div><div class="flex justify-end gap-2"><button data-q="${c.i}" class="qbtn px-3 py-1.5 ${box} rounded-xl text-xs">${esc(l.qrBtn)}</button><button data-c="${c.i}" class="cbtn btn-g px-4 py-1.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-bold rounded-xl text-xs">${esc(l.copyConfigBtn)}</button></div></div>`).join('')}
+      ${(cn||sup||ch)?`<div class="${card} rounded-3xl p-4 space-y-2.5">${cn?`<div class="flex justify-between text-xs"><span class="${mut}">${esc(l.creatorLabel)}</span><b class="text-cyan-400">${esc(cn)}</b></div>`:''}${(sup||ch)?`<div class="grid ${sup&&ch?'grid-cols-2':'grid-cols-1'} gap-2">${sup?`<a href="${esc(sup.startsWith('@')?'https://t.me/'+sup.slice(1):sup)}" target="_blank" class="py-2.5 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-bold text-center">💬 ${esc(l.supportBtnText)}</a>`:''}${ch?`<a href="${esc(ch.startsWith('@')?'https://t.me/'+ch.slice(1):ch)}" target="_blank" class="py-2.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 rounded-xl text-xs font-bold text-center">📢 ${esc(l.channelBtnText)}</a>`:''}</div>`:''}</div>`:''}
     </main></div>`;
 
     document.getElementById('thbtn').onclick=()=>{S.theme=lt?'dark':'light';localStorage.setItem(THK,S.theme);render();};
@@ -1235,7 +1249,7 @@ export default{
     if(ah&&S.unlocked!==ah){
       const ru=(S.remoteSet&&S.remoteSet.adminUsername)||S.data.settings.adminUsername||'';
       document.getElementById('app').innerHTML=`<div class="min-h-screen flex items-center justify-center p-4"><div class="cd rounded-3xl p-6 max-w-sm w-full space-y-4 fade-up"><div class="text-center space-y-1"><div class="w-11 h-11 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl">🔒</div><h1 class="text-base font-extrabold pt-1">ورود به پنل مدیریت</h1></div>${ru?'<input id="lu" class="inp w-full" dir="ltr" placeholder="نام کاربری"/>':''}<input id="lp" type="password" class="inp w-full" dir="ltr" placeholder="رمز عبور"/><button id="lbtn" class="btn-g w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">ورود</button></div></div>`;
-      const go=()=>{const u=document.getElementById('lu');if(ru&&(!u||u.value.trim()!==ru))return toast('نام کاربری اشتباه است',true);if(sha256(document.getElementById('lp').value)!==ah)return toast('رمز اشتباه است',true);S.unlocked=ah;localStorage.setItem(ULK,ah);sessionStorage.setItem(ULK,ah);render();checkWebhookStatus();};
+      const go=()=>{const u=document.getElementById('lu');if(ru&&(!u||u.value.trim()!==ru))return toast('نام کاربری اشتباه است',true);if(sha256(document.getElementById('lp').value)!==ah)return toast('رمز اشتباه است',true);S.unlocked=ah;localStorage.setItem(ULK,ah);sessionStorage.setItem(ULK,ah);render();checkWebhookStatus();if(S.liveBot.on)startLiveBot(true);};
       document.getElementById('lbtn').onclick=go;document.getElementById('lp').onkeydown=e=>{if(e.key==='Enter')go();};return;
     }
 
@@ -1249,7 +1263,7 @@ export default{
     let tgBody='';
     if(S.botTab==='connect') tgBody=`<div class="p-2.5 rounded-xl border text-[11px] flex justify-between items-center flex-wrap gap-2 ${whOk?'bg-emerald-950/50 border-emerald-500/40 text-emerald-300':'bg-amber-950/40 border-amber-500/40 text-amber-200'}"><span>${whOk?('✅ ربات ۲۴ ساعته متصل است: '+esc(S.webhookInfo.url)):'⚠️ برای کارکرد فوری /start حتی وقتی مرورگر بسته است: Worker زیر را Deploy کنید و Webhook را بزنید.'}</span><button id="chkwh" class="px-2.5 py-1 bg-slate-900 text-cyan-300 rounded-lg font-bold shrink-0">بررسی وضعیت</button></div><div class="grid sm:grid-cols-2 gap-2.5"><input id="tgtok" type="password" value="${esc(S.data.settings.telegramBotToken)}" class="inp font-mono" dir="ltr" placeholder="Bot Token"/><input id="tgcid" value="${esc(S.data.settings.telegramChatId)}" class="inp font-mono" dir="ltr" placeholder="Admin Chat ID"/><input id="tgwk" value="${esc(bc.botWorkerUrl||'')}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="آدرس Cloudflare Worker ربات (https://...workers.dev)"/></div><label class="flex items-center gap-2 text-xs"><input id="tgas" type="checkbox" ${S.data.settings.telegramAutoSend?'checked':''}/> ارسال خودکار ساب جدید به تلگرام</label>${bc.botUsername?`<div class="text-xs text-emerald-300">ربات متصل: <a href="https://t.me/${esc(bc.botUsername)}" target="_blank" class="underline font-bold" dir="ltr">@${esc(bc.botUsername)}</a></div>`:''}<div class="flex flex-wrap gap-2"><button id="tgwbtn" class="px-4 py-2 bg-amber-500 text-slate-950 font-extrabold rounded-xl text-xs">۱. دریافت کد Worker ۲۴ ساعته</button><button id="tgwh" class="px-4 py-2 bg-sky-500 text-slate-950 font-extrabold rounded-xl text-xs">۲. اتصال ۲۴ ساعته (Set Webhook)</button><button id="tglive" class="px-3 py-2 ${S.liveBot.on?'bg-rose-600 text-white':'bg-emerald-600 text-white'} font-bold rounded-xl text-xs">${S.liveBot.on?'⏹ توقف تست زنده':'▶️ تست زنده در مرورگر'}</button><button id="tgmenu" class="px-3 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ارسال کلیدها به تلگرام</button></div>`;
     else if(S.botTab==='buttons') tgBody=`<div class="flex justify-between"><span class="text-slate-400">کلیدهای رنگی ربات:</span><button id="badd" class="px-3 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">+ افزودن کلید</button></div><div class="space-y-2">${bc.buttons.map((b,i)=>`<div class="bd rounded-xl p-2.5 space-y-2"><div class="grid sm:grid-cols-4 gap-2"><input data-bi="${i}" data-bf="text" value="${esc(b.text)}" class="bbin inp sm:col-span-2 !bg-slate-900"/><select data-bi="${i}" data-bf="style" class="bbsl inp !bg-slate-900"><option value="success" ${b.style==='success'?'selected':''}>سبز</option><option value="primary" ${b.style==='primary'?'selected':''}>آبی</option><option value="danger" ${b.style==='danger'?'selected':''}>قرمز</option><option value="default" ${b.style==='default'?'selected':''}>معمولی</option></select><select data-bi="${i}" data-bf="action" class="bbsl inp !bg-slate-900"><option value="buy" ${b.action==='buy'?'selected':''}>خرید</option><option value="test" ${b.action==='test'?'selected':''}>تست</option><option value="ai" ${b.action==='ai'?'selected':''}>هوش مصنوعی</option><option value="account" ${b.action==='account'?'selected':''}>حساب</option><option value="services" ${b.action==='services'?'selected':''}>سرویس‌ها</option><option value="deposit" ${b.action==='deposit'?'selected':''}>افزایش موجودی</option><option value="tutorial" ${b.action==='tutorial'?'selected':''}>آموزش</option><option value="support" ${b.action==='support'?'selected':''}>پشتیبانی</option><option value="custom" ${b.action==='custom'?'selected':''}>دلخواه</option></select></div><div class="flex justify-between items-center text-[11px]"><div class="flex gap-3"><span>ردیف: <input type="number" data-bi="${i}" data-bf="row" value="${b.row||1}" class="bbin w-11 bg-slate-900 border border-slate-700 rounded px-1 text-center"/></span><label><input type="checkbox" data-bi="${i}" class="bben" ${b.enabled!==false?'checked':''}/> فعال</label></div><button data-bd="${i}" class="bdel text-rose-400">حذف</button></div>${b.action==='custom'?`<input data-bi="${i}" data-bf="customReply" value="${esc(b.customReply||'')}" class="bbin inp w-full !bg-slate-900" placeholder="پاسخ دلخواه"/>`:''}</div>`).join('')}</div><div class="flex gap-2"><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره در گیت‌هاب</button><button id="brst" class="px-3 py-2 bg-slate-800 rounded-xl text-xs">بازگردانی پیش‌فرض</button></div>`;
-    else if(S.botTab==='texts') tgBody=`<textarea id="btw" rows="2" class="inp w-full" placeholder="متن /start">${esc(bc.welcomeText||'')}</textarea><div class="bd !border-emerald-500/30 rounded-2xl p-3 space-y-2"><span class="text-emerald-300 font-bold block">🤖 تنظیمات دکمه هوش مصنوعی رایگان ({ai_url}):</span><input id="btaiu" value="${esc(bc.aiUrl||DEF_AI_URL)}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="لینک سایت هوش مصنوعی"/><textarea id="btait" rows="4" class="inp w-full">${esc(bc.aiText||DEF_AI_TPL)}</textarea></div><div class="grid sm:grid-cols-2 gap-2"><input id="btcn" value="${esc(bc.cardNumber||'')}" class="inp font-mono" dir="ltr" placeholder="شماره کارت"/><input id="btco" value="${esc(bc.cardOwner||'')}" class="inp" placeholder="نام صاحب کارت"/></div><input id="btsu_id" value="${esc(bc.supportUsername||'')}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="آیدی پشتیبانی ربات (مثلا @PV_B4G)"/><textarea id="btsu" rows="2" class="inp w-full" placeholder="متن پشتیبانی">${esc(bc.supportText||'')}</textarea><textarea id="bttu" rows="2" class="inp w-full" placeholder="متن آموزش اتصال">${esc(bc.tutorialText||'')}</textarea><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره متن‌ها</button>`;
+    else if(S.botTab==='texts') tgBody=`<textarea id="btw" rows="2" class="inp w-full" placeholder="متن /start">${esc(bc.welcomeText||'')}</textarea><div class="bd !border-emerald-500/30 rounded-2xl p-3 space-y-2"><span class="text-emerald-300 font-bold block">🤖 تنظیمات دکمه هوش مصنوعی رایگان (لینک داخل پیام نمایش داده نمی‌شود):</span><input id="btaiu" value="${esc(bc.aiUrl||DEF_AI_URL)}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="آدرس مقصد دکمه هوش مصنوعی"/><textarea id="btait" rows="4" class="inp w-full">${esc(bc.aiText||DEF_AI_TPL)}</textarea></div><div class="grid sm:grid-cols-2 gap-2"><input id="btcn" value="${esc(bc.cardNumber||'')}" class="inp font-mono" dir="ltr" placeholder="شماره کارت"/><input id="btco" value="${esc(bc.cardOwner||'')}" class="inp" placeholder="نام صاحب کارت"/></div><input id="btsu_id" value="${esc(bc.supportUsername||'')}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="آیدی پشتیبانی ربات (مثلا @PV_B4G)"/><textarea id="btsu" rows="2" class="inp w-full" placeholder="متن پشتیبانی">${esc(bc.supportText||'')}</textarea><textarea id="bttu" rows="2" class="inp w-full" placeholder="متن آموزش اتصال">${esc(bc.tutorialText||'')}</textarea><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره متن‌ها</button>`;
     else if(S.botTab==='plans') tgBody=`<div class="flex justify-between"><span>پکیج‌های خرید ربات:</span><button id="padd" class="px-3 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">+ افزودن پکیج</button></div>${bc.plans.map((p,i)=>`<div class="grid grid-cols-5 gap-1.5 bd p-2 rounded-xl"><input data-pi="${i}" data-pf="title" value="${esc(p.title)}" class="bpin col-span-2 inp !bg-slate-900"/><input type="number" data-pi="${i}" data-pf="gb" value="${p.gb}" class="bpin inp !bg-slate-900" dir="ltr"/><input type="number" data-pi="${i}" data-pf="days" value="${p.days}" class="bpin inp !bg-slate-900" dir="ltr"/><div class="flex gap-1"><input type="number" data-pi="${i}" data-pf="price" value="${p.price}" class="bpin w-full inp !bg-slate-900 text-emerald-300" dir="ltr"/><button data-pd="${i}" class="bpdel px-2 bg-rose-950 text-rose-300 rounded-lg">×</button></div></div>`).join('')}<button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره پکیج‌ها</button>`;
     else if(S.botTab==='test'){const dl=bc.botUsername?`https://t.me/${bc.botUsername}?start=test`:'',mx=bc.testConfig.maxPerUser!==undefined?Number(bc.testConfig.maxPerUser):1;tgBody=`<label class="flex gap-2"><input id="bten" type="checkbox" ${bc.testConfig.enabled!==false?'checked':''}/> سرویس تست فعال باشد (با تایید درخواست در پنل یا ربات)</label><div class="grid grid-cols-3 gap-2"><div><span class="text-[10px] text-slate-400">حجم GB</span><input id="btgb" type="number" step="0.5" value="${bc.testConfig.gb}" class="inp w-full" dir="ltr"/></div><div><span class="text-[10px] text-slate-400">ساعت</span><input id="bthr" type="number" value="${bc.testConfig.hours}" class="inp w-full" dir="ltr"/></div><div><span class="text-[10px] text-emerald-400">سقف تست (0=بی‌نهایت)</span><input id="btmx" type="number" min="0" value="${mx}" class="inp w-full !border-emerald-500/50" dir="ltr"/></div></div><div><span class="text-[10px] text-slate-400 block mb-1">قالب متن پیام تست ({gb} {hours} {sub_url} {config}):</span><textarea id="bttpl" rows="4" class="inp w-full">${esc(bc.testConfig.template||DEF_TEST_TPL)}</textarea></div>${dl?`<div class="bd p-2.5 rounded-xl flex justify-between items-center gap-2"><span class="font-mono text-[11px] text-cyan-300 truncate" dir="ltr">${esc(dl)}</span><button id="cpdl" class="px-2.5 py-1 bg-cyan-500 text-slate-950 font-bold rounded-lg text-[11px] shrink-0">کپی لینک تست</button></div>`:''}<button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره تنظیمات تست</button>`;}
     else if(S.botTab==='hourly'){const h=bc.hourlyPost;tgBody=`<label class="flex gap-2"><input id="hpen" type="checkbox" ${h.enabled?'checked':''}/> هر ۱ ساعت یک سرور فروش جدید یکی‌یکی بفرستد</label><div class="grid sm:grid-cols-4 gap-2"><input id="hpch" value="${esc(h.targetChatId||'')}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="کانال یا Chat ID"/><input id="hpgb" type="number" value="${h.gb}" class="inp" dir="ltr" placeholder="GB"/><input id="hpdy" type="number" value="${h.days}" class="inp" dir="ltr" placeholder="روز"/></div><input id="hppr" type="number" value="${h.price}" class="inp w-48" dir="ltr" placeholder="قیمت تومان"/><textarea id="hptp" rows="3" class="inp w-full">${esc(h.template||'')}</textarea><div class="flex flex-wrap gap-2"><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره</button><button id="hpnow" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl text-xs">ارسال یک سرور جدید الان</button></div>`;}
@@ -1314,13 +1328,14 @@ export default{
     const tgBadgeCls=pendingUsers.length?'bg-rose-500/25 text-rose-300 border-rose-500/50 animate-pulse':'';
 
     document.getElementById('app').innerHTML=`<div class="min-h-screen p-3 md:p-6 pb-14"><div class="max-w-4xl mx-auto space-y-3.5">
-      <div class="cd rounded-3xl p-5 flex flex-wrap justify-between items-center gap-3 fade-up">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/25">⚡</div>
-          <div><h1 class="text-lg sm:text-xl font-black">پنل مدیریت ساب و ربات</h1><p class="text-xs text-cyan-400">چندپنله (پاسارگاد/زئوس/اسپایدرمن)، تایید تست، هوش مصنوعی</p></div>
+      <div class="cd rounded-3xl p-5 flex flex-wrap justify-between items-center gap-3 fade-up relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500"></div>
+        <div class="flex items-center gap-3 pt-1">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/30">⚡</div>
+          <div><h1 class="text-lg sm:text-xl font-black">پنل مدیریت ساب و ربات</h1><p class="text-xs text-cyan-400">چندپنله، تایید تست، هوش مصنوعی و لینک کوتاه</p></div>
         </div>
         <div class="flex flex-wrap gap-2 items-center">
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${whOk?'bg-emerald-500/15 text-emerald-300 border-emerald-500/35':(S.liveBot.on?'bg-cyan-500/15 text-cyan-300 border-cyan-500/35':'bg-slate-800/80 text-slate-400 border-slate-700')}">${whOk?'🟢 ۲۴ ساعته متصل':(S.liveBot.on?'🟢 تست زنده':'⚪ ربات آفلاین')}</span>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${whOk?'bg-emerald-500/15 text-emerald-300 border-emerald-500/35':(S.liveBot.on?'bg-cyan-500/15 text-cyan-300 border-cyan-500/35':'bg-slate-800/80 text-slate-400 border-slate-700')}">${whOk?'🟢 ۲۴ ساعته متصل':(S.liveBot.on?'🟢 تست زنده (پایدار)':'⚪ ربات آفلاین')}</span>
           <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${pgOk?'bg-emerald-500/15 text-emerald-300 border-emerald-500/35':'bg-slate-800/80 text-slate-400 border-slate-700'}">${pgOk?'🛡️ '+esc(S.pg.title||'پنل متصل'):'🛡️ پنل قطع'}</span>
           <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${ghOk?'bg-cyan-500/15 text-cyan-300 border-cyan-500/35':'bg-slate-800/80 text-slate-400 border-slate-700'}">${ghOk?'☁️ گیت‌هاب':'☁️ لوکال'}</span>
           ${ah?'<button id="lkbtn" class="px-3 py-1.5 bg-amber-500/20 text-amber-300 rounded-xl text-xs font-bold">🔒 قفل</button>':''}
@@ -1368,7 +1383,7 @@ export default{
       location.hash='#/sub/'+encodeURIComponent(sub.id);
     });
 
-    document.querySelectorAll('.psel').forEach(b=>b.onclick=()=>{const f=S.pgList.find(x=>x.id===b.dataset.psel);if(f){S.pg=Object.assign(defPg(),f);S.pgUsers=[];S.pgErr='';S.pgInit=false;S.newU.gids=S.pg.groups.map(g=>g.id);savePanels();render();}});
+    document.querySelectorAll('.psel').forEach(b=>b.onclick=()=>{const f=S.pgList.find(x=>x.id===b.dataset.psel);if(f){S.pg=Object.assign(defPg(),f);S.pgUsers=[];S.pgErr='';S.pgInit=false;S.newU.gids=S.pg.type==='3xui'?(S.pg.groups[0]?[S.pg.groups[0].id]:[]):S.pg.groups.map(g=>g.id);savePanels();render();}});
     on('paddp','onclick',()=>{const np=Object.assign(defPg(),{id:'p'+Date.now().toString(36),title:'پنل جدید',type:'zeus'});S.pgList.push(np);S.pg=np;S.pgUsers=[];S.pgErr='';S.pgInit=false;savePanels();render();});
     on('pdelp','onclick',()=>{if(S.pgList.length<=1)return;S.pgList=S.pgList.filter(x=>x.id!==S.pg.id);S.pg=Object.assign(defPg(),S.pgList[0]);S.pgUsers=[];S.pgErr='';S.pgInit=false;savePanels();render();});
     on('pgtitle','oninput',e=>{S.pg.title=e.target.value;savePanels();});
@@ -1397,7 +1412,7 @@ export default{
     on('tglive','onclick',toggleLiveBot);
     on('tgmenu','onclick',async()=>{try{await tgCall('sendMessage',{chat_id:S.data.settings.telegramChatId,text:bc.welcomeText,reply_markup:botKb()});toast('منوی کلیدهای رنگی ارسال شد!');}catch(e){toast(e.message,true);}});
     on('tgwbtn','onclick',()=>{S.modal='tgWorker';renderModals();});
-    on('tgwh','onclick',async()=>{if(!isUrl(bc.botWorkerUrl))return toast('آدرس Worker ربات را وارد کنید',true);if(S.liveBot.on){S.liveBot.on=false;clearTimeout(S.liveBot.timer);}try{const me=await tgCall('getMe',{});bc.botUsername=me.username;await tgCall('setWebhook',{url:bc.botWorkerUrl,drop_pending_updates:true});S.webhookInfo={url:bc.botWorkerUrl};await saveLocal(true,'ربات ۲۴ ساعته متصل شد!',true);}catch(e){toast(e.message,true);}});
+    on('tgwh','onclick',async()=>{if(!isUrl(bc.botWorkerUrl))return toast('آدرس Worker ربات را وارد کنید',true);if(S.liveBot.on){S.liveBot.on=false;saveLiveState();clearTimeout(S.liveBot.timer);}try{const me=await tgCall('getMe',{});bc.botUsername=me.username;await tgCall('setWebhook',{url:bc.botWorkerUrl,drop_pending_updates:true});S.webhookInfo={url:bc.botWorkerUrl};await saveLocal(true,'ربات ۲۴ ساعته متصل شد!',true);}catch(e){toast(e.message,true);}});
 
     on('badd','onclick',()=>{bc.buttons.push({text:'✨ کلید جدید',action:'custom',style:'primary',row:5,enabled:true,customReply:'پاسخ'});silentSave();render();});
     on('brst','onclick',()=>{bc.buttons=JSON.parse(JSON.stringify(DEF_BOT.buttons));saveLocal(true,'بازگردانی شد',true);});
@@ -1527,7 +1542,10 @@ export default{
   addEventListener('hashchange',()=>{S.remoteSub=null;render();const r=route();if(r.t==='sub'&&r.id&&!S.remoteMap[r.id])loadRemote(true);});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.qrUri||S.modal)){S.qrUri=null;S.modal='';renderModals();}});
   syncIds();render();loadRemote(false);
-  if(route().t==='admin'){const ah=(S.remoteSet&&S.remoteSet.adminPasswordHash)||S.data.settings.adminPasswordHash;if(!ah||S.unlocked===ah)checkWebhookStatus();}
+  if(route().t==='admin'){
+    const ah=(S.remoteSet&&S.remoteSet.adminPasswordHash)||S.data.settings.adminPasswordHash;
+    if(!ah||S.unlocked===ah){checkWebhookStatus();if(S.liveBot.on)startLiveBot(true);}
+  }
 })();
 </script>
 </body>
