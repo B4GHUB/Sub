@@ -11,19 +11,20 @@
   <script id="qr-lib" src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js';s.onload=function(){window.dispatchEvent(new Event('qr-ready'));};document.head.appendChild(s);" defer></script>
   <style>
     body{font-family:'Vazirmatn',system-ui,sans-serif;margin:0;min-height:100vh;overflow-x:hidden}
-    .bg-d{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.2),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(139,92,246,.16),transparent 60%),radial-gradient(45rem 30rem at 50% 105%,rgba(16,185,129,.12),transparent 60%),#030712;color:#f1f5f9}
+    .bg-d{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.22),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(139,92,246,.16),transparent 60%),radial-gradient(45rem 30rem at 50% 105%,rgba(16,185,129,.12),transparent 60%),#030712;color:#f1f5f9}
     .bg-l{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.16),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(59,130,246,.12),transparent 60%),#f1f5f9;color:#0f172a}
-    .cd{background:linear-gradient(155deg,rgba(15,23,42,.88),rgba(15,23,42,.66));backdrop-filter:blur(20px);border:1px solid rgba(148,163,184,.18);box-shadow:0 20px 50px -15px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
+    .cd{background:linear-gradient(155deg,rgba(15,23,42,.9),rgba(15,23,42,.68));backdrop-filter:blur(22px);border:1px solid rgba(148,163,184,.18);box-shadow:0 20px 50px -15px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.07)}
     .cl{background:rgba(255,255,255,.9);backdrop-filter:blur(18px);border:1px solid rgba(15,23,42,.08);box-shadow:0 20px 45px -16px rgba(15,23,42,.13),inset 0 1px 0 rgba(255,255,255,.9)}
-    .bd{background:rgba(2,6,23,.62);border:1px solid rgba(148,163,184,.15)}
+    .bd{background:rgba(2,6,23,.65);border:1px solid rgba(148,163,184,.15)}
     .bl{background:rgba(248,250,252,.94);border:1px solid rgba(15,23,42,.08)}
-    .inp{background:rgba(2,6,23,.82);border:1px solid rgba(51,65,85,.9);border-radius:.75rem;padding:.5rem .75rem;font-size:.75rem;color:#f1f5f9;outline:none;transition:border-color .15s}
-    .inp:focus{border-color:#06b6d4}
+    .inp{background:rgba(2,6,23,.85);border:1px solid rgba(51,65,85,.9);border-radius:.85rem;padding:.55rem .8rem;font-size:.75rem;color:#f1f5f9;outline:none;transition:border-color .15s,box-shadow .15s}
+    .inp:focus{border-color:#06b6d4;box-shadow:0 0 0 3px rgba(6,182,212,.15)}
     .btn-g{transition:transform .16s,box-shadow .18s}.btn-g:hover{transform:translateY(-1px);box-shadow:0 12px 26px -6px rgba(6,182,212,.45)}.btn-g:active{transform:scale(.98)}
+    .acc-h{transition:background .18s}.acc-h:hover{background:rgba(255,255,255,.03)}
     .qr-box svg{display:block;border-radius:.85rem}
     @keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin .7s linear infinite}
     @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}.pulse-dot{animation:pulseDot 1.8s ease-in-out infinite}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.fade-up{animation:fadeUp .3s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.fade-up{animation:fadeUp .28s ease both}
     ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:99px}
   </style>
 </head>
@@ -58,7 +59,7 @@
 };`;
 
   function buildBotWorker(c){
-    return `// Cloudflare Worker Turbo Bot (Short Test Link + AI Button + Instant Lookup)
+    return `// Cloudflare Worker Turbo Bot (Ultra-Short Test Link + AI Button + Instant Lookup)
 const BOT_TOKEN=${JSON.stringify(c.botToken||'')}, ADMIN_ID=${JSON.stringify(c.chatId||'')};
 const PANEL_URL=${JSON.stringify(c.panelOrigin||'')}, PANEL_USER=${JSON.stringify(c.panelUser||'')}, PANEL_PASS=${JSON.stringify(c.panelPass||'')};
 const GH_REPO=${JSON.stringify(c.ghRepo||'')}, GH_BRANCH=${JSON.stringify(c.ghBranch||'main')}, GH_TOKEN=${JSON.stringify(c.ghToken||'')}, SITE_URL=${JSON.stringify(c.siteUrl||'')};
@@ -68,10 +69,11 @@ const MEM={subs:null,subsSha:null,subsTs:0,db:null,dbSha:null,dbTs:0,tok:'',tokT
 const b64e=s=>{let b='',u=new TextEncoder().encode(s);for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b);};
 const b64d=s=>{let b=atob(s.replace(/\\n/g,'').replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u);};
 const makeD=s=>{
-  const o={i:s.id,n:s.name,st:s.status,us:s.used,ts:s.totalSize,rs:s.remainingSize,ex:s.expireDate};
-  if(s.usedBytes)o.ub=s.usedBytes;if(s.totalBytes)o.tb=s.totalBytes;if(s.expireTimestamp)o.et=s.expireTimestamp;
-  if(s.maxConfigs)o.mc=s.maxConfigs;if(s.externalSubUrl)o.u=s.externalSubUrl;
-  if(s.rawConfigs&&(!s.externalSubUrl||s.maxConfigs===1))o.rc=s.rawConfigs;
+  const o={i:s.id,n:s.name};
+  if(s.externalSubUrl)o.u=s.externalSubUrl;
+  else if(s.rawConfigs)o.rc=s.rawConfigs;
+  if(s.totalBytes)o.tb=s.totalBytes;if(s.usedBytes)o.ub=s.usedBytes;
+  if(s.expireTimestamp)o.et=s.expireTimestamp;if(s.maxConfigs)o.mc=s.maxConfigs;
   return b64e(JSON.stringify(o)).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
 };
 const hEsc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -321,7 +323,7 @@ export default{
     noExpireText:'بدون انقضا',creatorLabel:'طراحی و ارائه:',supportBtnText:'پشتیبانی آنلاین',channelBtnText:'کانال اطلاع‌رسانی'
   };
 
-  const DEF_TEST_TPL='🌟 <b>اشتراک تست پرسرعت شما فعال شد!</b> 🌟\n╭───────────────────╮\n│ ⚡ <b>سرعت:</b> نامحدود (VIP)\n│ 📦 <b>حجم هدیه:</b> <code>{gb} گیگابایت</code>\n│ ⏳ <b>مدت اعتبار:</b> <code>{hours} ساعت</code>\n╰───────────────────╯\n\n🔗 <b>لینک ساب کوتاه (لمس = کپی):</b>\n<code>{sub_url}</code>\n\n🔑 <b>کانفیگ اختصاصی شما (لمس = کپی):</b>\n<pre>{config}</pre>';
+  const DEF_TEST_TPL='🌟 <b>اشتراک تست پرسرعت شما فعال شد!</b> 🌟\n╭───────────────────╮\n│ ⚡ <b>سرعت:</b> نامحدود (VIP)\n│ 📦 <b>حجم هدیه:</b> <code>{gb} گیگابایت</code>\n│ ⏳ <b>مدت اعتبار:</b> <code>{hours} ساعت</code>\n╰───────────────────╯\n\n🔗 <b>لینک ساب (لمس = کپی):</b>\n<code>{sub_url}</code>\n\n🔑 <b>کانفیگ تست (لمس = کپی):</b>\n<pre>{config}</pre>';
 
   const DEF_BOT={
     botUsername:'',botWorkerUrl:'',aiUrl:DEF_AI_URL,aiText:DEF_AI_TPL,
@@ -373,8 +375,9 @@ export default{
     unlocked:localStorage.getItem(ULK)||sessionStorage.getItem(ULK)||'',
     theme:localStorage.getItem(THK)==='light'?'light':'dark',
     remoteLoaded:false,remoteMap:{},remoteSet:null,directMap:{},remoteSub:null,
-    editIds:{},delIds:{},qrUri:null,modal:'',sec:{panel:true,tg:true,sec:false,lbl:false,adv:false},botTab:'connect',
-    busy:{gh:false,pgLog:false,pgNew:false,pgUsers:false,quick:false},
+    editIds:{},delIds:{},qrUri:null,modal:'',
+    sec:{quick:true,panel:false,tg:false,sec:false,lbl:false,adv:false,subs:true},botTab:'connect',
+    busy:{gh:false,pgLog:false,pgNew:false,pgUsers:false,quick:false},pgInit:false,
     pgUsers:[],pgSearch:'',pgErr:'',pgImp:'',newU:{u:'',gb:'50',days:'30',gids:[]},
     qUrl:'',qId:'',botDb:loadJson(BDBK,{users:{},hourlyCounter:0}),botDbSha:null,secPass:'',toastT:null,syncing:{},autoSynced:{},
     liveBot:{on:false,offset:0,timer:null},webhookInfo:null,manualAllowUid:''
@@ -431,10 +434,11 @@ export default{
   function b64u(s){return b64e(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
   function b64d(s){const n=String(s||'').trim().replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');if(!n)return'';const pad=n.length%4?'='.repeat(4-n.length%4):'',bin=atob(n+pad),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
   function makeD(s){
-    const o={i:s.id,n:s.name,st:s.status,us:s.used,ts:s.totalSize,rs:s.remainingSize,ex:s.expireDate};
-    if(s.usedBytes)o.ub=s.usedBytes;if(s.totalBytes)o.tb=s.totalBytes;if(s.expireTimestamp)o.et=s.expireTimestamp;
-    if(s.maxConfigs)o.mc=s.maxConfigs;if(s.externalSubUrl)o.u=s.externalSubUrl;
-    if(s.rawConfigs&&(!s.externalSubUrl||s.maxConfigs===1))o.rc=s.rawConfigs;
+    const o={i:s.id,n:s.name};
+    if(s.externalSubUrl)o.u=s.externalSubUrl;
+    else if(s.rawConfigs)o.rc=s.rawConfigs;
+    if(s.totalBytes)o.tb=s.totalBytes;if(s.usedBytes)o.ub=s.usedBytes;
+    if(s.expireTimestamp)o.et=s.expireTimestamp;if(s.maxConfigs)o.mc=s.maxConfigs;
     return b64u(JSON.stringify(o));
   }
   const siteSubUrl=sub=>(S.gh.token&&S.gh.repo)?subUrl(sub.id):(subUrl(sub.id)+'?d='+makeD(sub));
@@ -571,7 +575,7 @@ export default{
     if(S.remoteMap[sub.id])S.remoteMap[sub.id]=up;
     if(S.directMap[sub.externalSubUrl])S.directMap[sub.externalSubUrl]=up;
     if(!silent)toast('دریافت و بروزرسانی شد!');
-    if(!silent||up.used!==sub.used||up.rawConfigs!==sub.rawConfigs)render();
+    if(!silent||up.used!==sub.used||up.totalSize!==sub.totalSize||up.expireDate!==sub.expireDate||up.status!==sub.status||up.rawConfigs!==sub.rawConfigs)render();
     return up;
   }
 
@@ -606,7 +610,7 @@ export default{
     finally{S.busy.pgLog=false;render();}
   }
   async function pgLoadGroups(){try{const r=await pgReq('/api/groups?offset=0&limit=100'),l=Array.isArray(r)?r:(r.groups||r.items||[]);S.pg.groups=l.map(g=>({id:g.id,name:g.name||('گروه '+g.id)}));if(!S.newU.gids.length)S.newU.gids=S.pg.groups.map(g=>g.id);saveJson(PGK,S.pg);}catch{}}
-  async function pgLoadUsers(){S.busy.pgUsers=true;render();try{const r=await pgReq('/api/users?offset=0&limit=100');S.pgUsers=Array.isArray(r)?r:(r.users||r.items||[]);}catch(e){S.pgErr=e.message;}finally{S.busy.pgUsers=false;render();}}
+  async function pgLoadUsers(){S.busy.pgUsers=true;S.pgInit=true;render();try{const r=await pgReq('/api/users?offset=0&limit=100');S.pgUsers=Array.isArray(r)?r:(r.users||r.items||[]);}catch(e){S.pgErr=e.message;}finally{S.busy.pgUsers=false;render();}}
 
   function mapPgUser(u,dispId,maxLinks,dispName){
     const org=panelOrigin(S.pg.panelUrl);let ext=String(u.subscription_url||'').trim();if(ext.startsWith('/'))ext=org+ext;
@@ -864,7 +868,7 @@ export default{
     if(S.modal==='proxy'||S.modal==='tgWorker'){
       const isTg=S.modal==='tgWorker',gids=S.newU.gids.length?S.newU.gids:(S.pg.groups.length?S.pg.groups.map(g=>g.id):[1]);
       const code=isTg?buildBotWorker({botToken:S.data.settings.telegramBotToken,chatId:S.data.settings.telegramChatId,panelOrigin:panelOrigin(S.pg.panelUrl),panelUser:S.pg.username,panelPass:S.pg.password,ghRepo:S.gh.repo,ghBranch:S.gh.branch,ghToken:S.gh.token,siteUrl:baseUrl(),botConfig:S.data.settings.botConfig,prefix:S.data.settings.configNamePrefix,gids}):PROXY_WORKER;
-      m.innerHTML=`<div id="mbd" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 fade-up"><div class="cd rounded-3xl p-5 max-w-xl w-full space-y-3"><div class="flex justify-between items-center"><b class="text-sm text-cyan-300">${isTg?'کد ربات ۲۴ ساعته (لینک تست کوتاه + هوش مصنوعی + پاسخ آنی)':'کد Worker پروکسی'}</b><button id="mcl" class="w-8 h-8 flex items-center justify-center bg-slate-800 rounded-xl text-sm">×</button></div>${isTg?'<div class="text-[11px] text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3 space-y-1"><p>۱. این کد را در Cloudflare Workers بسازید و Deploy بزنید.</p><p>۲. آدرس Worker را در «آدرس Worker ربات» بگذارید و دکمه <b>اتصال ۲۴ ساعته</b> را بزنید.</p></div>':''}<pre class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-[11px] font-mono text-cyan-200 overflow-x-auto max-h-60" dir="ltr">${esc(code)}</pre><button id="mcp" class="btn-g w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">کپی کد Worker</button></div></div>`;
+      m.innerHTML=`<div id="mbd" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 fade-up"><div class="cd rounded-3xl p-5 max-w-xl w-full space-y-3"><div class="flex justify-between items-center"><b class="text-sm text-cyan-300">${isTg?'کد ربات ۲۴ ساعته (لینک تست کوتاه + هوش مصنوعی)':'کد Worker پروکسی'}</b><button id="mcl" class="w-8 h-8 flex items-center justify-center bg-slate-800 rounded-xl text-sm">×</button></div>${isTg?'<div class="text-[11px] text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3 space-y-1"><p>۱. این کد را در Cloudflare Workers بسازید و Deploy بزنید.</p><p>۲. آدرس Worker را در «آدرس Worker ربات» بگذارید و دکمه <b>اتصال ۲۴ ساعته</b> را بزنید.</p></div>':''}<pre class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-[11px] font-mono text-cyan-200 overflow-x-auto max-h-60" dir="ltr">${esc(code)}</pre><button id="mcp" class="btn-g w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">کپی کد Worker</button></div></div>`;
       document.getElementById('mbd').onclick=e=>{if(e.target.id==='mbd'){S.modal='';renderModals();}};
       document.getElementById('mcl').onclick=()=>{S.modal='';renderModals();};
       document.getElementById('mcp').onclick=()=>copyTxt(code,'کد Worker');
@@ -896,7 +900,20 @@ export default{
     let sub=null,isP=false,isD=false;
     if(dirUrl){isD=true;sub=S.directMap[dirUrl]||(S.directMap[dirUrl]={id:cleanId(dirUrl.slice(0,25)),name:'اشتراک آنلاین',status:l.statusActive,download:'0 MB',upload:'0 MB',used:'0 MB',totalSize:'∞',remainingSize:'∞',usedBytes:0,totalBytes:0,lastActivity:nowFa(),expireDate:l.noExpireText,externalSubUrl:dirUrl,rawConfigs:''});}
     if(!sub)sub=S.remoteMap[id]||S.data.subscriptions.find(s=>s.id===id||s.externalSubUrl===id)||null;
-    if(!sub&&port){if(S.remoteSub&&S.remoteSub.id===id){sub=S.remoteSub;isP=true;}else{try{const o=JSON.parse(b64d(port));sub=S.remoteSub={id:o.i,name:o.n||o.i,status:o.st||l.statusActive,download:o.dl||'0 MB',upload:o.ul||'0 MB',used:o.us||'0 MB',totalSize:o.ts||'∞',remainingSize:o.rs||'∞',expireDate:o.ex||l.noExpireText,expireTimestamp:o.et||0,usedBytes:o.ub||0,totalBytes:o.tb||0,maxConfigs:o.mc||0,externalSubUrl:o.u||'',rawConfigs:o.rc||'',lastActivity:nowFa()};isP=true;}catch{}}}
+    if(!sub&&port){
+      if(S.remoteSub&&S.remoteSub.id===id){sub=S.remoteSub;isP=true;}
+      else{try{
+        const o=JSON.parse(b64d(port)),tb=Number(o.tb)||0,ub=Number(o.ub)||0,et=Number(o.et)||0;
+        sub=S.remoteSub={
+          id:o.i,name:o.n||o.i,status:o.st||l.statusActive,download:o.dl||'0 MB',upload:o.ul||'0 MB',
+          used:o.us||(ub>0?fmtB(ub):'0 MB'),totalSize:o.ts||(tb>0?fmtB(tb):'∞'),
+          remainingSize:o.rs||(tb>0?fmtB(Math.max(0,tb-ub)):'∞'),
+          expireDate:o.ex||(et>0?fmtExp(et,l.noExpireText):l.noExpireText),
+          expireTimestamp:et,usedBytes:ub,totalBytes:tb,maxConfigs:o.mc||0,
+          externalSubUrl:o.u||'',rawConfigs:o.rc||'',lastActivity:nowFa()
+        };isP=true;
+      }catch{}}
+    }
 
     const card=lt?'cl':'cd',box=lt?'bl':'bd',mut=lt?'text-slate-500':'text-slate-400';
     if(!sub&&!S.remoteLoaded){document.getElementById('app').innerHTML=`<div class="min-h-screen flex items-center justify-center p-6"><div class="${card} rounded-3xl p-8 text-center text-xs space-y-3"><div class="inline-block spin text-2xl text-cyan-400">⟳</div><p class="font-bold">در حال دریافت اشتراک...</p></div></div>`;return;}
@@ -989,6 +1006,21 @@ export default{
     document.querySelectorAll('.cbtn').forEach(b=>b.onclick=()=>{const x=cfgs[b.dataset.c];copyTxt(x.uri,x.tag);});
   }
 
+  function accCard(key,icon,title,badge,borderCls,titleCls,bodyHtml){
+    const open=Boolean(S.sec[key]);
+    return `<div class="cd ${borderCls} rounded-3xl overflow-hidden fade-up">
+      <button type="button" data-acc="${key}" class="acc-btn acc-h w-full flex items-center justify-between gap-2 px-4 sm:px-5 py-4 text-right">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-base shrink-0">${icon}</span>
+          <span class="text-xs sm:text-sm font-extrabold ${titleCls} truncate">${title}</span>
+          ${badge?`<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/90 text-slate-300 border border-slate-700/80 shrink-0">${badge}</span>`:''}
+        </div>
+        <span class="w-7 h-7 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-center text-[11px] text-slate-300 shrink-0 transition-transform duration-200 ${open?'rotate-180':''}">▼</span>
+      </button>
+      ${open?`<div class="border-t border-slate-800/80 px-4 sm:px-5 py-4 space-y-3 text-xs">${bodyHtml}</div>`:''}
+    </div>`;
+  }
+
   function renderAdmin(){
     document.body.className='bg-d';
     const ah=(S.remoteSet&&S.remoteSet.adminPasswordHash)||S.data.settings.adminPasswordHash;
@@ -1002,6 +1034,7 @@ export default{
     const bc=S.data.settings.botConfig,l=L(),subs=S.data.subscriptions;
     const tgTabs=[['connect','اتصال ۲۴ ساعته'],['buttons','کلیدهای ربات'],['texts','متن‌ها و هوش مصنوعی'],['plans','پکیج فروش'],['test','تست و متن جذاب'],['hourly','ارسال ساعتی'],['users','کاربران و تست']];
     const whOk=Boolean(S.webhookInfo&&S.webhookInfo.url),pgOk=Boolean(S.pg.token),ghOk=Boolean(S.gh.repo&&S.gh.token);
+    if(pgOk&&!S.pgInit&&!S.busy.pgUsers){S.pgInit=true;setTimeout(()=>{pgLoadGroups();pgLoadUsers();},50);}
 
     let tgBody='';
     if(S.botTab==='connect') tgBody=`<div class="p-2.5 rounded-xl border text-[11px] flex justify-between items-center flex-wrap gap-2 ${whOk?'bg-emerald-950/50 border-emerald-500/40 text-emerald-300':'bg-amber-950/40 border-amber-500/40 text-amber-200'}"><span>${whOk?('✅ ربات ۲۴ ساعته متصل است: '+esc(S.webhookInfo.url)):'⚠️ برای کارکرد فوری /start حتی وقتی مرورگر بسته است: Worker زیر را Deploy کنید و Webhook را بزنید.'}</span><button id="chkwh" class="px-2.5 py-1 bg-slate-900 text-cyan-300 rounded-lg font-bold shrink-0">بررسی وضعیت</button></div><div class="grid sm:grid-cols-2 gap-2.5"><input id="tgtok" type="password" value="${esc(S.data.settings.telegramBotToken)}" class="inp font-mono" dir="ltr" placeholder="Bot Token"/><input id="tgcid" value="${esc(S.data.settings.telegramChatId)}" class="inp font-mono" dir="ltr" placeholder="Admin Chat ID"/><input id="tgwk" value="${esc(bc.botWorkerUrl||'')}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="آدرس Cloudflare Worker ربات (https://...workers.dev)"/></div><label class="flex items-center gap-2 text-xs"><input id="tgas" type="checkbox" ${S.data.settings.telegramAutoSend?'checked':''}/> ارسال خودکار ساب جدید به تلگرام</label>${bc.botUsername?`<div class="text-xs text-emerald-300">ربات متصل: <a href="https://t.me/${esc(bc.botUsername)}" target="_blank" class="underline font-bold" dir="ltr">@${esc(bc.botUsername)}</a></div>`:''}<div class="flex flex-wrap gap-2"><button id="tgwbtn" class="px-4 py-2 bg-amber-500 text-slate-950 font-extrabold rounded-xl text-xs">۱. دریافت کد Worker ۲۴ ساعته</button><button id="tgwh" class="px-4 py-2 bg-sky-500 text-slate-950 font-extrabold rounded-xl text-xs">۲. اتصال ۲۴ ساعته (Set Webhook)</button><button id="tglive" class="px-3 py-2 ${S.liveBot.on?'bg-rose-600 text-white':'bg-emerald-600 text-white'} font-bold rounded-xl text-xs">${S.liveBot.on?'⏹ توقف تست زنده':'▶️ تست زنده در مرورگر'}</button><button id="tgmenu" class="px-3 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ارسال کلیدها به تلگرام</button></div>`;
@@ -1012,7 +1045,40 @@ export default{
     else if(S.botTab==='hourly'){const h=bc.hourlyPost;tgBody=`<label class="flex gap-2"><input id="hpen" type="checkbox" ${h.enabled?'checked':''}/> هر ۱ ساعت یک سرور فروش جدید یکی‌یکی بفرستد</label><div class="grid sm:grid-cols-4 gap-2"><input id="hpch" value="${esc(h.targetChatId||'')}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="کانال یا Chat ID"/><input id="hpgb" type="number" value="${h.gb}" class="inp" dir="ltr" placeholder="GB"/><input id="hpdy" type="number" value="${h.days}" class="inp" dir="ltr" placeholder="روز"/></div><input id="hppr" type="number" value="${h.price}" class="inp w-48" dir="ltr" placeholder="قیمت تومان"/><textarea id="hptp" rows="3" class="inp w-full">${esc(h.template||'')}</textarea><div class="flex flex-wrap gap-2"><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره</button><button id="hpnow" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl text-xs">ارسال یک سرور جدید الان</button></div>`;}
     else if(S.botTab==='users'){const ua=Object.values(S.botDb.users||{});tgBody=`<div class="bd !border-emerald-500/30 rounded-xl p-3 space-y-2"><span class="text-emerald-300 font-bold block">🎁 اجازه تست مجدد با آیدی عددی کاربر:</span><div class="flex gap-2"><input id="manuid" value="${esc(S.manualAllowUid)}" class="inp flex-1 font-mono" dir="ltr" placeholder="آیدی عددی تلگرام"/><button id="manubtn" class="px-3.5 py-1.5 bg-emerald-500 text-slate-950 font-extrabold rounded-xl text-xs">اجازه (+۱)</button></div></div><div class="flex justify-between items-center"><span>کاربران ربات (${ua.length})</span><button id="blddb" class="px-3 py-1 bg-slate-800 rounded-lg text-xs text-cyan-300">بارگذاری از گیت‌هاب</button></div><div class="max-h-60 overflow-y-auto divide-y divide-slate-800 bd rounded-xl">${ua.length?ua.map(u=>{const bm=bc.testConfig.maxPerUser!==undefined?Number(bc.testConfig.maxPerUser):0,mx=bm>0?(bm+(Number(u.testBonus)||0)):'∞',us=Number(u.testUsed)||0;return`<div class="flex justify-between items-center p-2.5 gap-2 flex-wrap"><div><b>${esc(u.name)}</b> ${u.username?`<span class="text-cyan-400 font-mono text-[10px]">@${esc(u.username)}</span>`:''}<div class="text-[10px] text-slate-400 font-mono">ID: ${esc(u.id)} | تست: ${us}/${mx}</div></div><div class="flex gap-1.5 items-center flex-wrap"><button data-at="${esc(u.id)}" class="atbtn px-2.5 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-lg text-[11px] font-bold">🎁 تست (+۱)</button><input type="number" data-bu="${esc(u.id)}" value="${u.balance||0}" class="buin w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs" dir="ltr"/><button data-bs="${esc(u.id)}" class="busv px-2.5 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">ثبت پول</button></div></div>`;}).join(''):'<p class="p-3 text-slate-400 text-[11px]">کاربری ثبت نشده.</p>'}</div>`;}
 
-    document.getElementById('app').innerHTML=`<div class="min-h-screen p-3 md:p-6 pb-14"><div class="max-w-4xl mx-auto space-y-4">
+    const quickBody=`<div class="flex flex-col sm:flex-row gap-2"><input id="qurl" value="${esc(S.qUrl)}" class="inp flex-1 font-mono" dir="ltr" placeholder="https://panel.../sub/..."/><input id="qid" value="${esc(S.qId)}" class="inp sm:w-36" placeholder="نام ساب (مثلا حمید)"/><button id="qgo" class="btn-g px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold rounded-xl text-xs">${S.busy.quick?'در حال دریافت...':'گذاشتن روی ساب'}</button></div>`;
+
+    const panelBody=`<input id="pgu" value="${esc(S.pg.panelUrl)}" class="inp w-full font-mono" dir="ltr" placeholder="https://panel.../dashboard/#/users"/>
+      <div class="grid sm:grid-cols-3 gap-2"><input id="pgun" value="${esc(S.pg.username)}" class="inp" dir="ltr" placeholder="admin"/><input id="pgpw" type="password" value="${esc(S.pg.password)}" class="inp" dir="ltr" placeholder="password"/><div class="flex gap-1.5"><button id="pglog" class="flex-1 py-2 bg-emerald-600 text-white font-bold rounded-xl">${S.busy.pgLog?'...':(pgOk?'بروزرسانی ورود':'ورود به پنل')}</button>${pgOk?'<button id="pgout" class="px-3 bg-slate-800 rounded-xl">خروج</button>':''}</div></div>
+      ${S.pgErr?`<div class="bg-rose-950/60 border border-rose-700 text-rose-200 p-2.5 rounded-xl flex justify-between items-center gap-2"><span>${esc(S.pgErr)}</span><button id="errwk" class="px-2.5 py-1 bg-cyan-500 text-slate-950 rounded-lg font-bold shrink-0">کد Worker</button></div>`:''}
+      ${pgOk?`<div class="bg-emerald-950/20 border border-emerald-500/30 rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex flex-wrap gap-1.5">${[[30,30,'۳۰ گیگ / ۳۰ روز'],[50,30,'۵۰ گیگ / ۳۰ روز'],[100,30,'۱۰۰ گیگ / ۳۰ روز'],[0,30,'نامحدود / ۳۰ روز']].map(x=>`<button data-pgb="${x[0]}" data-pdy="${x[1]}" class="pgpre px-2.5 py-1 bg-slate-900 border border-emerald-500/30 rounded-lg text-[11px]">${x[2]}</button>`).join('')}</div>
+        <div class="grid sm:grid-cols-4 gap-2"><input id="nuu" value="${esc(S.newU.u)}" class="inp sm:col-span-2" placeholder="نام مشتری (مثلا: حمید)"/><input id="nug" type="number" value="${esc(S.newU.gb)}" class="inp" dir="ltr" placeholder="GB"/><input id="nud" type="number" value="${esc(S.newU.days)}" class="inp" dir="ltr" placeholder="روز"/></div>
+        ${S.pg.groups.length?`<div class="flex flex-wrap gap-2">${S.pg.groups.map(g=>`<label class="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded-lg"><input type="checkbox" class="pggcb" value="${g.id}" ${S.newU.gids.includes(g.id)?'checked':''}/>${esc(g.name)}</label>`).join('')}</div>`:''}
+        <div class="flex flex-wrap gap-2"><button id="pgcr" class="px-4 py-2 bg-slate-800 text-cyan-300 font-bold rounded-xl">${S.busy.pgNew?'...':'ساخت در لیست'}</button><button id="pgcro" class="btn-g flex-1 sm:flex-none px-5 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl">${S.busy.pgNew?'در حال ساخت...':'🚀 ساخت فوری و گذاشتن روی ساب'}</button></div>
+      </div>
+      <div class="bd rounded-2xl p-3 space-y-2">
+        <div class="flex justify-between items-center gap-2"><input id="pgsrc" value="${esc(S.pgSearch)}" class="inp w-44" placeholder="جستجو..."/><button id="pgref" class="px-3 py-1.5 bg-slate-800 text-cyan-300 rounded-xl font-bold">بروزرسانی لیست (${S.pgUsers.length})</button></div>
+        <div id="pgulist" class="max-h-48 overflow-y-auto divide-y divide-slate-800">${renderPgUsers()}</div>
+      </div>`:''}`;
+
+    const secBody=`<div class="flex justify-between items-center bd p-2.5 rounded-xl"><span class="font-mono text-cyan-300 truncate" dir="ltr">${esc(baseUrl()+'#/admin')}</span><button id="cpadm" class="px-2.5 py-1 bg-slate-800 rounded-lg font-bold shrink-0">کپی لینک پنل</button></div><div class="grid sm:grid-cols-2 gap-2"><input id="sau" value="${esc(S.data.settings.adminUsername)}" class="inp" dir="ltr" placeholder="نام کاربری پنل (اختیاری)"/><input id="sap" type="password" value="${esc(S.secPass)}" class="inp" dir="ltr" placeholder="رمز عبور جدید"/></div><div class="flex gap-2"><button id="sas" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl">ذخیره رمز</button>${ah?'<button id="sac" class="px-4 py-2 bg-rose-950 text-rose-300 rounded-xl">حذف رمز</button>':''}</div><div class="flex gap-2"><input id="sdef" value="${esc(S.data.settings.defaultSubId)}" class="inp flex-1" placeholder="ساب صفحه اول (خالی = پنل مدیریت)"/><button id="sad" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl">ذخیره</button></div>`;
+
+    const lblBody=`<div class="bd p-3 rounded-2xl !border-amber-500/30 space-y-2"><div class="grid sm:grid-cols-2 gap-2"><input id="cfp" value="${esc(S.data.settings.configNamePrefix)}" class="inp !bg-slate-900" placeholder="پیشوند اسم (مثلاً ♾️ یا خالی)"/><div class="flex flex-col gap-1"><label><input id="car" type="checkbox" ${S.data.settings.autoRenameConfigs?'checked':''}/> حذف اسم پنل و شماره‌گذاری از ۱</label><label><input id="csn" type="checkbox" ${S.data.settings.includeSubNameInConfig!==false?'checked':''}/> اسم اشتراک روی کانفیگ (مثل حمید 1)</label><label><input id="ccn" type="checkbox" ${S.data.settings.continuousNumbering?'checked':''}/> شماره پیوسته بین همه ساب‌ها</label></div></div><button id="rall" class="px-3.5 py-1.5 bg-amber-500 text-slate-950 font-bold rounded-xl">مرتب‌سازی اسم همه کانفیگ‌ها</button></div><div class="grid sm:grid-cols-2 gap-2"><input id="scr" value="${esc(S.data.settings.creatorName)}" class="inp" placeholder="نام سازنده"/><input id="ssu" value="${esc(S.data.settings.supportUrl)}" class="inp font-mono" dir="ltr" placeholder="لینک پشتیبانی (https://t.me/...)"/><input id="sch" value="${esc(S.data.settings.channelUrl)}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="لینک چنل (https://t.me/...)"/></div><div class="grid sm:grid-cols-3 gap-2">${Object.keys(DEF_LABELS).map(k=>`<div><span class="text-[10px] text-slate-400 block">${esc(DEF_LABELS[k])}</span><input data-lk="${k}" value="${esc(l[k]||'')}" class="lbin inp w-full"/></div>`).join('')}</div><div class="flex gap-2"><button id="lsav" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl">ذخیره متن‌ها</button><button id="lrst" class="px-3 py-2 bg-slate-800 rounded-xl">پیش‌فرض</button></div>`;
+
+    const advBody=`<div class="flex gap-2"><input id="prx" value="${esc(S.data.settings.proxyUrl)}" class="inp flex-1 font-mono" dir="ltr" placeholder="https://my-proxy.workers.dev"/><button id="oprk" class="px-3 py-2 bg-cyan-950 text-cyan-300 rounded-xl font-bold">کد Worker</button></div><label class="flex gap-2 text-emerald-300"><input id="agh" type="checkbox" ${S.data.settings.autoPushGh?'checked':''}/> ذخیره خودکار subs.json در گیت‌هاب</label><div class="grid sm:grid-cols-3 gap-2"><input id="ghr" value="${esc(S.gh.repo)}" class="inp font-mono" dir="ltr" placeholder="user/repo"/><input id="ghb" value="${esc(S.gh.branch)}" class="inp font-mono" dir="ltr" placeholder="main"/><input id="ght" type="password" value="${esc(S.gh.token)}" class="inp font-mono" dir="ltr" placeholder="ghp_..."/></div><div class="flex flex-wrap gap-2"><button id="pgh" class="px-4 py-2 bg-emerald-600 text-white font-bold rounded-xl">${S.busy.gh?'...':'ذخیره فوری در گیت‌هاب'}</button><button id="exj" class="px-3 py-2 bg-slate-800 rounded-xl">دانلود subs.json</button></div>`;
+
+    const subsBody=`<div class="flex justify-end"><button id="adds" class="btn-g px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">+ افزودن اشتراک جدید</button></div>${subs.length?subs.map(s=>{const u=subUrl(s.id);return`<div class="bd !border-cyan-500/25 rounded-2xl p-4 space-y-3 text-xs">
+      <div class="flex flex-wrap justify-between gap-2">
+        <div class="flex gap-2 flex-wrap"><input data-i="${esc(s.id)}" data-f="name" value="${esc(s.name)}" class="sin inp !bg-slate-900 font-bold w-36"/><select data-i="${esc(s.id)}" data-f="status" class="ssel inp !bg-slate-900 text-pink-300">${['فعال','نامحدود','اتمام حجم','منقضی شده','مسدود'].map(o=>`<option ${s.status===o?'selected':''}>${o}</option>`).join('')}</select></div>
+        <div class="flex gap-1.5 flex-wrap"><button data-po="${esc(s.id)}" class="pobtn px-3 py-1.5 bg-emerald-500 text-slate-950 font-extrabold rounded-xl">🚀 گذاشتن روی ساب</button><button data-sv="${esc(s.id)}" class="svbtn px-3 py-1.5 bg-cyan-600 text-white font-bold rounded-xl">ذخیره</button><button data-dl="${esc(s.id)}" class="dlbtn px-2.5 py-1.5 bg-rose-950 text-rose-300 rounded-xl">حذف</button></div>
+      </div>
+      <div class="flex gap-2"><input data-i="${esc(s.id)}" data-f="externalSubUrl" value="${esc(s.externalSubUrl)}" class="sin inp flex-1 !bg-slate-900 font-mono text-emerald-200" dir="ltr" placeholder="لینک ساب مبدا..."/><button data-sy="${esc(s.id)}" class="sybtn px-3 py-2 bg-emerald-600 text-white font-bold rounded-xl">${S.syncing[s.id]?'...':'دریافت حجم'}</button></div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><input data-i="${esc(s.id)}" data-f="eid" value="${esc(S.editIds[s.id]??s.id)}" class="sin inp !bg-slate-900 !border-cyan-500/50 font-mono text-cyan-200" placeholder="شناسه (حمید)"/><input data-i="${esc(s.id)}" data-f="totalSize" value="${esc(s.totalSize)}" class="sin inp !bg-slate-900" dir="ltr" placeholder="حجم کل"/><input data-i="${esc(s.id)}" data-f="expireDate" value="${esc(s.expireDate)}" class="sin inp !bg-slate-900" placeholder="انقضا"/><input data-i="${esc(s.id)}" data-f="used" value="${esc(s.used)}" class="sin inp !bg-slate-900" dir="ltr" placeholder="مصرفی"/></div>
+      <div class="space-y-1.5"><div class="flex justify-between items-center flex-wrap gap-2"><span class="text-cyan-300 font-bold">کانفیگ‌ها:</span><div class="flex gap-2 items-center"><button data-rn="${esc(s.id)}" class="rnbtn px-2.5 py-1 bg-amber-500/20 text-amber-300 rounded-lg text-[10px] font-bold">مرتب اسم از ۱</button><label class="text-[11px]"><input type="checkbox" data-lk="${esc(s.id)}" class="lkcb" ${s.manualConfigsLock?'checked':''}/> قفل دستی</label></div></div><textarea rows="3" data-i="${esc(s.id)}" data-f="rawConfigs" class="sin inp w-full !bg-slate-900 font-mono text-cyan-100" dir="ltr">${esc(s.rawConfigs)}</textarea></div>
+      <div class="flex flex-wrap gap-2 items-center justify-between bg-slate-900 p-2.5 rounded-xl"><button data-cu="${esc(u)}" class="cubtn px-4 py-1.5 bg-cyan-500 text-slate-950 font-bold rounded-xl">کپی لینک ساب (${esc(s.id)})</button><div class="flex gap-2"><button data-tg="${esc(s.id)}" class="tgbtn px-3 py-1.5 bg-sky-600 text-white font-bold rounded-xl">ارسال تلگرام</button><a href="${esc(u)}" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white font-bold rounded-xl">مشاهده</a></div></div>
+    </div>`;}).join(''):'<p class="text-center text-slate-400 py-3">هنوز اشتراکی اضافه نشده است.</p>'}`;
+
+    document.getElementById('app').innerHTML=`<div class="min-h-screen p-3 md:p-6 pb-14"><div class="max-w-4xl mx-auto space-y-3.5">
       <div class="cd rounded-3xl p-5 flex flex-wrap justify-between items-center gap-3 fade-up">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/25">⚡</div>
@@ -1027,73 +1093,13 @@ export default{
         </div>
       </div>
 
-      <div class="cd !border-cyan-500/35 rounded-3xl p-4 space-y-2.5">
-        <b class="text-xs text-cyan-300 block">🚀 گذاشتن سریع لینک روی ساب</b>
-        <div class="flex flex-col sm:flex-row gap-2"><input id="qurl" value="${esc(S.qUrl)}" class="inp flex-1 font-mono" dir="ltr" placeholder="https://panel.../sub/..."/><input id="qid" value="${esc(S.qId)}" class="inp sm:w-36" placeholder="نام ساب (مثلا حمید)"/><button id="qgo" class="btn-g px-5 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold rounded-xl text-xs">${S.busy.quick?'در حال دریافت...':'گذاشتن روی ساب'}</button></div>
-      </div>
-
-      <div class="cd !border-emerald-500/25 rounded-3xl p-4 space-y-3">
-        <button id="tpg" class="w-full flex justify-between text-xs font-bold text-emerald-300"><span>🛡️ اتصال به پنل پاسارگاد / مرزبان</span><span>${S.sec.panel?'▲':'▼'}</span></button>
-        ${S.sec.panel?`<div class="border-t border-slate-800 pt-3 space-y-3 text-xs">
-          <input id="pgu" value="${esc(S.pg.panelUrl)}" class="inp w-full font-mono" dir="ltr" placeholder="https://panel.../dashboard/#/users"/>
-          <div class="grid sm:grid-cols-3 gap-2"><input id="pgun" value="${esc(S.pg.username)}" class="inp" dir="ltr" placeholder="admin"/><input id="pgpw" type="password" value="${esc(S.pg.password)}" class="inp" dir="ltr" placeholder="password"/><div class="flex gap-1.5"><button id="pglog" class="flex-1 py-2 bg-emerald-600 text-white font-bold rounded-xl">${S.busy.pgLog?'...':(pgOk?'بروزرسانی ورود':'ورود به پنل')}</button>${pgOk?'<button id="pgout" class="px-3 bg-slate-800 rounded-xl">خروج</button>':''}</div></div>
-          ${S.pgErr?`<div class="bg-rose-950/60 border border-rose-700 text-rose-200 p-2.5 rounded-xl flex justify-between items-center gap-2"><span>${esc(S.pgErr)}</span><button id="errwk" class="px-2.5 py-1 bg-cyan-500 text-slate-950 rounded-lg font-bold shrink-0">کد Worker</button></div>`:''}
-          ${pgOk?`<div class="bg-emerald-950/20 border border-emerald-500/30 rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex flex-wrap gap-1.5">${[[30,30,'۳۰ گیگ / ۳۰ روز'],[50,30,'۵۰ گیگ / ۳۰ روز'],[100,30,'۱۰۰ گیگ / ۳۰ روز'],[0,30,'نامحدود / ۳۰ روز']].map(x=>`<button data-pgb="${x[0]}" data-pdy="${x[1]}" class="pgpre px-2.5 py-1 bg-slate-900 border border-emerald-500/30 rounded-lg text-[11px]">${x[2]}</button>`).join('')}</div>
-            <div class="grid sm:grid-cols-4 gap-2"><input id="nuu" value="${esc(S.newU.u)}" class="inp sm:col-span-2" placeholder="نام مشتری (مثلا: حمید)"/><input id="nug" type="number" value="${esc(S.newU.gb)}" class="inp" dir="ltr" placeholder="GB"/><input id="nud" type="number" value="${esc(S.newU.days)}" class="inp" dir="ltr" placeholder="روز"/></div>
-            ${S.pg.groups.length?`<div class="flex flex-wrap gap-2">${S.pg.groups.map(g=>`<label class="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded-lg"><input type="checkbox" class="pggcb" value="${g.id}" ${S.newU.gids.includes(g.id)?'checked':''}/>${esc(g.name)}</label>`).join('')}</div>`:''}
-            <div class="flex flex-wrap gap-2"><button id="pgcr" class="px-4 py-2 bg-slate-800 text-cyan-300 font-bold rounded-xl">${S.busy.pgNew?'...':'ساخت در لیست'}</button><button id="pgcro" class="btn-g flex-1 sm:flex-none px-5 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl">${S.busy.pgNew?'در حال ساخت...':'🚀 ساخت فوری و گذاشتن روی ساب'}</button></div>
-          </div>
-          <div class="bd rounded-2xl p-3 space-y-2">
-            <div class="flex justify-between items-center gap-2"><input id="pgsrc" value="${esc(S.pgSearch)}" class="inp w-44" placeholder="جستجو..."/><button id="pgref" class="px-3 py-1.5 bg-slate-800 text-cyan-300 rounded-xl font-bold">بروزرسانی لیست (${S.pgUsers.length})</button></div>
-            <div id="pgulist" class="max-h-48 overflow-y-auto divide-y divide-slate-800">${renderPgUsers()}</div>
-          </div>`:''}
-        </div>`:''}
-      </div>
-
-      <div class="cd !border-sky-500/25 rounded-3xl p-4 space-y-3">
-        <button id="ttg" class="w-full flex justify-between text-xs font-bold text-sky-300"><span>🤖 پنل مدیریت ربات تلگرام (هوش مصنوعی رایگان + لینک تست کوتاه)</span><span>${S.sec.tg?'▲':'▼'}</span></button>
-        ${S.sec.tg?`<div class="border-t border-slate-800 pt-3 space-y-3 text-xs"><div class="flex flex-wrap gap-1.5">${tgTabs.map(t=>`<button data-tt="${t[0]}" class="ttb px-3 py-1.5 rounded-xl text-[11px] font-bold ${S.botTab===t[0]?'bg-sky-500 text-slate-950':'bd'}">${t[1]}</button>`).join('')}</div>${tgBody}</div>`:''}
-      </div>
-
-      <div class="cd !border-amber-500/25 rounded-3xl p-4 space-y-3">
-        <button id="tsec" class="w-full flex justify-between text-xs font-bold text-amber-300"><span>🔐 رمز عبور پنل مدیریت، لینک ورود (#/admin) و صفحه اول</span><span>${S.sec.sec?'▲':'▼'}</span></button>
-        ${S.sec.sec?`<div class="border-t border-slate-800 pt-3 space-y-3 text-xs"><div class="flex justify-between items-center bd p-2.5 rounded-xl"><span class="font-mono text-cyan-300 truncate" dir="ltr">${esc(baseUrl()+'#/admin')}</span><button id="cpadm" class="px-2.5 py-1 bg-slate-800 rounded-lg font-bold shrink-0">کپی لینک پنل</button></div><div class="grid sm:grid-cols-2 gap-2"><input id="sau" value="${esc(S.data.settings.adminUsername)}" class="inp" dir="ltr" placeholder="نام کاربری پنل (اختیاری)"/><input id="sap" type="password" value="${esc(S.secPass)}" class="inp" dir="ltr" placeholder="رمز عبور جدید"/></div><div class="flex gap-2"><button id="sas" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl">ذخیره رمز</button>${ah?'<button id="sac" class="px-4 py-2 bg-rose-950 text-rose-300 rounded-xl">حذف رمز</button>':''}</div><div class="flex gap-2"><input id="sdef" value="${esc(S.data.settings.defaultSubId)}" class="inp flex-1" placeholder="ساب صفحه اول (خالی = پنل مدیریت)"/><button id="sad" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl">ذخیره</button></div></div>`:''}
-      </div>
-
-      <div class="cd rounded-3xl p-4 space-y-3">
-        <button id="tlbl" class="w-full flex justify-between text-xs font-bold text-violet-300"><span>✏️ نام‌گذاری کانفیگ‌ها، سازنده/پشتیبانی/چنل و متن‌های ساب</span><span>${S.sec.lbl?'▲':'▼'}</span></button>
-        ${S.sec.lbl?`<div class="border-t border-slate-800 pt-3 space-y-3 text-xs">
-          <div class="bd p-3 rounded-2xl !border-amber-500/30 space-y-2"><div class="grid sm:grid-cols-2 gap-2"><input id="cfp" value="${esc(S.data.settings.configNamePrefix)}" class="inp !bg-slate-900" placeholder="پیشوند اسم (مثلاً ♾️ یا خالی)"/><div class="flex flex-col gap-1"><label><input id="car" type="checkbox" ${S.data.settings.autoRenameConfigs?'checked':''}/> حذف اسم پنل و شماره‌گذاری از ۱</label><label><input id="csn" type="checkbox" ${S.data.settings.includeSubNameInConfig!==false?'checked':''}/> اسم اشتراک روی کانفیگ (مثل حمید 1)</label><label><input id="ccn" type="checkbox" ${S.data.settings.continuousNumbering?'checked':''}/> شماره پیوسته بین همه ساب‌ها</label></div></div><button id="rall" class="px-3.5 py-1.5 bg-amber-500 text-slate-950 font-bold rounded-xl">مرتب‌سازی اسم همه کانفیگ‌ها</button></div>
-          <div class="grid sm:grid-cols-2 gap-2"><input id="scr" value="${esc(S.data.settings.creatorName)}" class="inp" placeholder="نام سازنده"/><input id="ssu" value="${esc(S.data.settings.supportUrl)}" class="inp font-mono" dir="ltr" placeholder="لینک پشتیبانی (https://t.me/...)"/><input id="sch" value="${esc(S.data.settings.channelUrl)}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="لینک چنل (https://t.me/...)"/></div>
-          <div class="grid sm:grid-cols-3 gap-2">${Object.keys(DEF_LABELS).map(k=>`<div><span class="text-[10px] text-slate-400 block">${esc(DEF_LABELS[k])}</span><input data-lk="${k}" value="${esc(l[k]||'')}" class="lbin inp w-full"/></div>`).join('')}</div>
-          <div class="flex gap-2"><button id="lsav" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl">ذخیره متن‌ها</button><button id="lrst" class="px-3 py-2 bg-slate-800 rounded-xl">پیش‌فرض</button></div>
-        </div>`:''}
-      </div>
-
-      <div class="cd rounded-3xl p-4 space-y-3">
-        <button id="tadv" class="w-full flex justify-between text-xs font-bold"><span>⚙️ تنظیمات گیت‌هاب (subs.json) و Worker پروکسی</span><span>${S.sec.adv?'▲':'▼'}</span></button>
-        ${S.sec.adv?`<div class="border-t border-slate-800 pt-3 space-y-3 text-xs">
-          <div class="flex gap-2"><input id="prx" value="${esc(S.data.settings.proxyUrl)}" class="inp flex-1 font-mono" dir="ltr" placeholder="https://my-proxy.workers.dev"/><button id="oprk" class="px-3 py-2 bg-cyan-950 text-cyan-300 rounded-xl font-bold">کد Worker</button></div>
-          <label class="flex gap-2 text-emerald-300"><input id="agh" type="checkbox" ${S.data.settings.autoPushGh?'checked':''}/> ذخیره خودکار subs.json در گیت‌هاب</label>
-          <div class="grid sm:grid-cols-3 gap-2"><input id="ghr" value="${esc(S.gh.repo)}" class="inp font-mono" dir="ltr" placeholder="user/repo"/><input id="ghb" value="${esc(S.gh.branch)}" class="inp font-mono" dir="ltr" placeholder="main"/><input id="ght" type="password" value="${esc(S.gh.token)}" class="inp font-mono" dir="ltr" placeholder="ghp_..."/></div>
-          <div class="flex flex-wrap gap-2"><button id="pgh" class="px-4 py-2 bg-emerald-600 text-white font-bold rounded-xl">${S.busy.gh?'...':'ذخیره فوری در گیت‌هاب'}</button><button id="exj" class="px-3 py-2 bg-slate-800 rounded-xl">دانلود subs.json</button></div>
-        </div>`:''}
-      </div>
-
-      <div class="cd rounded-3xl p-4 space-y-4">
-        <div class="flex justify-between items-center"><b class="text-sm">📋 لیست اشتراک‌ها (${subs.length})</b><button id="adds" class="btn-g px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-bold rounded-xl text-xs">+ افزودن اشتراک</button></div>
-        ${subs.map(s=>{const u=subUrl(s.id);return`<div class="bd !border-cyan-500/25 rounded-2xl p-4 space-y-3 text-xs">
-          <div class="flex flex-wrap justify-between gap-2">
-            <div class="flex gap-2 flex-wrap"><input data-i="${esc(s.id)}" data-f="name" value="${esc(s.name)}" class="sin inp !bg-slate-900 font-bold w-36"/><select data-i="${esc(s.id)}" data-f="status" class="ssel inp !bg-slate-900 text-pink-300">${['فعال','نامحدود','اتمام حجم','منقضی شده','مسدود'].map(o=>`<option ${s.status===o?'selected':''}>${o}</option>`).join('')}</select></div>
-            <div class="flex gap-1.5 flex-wrap"><button data-po="${esc(s.id)}" class="pobtn px-3 py-1.5 bg-emerald-500 text-slate-950 font-extrabold rounded-xl">🚀 گذاشتن روی ساب</button><button data-sv="${esc(s.id)}" class="svbtn px-3 py-1.5 bg-cyan-600 text-white font-bold rounded-xl">ذخیره</button><button data-dl="${esc(s.id)}" class="dlbtn px-2.5 py-1.5 bg-rose-950 text-rose-300 rounded-xl">حذف</button></div>
-          </div>
-          <div class="flex gap-2"><input data-i="${esc(s.id)}" data-f="externalSubUrl" value="${esc(s.externalSubUrl)}" class="sin inp flex-1 !bg-slate-900 font-mono text-emerald-200" dir="ltr" placeholder="لینک ساب مبدا..."/><button data-sy="${esc(s.id)}" class="sybtn px-3 py-2 bg-emerald-600 text-white font-bold rounded-xl">${S.syncing[s.id]?'...':'دریافت حجم'}</button></div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><input data-i="${esc(s.id)}" data-f="eid" value="${esc(S.editIds[s.id]??s.id)}" class="sin inp !bg-slate-900 !border-cyan-500/50 font-mono text-cyan-200" placeholder="شناسه (حمید)"/><input data-i="${esc(s.id)}" data-f="totalSize" value="${esc(s.totalSize)}" class="sin inp !bg-slate-900" dir="ltr" placeholder="حجم کل"/><input data-i="${esc(s.id)}" data-f="expireDate" value="${esc(s.expireDate)}" class="sin inp !bg-slate-900" placeholder="انقضا"/><input data-i="${esc(s.id)}" data-f="used" value="${esc(s.used)}" class="sin inp !bg-slate-900" dir="ltr" placeholder="مصرفی"/></div>
-          <div class="space-y-1.5"><div class="flex justify-between items-center flex-wrap gap-2"><span class="text-cyan-300 font-bold">کانفیگ‌ها:</span><div class="flex gap-2 items-center"><button data-rn="${esc(s.id)}" class="rnbtn px-2.5 py-1 bg-amber-500/20 text-amber-300 rounded-lg text-[10px] font-bold">مرتب اسم از ۱</button><label class="text-[11px]"><input type="checkbox" data-lk="${esc(s.id)}" class="lkcb" ${s.manualConfigsLock?'checked':''}/> قفل دستی</label></div></div><textarea rows="3" data-i="${esc(s.id)}" data-f="rawConfigs" class="sin inp w-full !bg-slate-900 font-mono text-cyan-100" dir="ltr">${esc(s.rawConfigs)}</textarea></div>
-          <div class="flex flex-wrap gap-2 items-center justify-between bg-slate-900 p-2.5 rounded-xl"><button data-cu="${esc(u)}" class="cubtn px-4 py-1.5 bg-cyan-500 text-slate-950 font-bold rounded-xl">کپی لینک ساب (${esc(s.id)})</button><div class="flex gap-2"><button data-tg="${esc(s.id)}" class="tgbtn px-3 py-1.5 bg-sky-600 text-white font-bold rounded-xl">ارسال تلگرام</button><a href="${esc(u)}" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white font-bold rounded-xl">مشاهده</a></div></div>
-        </div>`;}).join('')}
-      </div>
+      ${accCard('quick','🚀','گذاشتن سریع لینک روی ساب','','!border-cyan-500/30','text-cyan-300',quickBody)}
+      ${accCard('panel','🛡️','اتصال به پنل پاسارگاد / مرزبان',pgOk?'متصل':'','!border-emerald-500/25','text-emerald-300',panelBody)}
+      ${accCard('tg','🤖','پنل مدیریت ربات تلگرام (هوش مصنوعی + لینک تست کوتاه)','','!border-sky-500/25','text-sky-300',`<div class="flex flex-wrap gap-1.5">${tgTabs.map(t=>`<button data-tt="${t[0]}" class="ttb px-3 py-1.5 rounded-xl text-[11px] font-bold ${S.botTab===t[0]?'bg-sky-500 text-slate-950':'bd'}">${t[1]}</button>`).join('')}</div>${tgBody}`)}
+      ${accCard('sec','🔐','رمز عبور پنل مدیریت، لینک ورود (#/admin) و صفحه اول',ah?'قفل فعال':'','!border-amber-500/25','text-amber-300',secBody)}
+      ${accCard('lbl','✏️','نام‌گذاری کانفیگ‌ها، سازنده/پشتیبانی/چنل و متن‌های ساب','','!border-violet-500/25','text-violet-300',lblBody)}
+      ${accCard('adv','⚙️','تنظیمات گیت‌هاب (subs.json) و Worker پروکسی',ghOk?'متصل':'','!border-slate-700/80','text-slate-200',advBody)}
+      ${accCard('subs','📋','لیست اشتراک‌ها',String(subs.length),'!border-cyan-500/25','text-cyan-200',subsBody)}
     </div></div>`;
 
     bindAdminEvents();
@@ -1112,6 +1118,7 @@ export default{
 
   function bindAdminEvents(){
     const $=id=>document.getElementById(id),on=(id,ev,fn)=>{const e=$(id);if(e)e[ev]=fn;};
+    document.querySelectorAll('.acc-btn').forEach(b=>b.onclick=()=>{const k=b.dataset.acc;S.sec[k]=!S.sec[k];render();});
     on('lkbtn','onclick',()=>{S.unlocked='';localStorage.removeItem(ULK);sessionStorage.removeItem(ULK);render();});
     on('qurl','oninput',e=>S.qUrl=e.target.value);on('qid','oninput',e=>S.qId=e.target.value);
     on('qgo','onclick',async()=>{
@@ -1126,7 +1133,6 @@ export default{
       location.hash='#/sub/'+encodeURIComponent(sub.id);
     });
 
-    on('tpg','onclick',()=>{S.sec.panel=!S.sec.panel;render();});
     on('pgu','oninput',e=>{S.pg.panelUrl=e.target.value.trim();saveJson(PGK,S.pg);});
     on('pgun','oninput',e=>{S.pg.username=e.target.value.trim();saveJson(PGK,S.pg);});
     on('pgpw','oninput',e=>{S.pg.password=e.target.value;saveJson(PGK,S.pg);});
@@ -1140,7 +1146,6 @@ export default{
     on('pgsrc','oninput',e=>{S.pgSearch=e.target.value;if($('pgulist')){$('pgulist').innerHTML=renderPgUsers();bindPgUsers();}});
     on('pgref','onclick',pgLoadUsers);bindPgUsers();
 
-    on('ttg','onclick',()=>{S.sec.tg=!S.sec.tg;render();});
     document.querySelectorAll('.ttb').forEach(b=>b.onclick=()=>{S.botTab=b.dataset.tt;render();});
     const bc=S.data.settings.botConfig;
     on('chkwh','onclick',checkWebhookStatus);
@@ -1189,7 +1194,6 @@ export default{
     document.querySelectorAll('.busv').forEach(b=>b.onclick=async()=>{const uid=b.dataset.bs,inp=Array.from(document.querySelectorAll('.buin')).find(x=>x.dataset.bu===uid);if(inp&&S.botDb.users[uid]){S.botDb.users[uid].balance=Number(inp.value)||0;await saveBotDbGh();toast('موجودی ثبت شد');}});
     on('bsave','onclick',()=>saveLocal(true,'در گیت‌هاب ذخیره شد!',true));
 
-    on('tsec','onclick',()=>{S.sec.sec=!S.sec.sec;render();});
     on('cpadm','onclick',()=>copyTxt(baseUrl()+'#/admin','لینک پنل'));
     on('sau','oninput',e=>{S.data.settings.adminUsername=e.target.value.trim();silentSave();});
     on('sap','oninput',e=>S.secPass=e.target.value);
@@ -1197,7 +1201,6 @@ export default{
     on('sac','onclick',()=>{S.data.settings.adminPasswordHash='';S.unlocked='';localStorage.removeItem(ULK);saveLocal(true,'رمز حذف شد',true);});
     on('sad','onclick',()=>{S.data.settings.defaultSubId=cleanId($('sdef').value);saveLocal(true,'ذخیره شد',true);});
 
-    on('tlbl','onclick',()=>{S.sec.lbl=!S.sec.lbl;render();});
     on('cfp','oninput',e=>{S.data.settings.configNamePrefix=e.target.value;silentSave();});
     on('car','onchange',e=>{S.data.settings.autoRenameConfigs=e.target.checked;silentSave();});
     on('csn','onchange',e=>{S.data.settings.includeSubNameInConfig=e.target.checked;silentSave();});
@@ -1210,7 +1213,6 @@ export default{
     on('lsav','onclick',()=>saveLocal(true,'متن‌ها ذخیره شدند',true));
     on('lrst','onclick',()=>{S.data.settings.labels=Object.assign({},DEF_LABELS);saveLocal(true,'بازگردانی شد',true);});
 
-    on('tadv','onclick',()=>{S.sec.adv=!S.sec.adv;render();});
     on('prx','oninput',e=>{S.data.settings.proxyUrl=e.target.value.trim();silentSave();});
     on('oprk','onclick',()=>{S.modal='proxy';renderModals();});
     on('agh','onchange',e=>{S.data.settings.autoPushGh=e.target.checked;silentSave();});
