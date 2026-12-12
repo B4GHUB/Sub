@@ -11,19 +11,20 @@
   <script id="qr-lib" src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js';s.onload=function(){window.dispatchEvent(new Event('qr-ready'));};document.head.appendChild(s);" defer></script>
   <style>
     body{font-family:'Vazirmatn',system-ui,sans-serif;margin:0;min-height:100vh;overflow-x:hidden}
-    .bg-d{background:radial-gradient(55rem 35rem at 85% -10%,rgba(6,182,212,.18),transparent 60%),radial-gradient(45rem 30rem at 10% 15%,rgba(99,102,241,.14),transparent 60%),#030712;color:#f1f5f9}
-    .bg-l{background:radial-gradient(55rem 35rem at 85% -10%,rgba(6,182,212,.15),transparent 60%),radial-gradient(45rem 30rem at 10% 15%,rgba(59,130,246,.12),transparent 60%),#f1f5f9;color:#0f172a}
-    .cd{background:linear-gradient(160deg,rgba(15,23,42,.84),rgba(15,23,42,.64));backdrop-filter:blur(18px);border:1px solid rgba(148,163,184,.16);box-shadow:0 18px 45px -15px rgba(0,0,0,.65)}
-    .cl{background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border:1px solid rgba(15,23,42,.08);box-shadow:0 18px 40px -16px rgba(15,23,42,.12)}
-    .bd{background:rgba(2,6,23,.6);border:1px solid rgba(148,163,184,.14)}
-    .bl{background:rgba(248,250,252,.92);border:1px solid rgba(15,23,42,.08)}
-    .inp{background:rgba(2,6,23,.82);border:1px solid rgba(51,65,85,.9);border-radius:.75rem;padding:.5rem .75rem;font-size:.75rem;color:#f1f5f9;outline:none}
+    .bg-d{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.2),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(139,92,246,.16),transparent 60%),radial-gradient(45rem 30rem at 50% 105%,rgba(16,185,129,.12),transparent 60%),#030712;color:#f1f5f9}
+    .bg-l{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.16),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(59,130,246,.12),transparent 60%),#f1f5f9;color:#0f172a}
+    .cd{background:linear-gradient(155deg,rgba(15,23,42,.88),rgba(15,23,42,.66));backdrop-filter:blur(20px);border:1px solid rgba(148,163,184,.18);box-shadow:0 20px 50px -15px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
+    .cl{background:rgba(255,255,255,.9);backdrop-filter:blur(18px);border:1px solid rgba(15,23,42,.08);box-shadow:0 20px 45px -16px rgba(15,23,42,.13),inset 0 1px 0 rgba(255,255,255,.9)}
+    .bd{background:rgba(2,6,23,.62);border:1px solid rgba(148,163,184,.15)}
+    .bl{background:rgba(248,250,252,.94);border:1px solid rgba(15,23,42,.08)}
+    .inp{background:rgba(2,6,23,.82);border:1px solid rgba(51,65,85,.9);border-radius:.75rem;padding:.5rem .75rem;font-size:.75rem;color:#f1f5f9;outline:none;transition:border-color .15s}
     .inp:focus{border-color:#06b6d4}
-    .btn-g{transition:transform .16s,box-shadow .18s}.btn-g:hover{transform:translateY(-1px);box-shadow:0 10px 24px -6px rgba(6,182,212,.45)}.btn-g:active{transform:scale(.98)}
-    .qr-box svg{display:block;border-radius:.75rem}
+    .btn-g{transition:transform .16s,box-shadow .18s}.btn-g:hover{transform:translateY(-1px);box-shadow:0 12px 26px -6px rgba(6,182,212,.45)}.btn-g:active{transform:scale(.98)}
+    .qr-box svg{display:block;border-radius:.85rem}
     @keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin .7s linear infinite}
     @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}.pulse-dot{animation:pulseDot 1.8s ease-in-out infinite}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.fade-up{animation:fadeUp .28s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.fade-up{animation:fadeUp .3s ease both}
+    ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:99px}
   </style>
 </head>
 <body class="bg-d">
@@ -32,10 +33,12 @@
 <div id="modal"></div>
 <script>
 (function(){
-  const SK='hamid_sub_v4',LSK='hamid_sub_panel_data_v3',GHK='hamid_sub_panel_gh_auth_v1',
-        PGK='hamid_sub_panel_pg_auth_v1',ULK='hamid_sub_panel_unlocked_hash_v1',THK='hamid_sub_panel_theme_v1',BDBK='hamid_bot_db_v1';
+  const SK='hamid_sub_v4',GHK='hamid_sub_panel_gh_auth_v1',PGK='hamid_sub_panel_pg_auth_v1',
+        ULK='hamid_sub_panel_unlocked_hash_v1',THK='hamid_sub_panel_theme_v1',BDBK='hamid_bot_db_v1';
   const PROTO_RE=/^(vless|vmess|trojan|ss|ssr|hy2|hysteria2|hysteria|tuic|wireguard|wg):\/\//i;
   const PROTO_EX=/(vless|vmess|trojan|ss|ssr|hy2|hysteria2|hysteria|tuic|wireguard|wg):\/\/[^\s"'<>\\`]+/gi;
+  const DEF_AI_URL='https://b4ghub.github.io/Site-ai/';
+  const DEF_AI_TPL='🤖 <b>هوش مصنوعی همه‌کاره و کاملاً رایگان!</b> ✨\n╭───────────────────╮\n│ 🎨 <b>تولید عکس حرفه‌ای</b> با متن\n│ 🖼 <b>ویرایش و تحلیل عکس</b> (با ارسال تصویر)\n│ 🌐 <b>طراحی سایت و کدنویسی</b> کامل\n│ 🧠 <b>پاسخ فوری به هر سوالی</b>\n│ 🔓 <b>بدون ثبت‌نام و بدون نیاز به جیمیل!</b>\n│ ⚡ <b>رایگانِ رایگان</b> — فقط پیام بدید و جواب بگیرید!\n╰───────────────────╯\n\n🔗 <b>لینک ورود به هوش مصنوعی (لمس = کپی):</b>\n<code>{ai_url}</code>\n\n👇 <i>برای ورود مستقیم روی دکمه زیر بزنید:</i>';
 
   const PROXY_WORKER=`export default {
   async fetch(request) {
@@ -55,7 +58,7 @@
 };`;
 
   function buildBotWorker(c){
-    return `// Cloudflare Worker Turbo Bot (Short Test Link + Instant Lookup + Error-Proof)
+    return `// Cloudflare Worker Turbo Bot (Short Test Link + AI Button + Instant Lookup)
 const BOT_TOKEN=${JSON.stringify(c.botToken||'')}, ADMIN_ID=${JSON.stringify(c.chatId||'')};
 const PANEL_URL=${JSON.stringify(c.panelOrigin||'')}, PANEL_USER=${JSON.stringify(c.panelUser||'')}, PANEL_PASS=${JSON.stringify(c.panelPass||'')};
 const GH_REPO=${JSON.stringify(c.ghRepo||'')}, GH_BRANCH=${JSON.stringify(c.ghBranch||'main')}, GH_TOKEN=${JSON.stringify(c.ghToken||'')}, SITE_URL=${JSON.stringify(c.siteUrl||'')};
@@ -114,7 +117,9 @@ function queueSave(env,path,getData,shaKey,kvKey,msg){
 }
 function mergeBotCfg(rb){
   rb=rb||{};
-  return Object.assign({},FB_BOT,rb,{buttons:(Array.isArray(rb.buttons)&&rb.buttons.length)?rb.buttons:FB_BOT.buttons,plans:Array.isArray(rb.plans)?rb.plans:FB_BOT.plans,testConfig:Object.assign({},FB_BOT.testConfig,rb.testConfig||{}),hourlyPost:Object.assign({},FB_BOT.hourlyPost,rb.hourlyPost||{})});
+  let btns=(Array.isArray(rb.buttons)&&rb.buttons.length)?rb.buttons.slice():FB_BOT.buttons.slice();
+  if(rb.aiUrl===undefined&&!btns.some(b=>b.action==='ai'))btns.push({text:'🤖 | هوش مصنوعی رایگان',action:'ai',style:'success',row:5,enabled:true,customReply:''});
+  return Object.assign({},FB_BOT,rb,{buttons:btns,plans:Array.isArray(rb.plans)?rb.plans:FB_BOT.plans,testConfig:Object.assign({},FB_BOT.testConfig,rb.testConfig||{}),hourlyPost:Object.assign({},FB_BOT.hourlyPost,rb.hourlyPost||{})});
 }
 function renameLinks(links,prefix,name,maxCount){
   let list=(links||[]).filter(Boolean);if(maxCount>0)list=list.slice(0,maxCount);
@@ -143,20 +148,24 @@ async function getGids(tok){
 }
 async function createAcc(pUser,gb,days,dispId,dispName,prefix,subsData,maxLinks){
   let tok=await panelTok(false);const dl=gb>0?Math.round(gb*1073741824):0,exp=days>0?new Date(Date.now()+days*86400000).toISOString():null;
-  let gids=await getGids(tok), un=pUser;
+  let gids=await getGids(tok),un=pUser;
   const postU=(t,uName,g,ex)=>fetch(PANEL_URL+'/api/user',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({username:uName,data_limit:dl,expire:ex,status:'active',group_ids:g,proxy_settings:{}})});
   let r=await postU(tok,un,gids,exp);
   if(r.status===401){tok=await panelTok(true);r=await postU(tok,un,gids,exp);}
   if(r.status===409){un=pUser+'_'+Math.floor(100+Math.random()*900);r=await postU(tok,un,gids,exp);}
   if(r.status===400||r.status===422){
-    try{const gr=await fetch(PANEL_URL+'/api/groups?offset=0&limit=50',{headers:{Authorization:'Bearer '+tok}});if(gr.ok){const gd=await gr.json(),gl=Array.isArray(gd)?gd:(gd.groups||gd.items||[]);if(gl.length){MEM.gids=[gl[0].id];gids=MEM.gids;}}}catch{}
-    r=await postU(tok,un,gids,days>0?exp:0);
-    if(r.status===422)r=await fetch(PANEL_URL+'/api/user',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?Math.floor(Date.now()/1000)+Math.round(days*86400):0,status:'active',proxies:{vless:{}}})});
+    let cloneErr='';try{cloneErr=await r.clone().text();}catch{}
+    if(/exist|already|duplicate/i.test(cloneErr)){un=pUser+'_'+Math.floor(100+Math.random()*900);r=await postU(tok,un,gids,exp);}
+    if(r.status===400||r.status===422){
+      try{const gr=await fetch(PANEL_URL+'/api/groups?offset=0&limit=50',{headers:{Authorization:'Bearer '+tok}});if(gr.ok){const gd=await gr.json(),gl=Array.isArray(gd)?gd:(gd.groups||gd.items||[]);if(gl.length){MEM.gids=[gl[0].id];gids=MEM.gids;}}}catch{}
+      r=await postU(tok,un,gids,days>0?exp:0);
+      if(r.status===422)r=await fetch(PANEL_URL+'/api/user',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?Math.floor(Date.now()/1000)+Math.round(days*86400):0,status:'active',proxies:{vless:{}}})});
+    }
   }
   let u=await r.json();if(!r.ok)throw new Error(typeof u.detail==='string'?u.detail:JSON.stringify(u.detail||'Create failed'));
   if(!u.links||!u.links.length){const g=await fetch(PANEL_URL+'/api/user/'+encodeURIComponent(u.username),{headers:{Authorization:'Bearer '+tok}});if(g.ok)u=await g.json();}
   let ext=String(u.subscription_url||'');if(ext.startsWith('/'))ext=PANEL_URL+ext;
-  const dName=dispName||dispId, expTs=days>0?Math.floor((Date.now()+days*86400000)/1000):0;
+  const dName=dispName||dispId,expTs=days>0?Math.floor((Date.now()+days*86400000)/1000):0;
   const sub={id:dispId,name:dName,panelUsername:u.username,status:'فعال',download:'0 MB',upload:'0 MB',used:'0 MB',totalSize:gb>0?gb+' GB':'∞',remainingSize:gb>0?gb+' GB':'∞',usedBytes:0,totalBytes:dl,expireDate:days>0?(days<1?Math.round(days*24)+' ساعت':Math.ceil(days)+' روز'):'بدون انقضا',expireTimestamp:expTs,externalSubUrl:ext,maxConfigs:maxLinks||0,rawConfigs:renameLinks(u.links||[],prefix,dName,maxLinks||0),updatedAt:Date.now()};
   subsData.subscriptions=subsData.subscriptions||[];
   const idx=subsData.subscriptions.findIndex(s=>s.id===dispId);
@@ -202,7 +211,7 @@ export default{
     let cid='';
     try{
       const upd=await req.json().catch(()=>({})),m=upd.message,cq=upd.callback_query;
-      if(m&&m.text&&(m.text==='/start'||(m.text.startsWith('/start ')&&!['test','buy'].includes(m.text.split(' ')[1])))){
+      if(m&&m.text&&(m.text==='/start'||(m.text.startsWith('/start ')&&!['test','buy','ai'].includes(m.text.split(' ')[1])))){
         cid=String(m.chat.id);
         const bcNow=mergeBotCfg(MEM.subs&&MEM.subs.settings&&MEM.subs.settings.botConfig);
         await tg('sendMessage',{chat_id:cid,text:bcNow.welcomeText||'سلام خوش آمدی',reply_markup:buildKb(bcNow)});
@@ -214,6 +223,10 @@ export default{
         const usr=db.users[targetCid]||{balance:0},pls=bc.plans||[];
         if(!pls.length)return tg('sendMessage',{chat_id:targetCid,text:'⚠️ هنوز پکیجی تعریف نشده است.',reply_markup:kb});
         return tgSafe({chat_id:targetCid,parse_mode:'HTML',text:'💎 <b>فروشگاه سرویس‌های اختصاصی</b>\\n━━━━━━━━━━━━━━━━━━\\n💳 <b>موجودی شما:</b> <code>'+tm(usr.balance||0)+'</code>\\n\\n👇 پکیج مورد نظر را انتخاب کنید:',reply_markup:{inline_keyboard:pls.map((p,i)=>[{text:'💎 '+p.title+' — '+tm(p.price),callback_data:'buy:'+i,style:'success'}])}});
+      }
+      function doAi(targetCid){
+        const aUrl=bc.aiUrl||FB_BOT.aiUrl;
+        return tgSafe({chat_id:targetCid,parse_mode:'HTML',text:String(bc.aiText||FB_BOT.aiText).replace(/{ai_url}/g,hEsc(aUrl)),disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🚀 ورود به هوش مصنوعی رایگان',url:aUrl,style:'success'}]]}});
       }
       if(cq){
         cid=String(cq.from.id);const d=String(cq.data||'');
@@ -277,7 +290,7 @@ export default{
         await tgSafe({chat_id:cid,parse_mode:'HTML',text:outMsg,disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🌐 ورود به سایت (لینک ساب)',url:sLink,style:'primary'},{text:'💎 خرید سرویس اصلی',callback_data:'open_buy',style:'success'}]]}});
         bg(Promise.all([queueSave(env,'subs.json',()=>MEM.subs,'subsSha','subs','Test '+shortId),queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Test '+cid)]));
       }
-      if(txt.startsWith('/start ')){usr.step='';const arg=txt.split(' ')[1]||'';if(arg==='test')return doTest(),new Response('ok');if(arg==='buy')return doBuy(cid),new Response('ok');}
+      if(txt.startsWith('/start ')){usr.step='';const arg=txt.split(' ')[1]||'';if(arg==='test'){await doTest();return new Response('ok');}if(arg==='buy'){await doBuy(cid);return new Response('ok');}if(arg==='ai'){await doAi(cid);return new Response('ok');}}
       const mb=(bc.buttons||[]).find(b=>b.enabled!==false&&b.text===txt);
       if(usr.step==='receipt'&&!mb&&(m.photo||(txt&&!txt.startsWith('/')))){
         usr.step='';
@@ -285,7 +298,7 @@ export default{
         await tg('sendMessage',{chat_id:cid,text:'✅ رسید ارسال شد؛ پس از تایید شارژ می‌شوید.',reply_markup:kb});bg(queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Receipt '+cid));return new Response('ok');
       }
       const act=mb?mb.action:'';
-      if(act==='buy')await doBuy(cid);else if(act==='test')await doTest();
+      if(act==='buy')await doBuy(cid);else if(act==='test')await doTest();else if(act==='ai')await doAi(cid);
       else if(act==='account')await tgSafe({chat_id:cid,parse_mode:'HTML',text:'🧰 <b>حساب کاربری</b>\\n👤 '+hEsc(usr.name)+'\\n🆔 <code>'+cid+'</code>\\n💳 موجودی: <code>'+tm(usr.balance||0)+'</code>\\n📦 سرویس‌ها: <code>'+(usr.services||[]).length+'</code>',reply_markup:kb});
       else if(act==='services'){const sv=usr.services||[];await tg('sendMessage',{chat_id:cid,text:sv.length?'🪫 سرویس‌های شما:':'🪫 سرویسی ندارید.',reply_markup:sv.length?{inline_keyboard:sv.slice(0,12).map(s=>[{text:'📡 '+(s.name||s.id),callback_data:'svc:'+String(s.id).slice(0,55),style:'primary'}])}:kb});}
       else if(act==='deposit'){usr.step='receipt';await tgSafe({chat_id:cid,parse_mode:'HTML',text:'💸 <b>افزایش موجودی</b>\\n💳 کارت: <code>'+hEsc(bc.cardNumber||'-')+'</code>\\n👤 به نام: '+hEsc(bc.cardOwner||'-')+'\\n\\n'+hEsc(bc.depositNote||'عکس فیش را بفرستید.'),reply_markup:kb});bg(queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Dep '+cid));}
@@ -311,7 +324,7 @@ export default{
   const DEF_TEST_TPL='🌟 <b>اشتراک تست پرسرعت شما فعال شد!</b> 🌟\n╭───────────────────╮\n│ ⚡ <b>سرعت:</b> نامحدود (VIP)\n│ 📦 <b>حجم هدیه:</b> <code>{gb} گیگابایت</code>\n│ ⏳ <b>مدت اعتبار:</b> <code>{hours} ساعت</code>\n╰───────────────────╯\n\n🔗 <b>لینک ساب کوتاه (لمس = کپی):</b>\n<code>{sub_url}</code>\n\n🔑 <b>کانفیگ اختصاصی شما (لمس = کپی):</b>\n<pre>{config}</pre>';
 
   const DEF_BOT={
-    botUsername:'',botWorkerUrl:'',
+    botUsername:'',botWorkerUrl:'',aiUrl:DEF_AI_URL,aiText:DEF_AI_TPL,
     welcomeText:'سلام خوش آمدی\n\nاین ربات توسط مجموعه @PV_B4G کد نویسی شده است.',
     cardNumber:'6037-9975-0000-0000',cardOwner:'حمید',
     depositNote:'پس از واریز، عکس فیش یا شماره پیگیری را همینجا بفرستید.',
@@ -324,7 +337,8 @@ export default{
       {text:'💸 | افزایش موجودی',action:'deposit',style:'primary',row:3,enabled:true,customReply:''},
       {text:'🪫 | سرویسهای شما',action:'services',style:'primary',row:3,enabled:true,customReply:''},
       {text:'☎️ | پشتیبانی',action:'support',style:'danger',row:4,enabled:true,customReply:''},
-      {text:'👌 | آموزش اتصال',action:'tutorial',style:'danger',row:4,enabled:true,customReply:''}
+      {text:'👌 | آموزش اتصال',action:'tutorial',style:'danger',row:4,enabled:true,customReply:''},
+      {text:'🤖 | هوش مصنوعی رایگان',action:'ai',style:'success',row:5,enabled:true,customReply:''}
     ],
     plans:[
       {title:'۱ ماهه ۳۰ گیگ',gb:30,days:30,price:60000},
@@ -369,17 +383,18 @@ export default{
 
   function loadJson(k,fb){try{const r=localStorage.getItem(k);return r?Object.assign({},fb,JSON.parse(r)):fb;}catch{return fb;}}
   function saveJson(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
-  function detectRepo(){try{const h=location.hostname;if(h.endsWith('.github.io')){const o=h.replace('.github.io',''),p=location.pathname.split('/').filter(Boolean);return o+'/'+(p[0]||o+'.github.io');}}catch{}return '';}
-  function cleanRepo(v){return String(v||'').trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/^\/+|\/+$/g,'');}
+  function detectRepo(){try{const h=location.hostname;if(h.endsWith('.github.io')){const o=h.replace('.github.io',''),p=location.pathname.split('/').filter(Boolean);return o+'/'+(p[0]||o+'.github.io');}}catch{}return'';}
+  const cleanRepo=v=>String(v||'').trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/^\/+|\/+$/g,'');
   function safeDec(s){try{return decodeURIComponent(String(s||''));}catch{return String(s||'');}}
 
   function normData(raw){
     const b=JSON.parse(JSON.stringify(DEF_DATA));
     if(!raw||typeof raw!=='object')return b;
     const rs=raw.settings||{},rb=rs.botConfig||{};
+    let btns=Array.isArray(rb.buttons)&&rb.buttons.length?rb.buttons.slice():JSON.parse(JSON.stringify(DEF_BOT.buttons));
+    if(rb.aiUrl===undefined&&!btns.some(x=>x.action==='ai'))btns.push({text:'🤖 | هوش مصنوعی رایگان',action:'ai',style:'success',row:5,enabled:true,customReply:''});
     const bc=Object.assign({},DEF_BOT,rb,{
-      buttons:Array.isArray(rb.buttons)&&rb.buttons.length?rb.buttons:JSON.parse(JSON.stringify(DEF_BOT.buttons)),
-      plans:Array.isArray(rb.plans)?rb.plans:JSON.parse(JSON.stringify(DEF_BOT.plans)),
+      buttons:btns,plans:Array.isArray(rb.plans)?rb.plans:JSON.parse(JSON.stringify(DEF_BOT.plans)),
       testConfig:Object.assign({},DEF_BOT.testConfig,rb.testConfig||{}),
       hourlyPost:Object.assign({},DEF_BOT.hourlyPost,rb.hourlyPost||{})
     });
@@ -391,10 +406,7 @@ export default{
     },s||{})):b.subscriptions;
     return{settings:st,subscriptions:subs};
   }
-  function loadData(){
-    try{const v4=localStorage.getItem(SK);if(v4)return normData(JSON.parse(v4));const v3=localStorage.getItem(LSK);if(v3){const m=normData(JSON.parse(v3));saveJson(SK,m);return m;}}catch{}
-    return JSON.parse(JSON.stringify(DEF_DATA));
-  }
+  function loadData(){try{const v4=localStorage.getItem(SK);if(v4)return normData(JSON.parse(v4));}catch{}return JSON.parse(JSON.stringify(DEF_DATA));}
   function syncIds(){S.editIds={};S.data.subscriptions.forEach(s=>S.editIds[s.id]=s.id);}
   function silentSave(){saveJson(SK,S.data);}
   function saveLocal(reRender,msg,autoGh){
@@ -413,10 +425,7 @@ export default{
     el.innerHTML=`<div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl shadow-2xl border text-xs sm:text-sm font-bold text-white max-w-[92vw] flex items-center gap-2 backdrop-blur-xl fade-up ${err?'bg-rose-600/95 border-rose-400/60':'bg-emerald-600/95 border-emerald-400/60'}"><span>${err?'⚠️':'✅'}</span><span>${esc(msg)}</span></div>`;
     S.toastT=setTimeout(()=>el.innerHTML='',3000);
   }
-  function copyTxt(t,lbl){
-    if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast((lbl||'متن')+' کپی شد!')).catch(()=>fbCopy(t,lbl));
-    else fbCopy(t,lbl);
-  }
+  function copyTxt(t,lbl){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast((lbl||'متن')+' کپی شد!')).catch(()=>fbCopy(t,lbl));else fbCopy(t,lbl);}
   function fbCopy(t,lbl){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast((lbl||'متن')+' کپی شد!');}catch{toast('کپی ناموفق بود',true);}}
   function b64e(s){const u=new TextEncoder().encode(String(s));let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b);}
   function b64u(s){return b64e(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
@@ -570,9 +579,11 @@ export default{
     const org=panelOrigin(S.pg.panelUrl);if(!org)throw new Error('آدرس پنل وارد نشده');
     const url=org+path,o=Object.assign({method:'GET',headers:{}},opts||{});
     if(S.pg.token&&!o.noAuth)o.headers=Object.assign({Authorization:'Bearer '+S.pg.token},o.headers);
-    let r=null,err=null;try{r=await fSig(url,5000,null,o);}catch(e){err=e;}
-    if(!r&&isUrl(S.data.settings.proxyUrl))r=await fSig(pUrl(S.data.settings.proxyUrl,url),7000,null,o);
-    else if(!r&&err)throw new Error('خطای CORS! کد Worker پروکسی را در تنظیمات بگذارید.');
+    let r=null;try{r=await fSig(url,5000,null,o);}catch{}
+    if(!r){
+      if(isUrl(S.data.settings.proxyUrl)){try{r=await fSig(pUrl(S.data.settings.proxyUrl,url),7000,null,o);}catch{}}
+      if(!r)throw new Error('اتصال به پنل برقرار نشد (CORS یا تایم‌اوت). Worker پروکسی را در تنظیمات بگذارید.');
+    }
     if(r.status===401&&!o.noAuth&&!retry&&S.pg.username&&S.pg.password){
       try{
         const lr=await pgReq('/api/admin/token',{method:'POST',noAuth:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:S.pg.username,password:S.pg.password,grant_type:'password'}).toString()},true);
@@ -594,7 +605,7 @@ export default{
     }catch(e){S.pgErr=e.message;toast('خطای ورود: '+e.message,true);}
     finally{S.busy.pgLog=false;render();}
   }
-  async function pgLoadGroups(){try{const r=await pgReq('/api/groups?offset=0&limit=100');const l=Array.isArray(r)?r:(r.groups||r.items||[]);S.pg.groups=l.map(g=>({id:g.id,name:g.name||('گروه '+g.id)}));if(!S.newU.gids.length)S.newU.gids=S.pg.groups.map(g=>g.id);saveJson(PGK,S.pg);}catch{}}
+  async function pgLoadGroups(){try{const r=await pgReq('/api/groups?offset=0&limit=100'),l=Array.isArray(r)?r:(r.groups||r.items||[]);S.pg.groups=l.map(g=>({id:g.id,name:g.name||('گروه '+g.id)}));if(!S.newU.gids.length)S.newU.gids=S.pg.groups.map(g=>g.id);saveJson(PGK,S.pg);}catch{}}
   async function pgLoadUsers(){S.busy.pgUsers=true;render();try{const r=await pgReq('/api/users?offset=0&limit=100');S.pgUsers=Array.isArray(r)?r:(r.users||r.items||[]);}catch(e){S.pgErr=e.message;}finally{S.busy.pgUsers=false;render();}}
 
   function mapPgUser(u,dispId,maxLinks,dispName){
@@ -629,7 +640,8 @@ export default{
     async function attempt(un,gArr){
       try{return await pgReq('/api/user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:expIso,status:'active',group_ids:gArr,proxy_settings:{}})});}
       catch(e){
-        if((e.status===400||e.status===422)&&!String(e.message).includes('Username')){
+        if(/exist|already|duplicate/i.test(String(e.message)))throw Object.assign(e,{dup:true});
+        if(e.status===400||e.status===422){
           await pgLoadGroups();const allG=S.pg.groups.map(x=>x.id);
           if(allG.length&&JSON.stringify(gArr)!==JSON.stringify(allG))return pgReq('/api/user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?expIso:0,status:'active',group_ids:allG,proxy_settings:{}})});
           if(e.status===422)return pgReq('/api/user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?Math.floor(Date.now()/1000)+Math.round(days*86400):0,status:'active',proxies:{vless:{}}})});
@@ -637,7 +649,7 @@ export default{
         throw e;
       }
     }
-    let cr;try{cr=await attempt(pUser,gids);}catch(e){if(e.status===409||/exist|already|duplicate/i.test(e.message))cr=await attempt(pUser+'_'+Math.floor(100+Math.random()*900),gids);else throw e;}
+    let cr;try{cr=await attempt(pUser,gids);}catch(e){if(e.status===409||e.dup)cr=await attempt(pUser+'_'+Math.floor(100+Math.random()*900),gids);else throw e;}
     const sub=await fillPgConfigs(mapPgUser(cr,dispId,maxLinks||0,dispName),cr.username,maxLinks||0);
     delete S.delIds[sub.id];
     const i=S.data.subscriptions.findIndex(s=>s.id===sub.id);if(i!==-1)S.data.subscriptions[i]=sub;else S.data.subscriptions.unshift(sub);
@@ -690,13 +702,11 @@ export default{
   }
 
   async function saveBotDbGh(){
-    saveJson(BDBK,S.botDb);
-    if(!S.gh.repo||!S.gh.token)return;
+    saveJson(BDBK,S.botDb);if(!S.gh.repo||!S.gh.token)return;
     try{
       const url=`https://api.github.com/repos/${S.gh.repo}/contents/bot_db.json`,br=S.gh.branch||'main';
       const g=await fetch(url+'?ref='+encodeURIComponent(br)+'&t='+Date.now(),{headers:{Authorization:'Bearer '+S.gh.token}});
-      const sha=g.ok?(await g.json()).sha:S.botDbSha;
-      const pay={message:'Bot DB update',branch:br,content:b64e(JSON.stringify(S.botDb,null,2))};if(sha)pay.sha=sha;
+      const sha=g.ok?(await g.json()).sha:S.botDbSha,pay={message:'Bot DB update',branch:br,content:b64e(JSON.stringify(S.botDb,null,2))};if(sha)pay.sha=sha;
       const p=await fetch(url,{method:'PUT',headers:{Authorization:'Bearer '+S.gh.token,'Content-Type':'application/json'},body:JSON.stringify(pay)});
       if(p.ok)S.botDbSha=(await p.json()).content.sha;
     }catch{}
@@ -707,9 +717,7 @@ export default{
     const tu=S.botDb.users[uid]||(S.botDb.users[uid]={id:uid,name:'کاربر',balance:0,testUsed:0,testBonus:0,services:[]});
     tu.testBonus=(Number(tu.testBonus)||0)+1;
     const wk=String((S.data.settings.botConfig&&S.data.settings.botConfig.botWorkerUrl)||'').trim(),tok=String(S.data.settings.telegramBotToken||'').trim();
-    if(isUrl(wk)&&tok){
-      try{const r=await fSig(wk.replace(/\/+$/,'')+'/?allow_test='+encodeURIComponent(uid)+'&key='+encodeURIComponent(tok.slice(0,12)),5000);if(r.ok){saveJson(BDBK,S.botDb);toast('اجازه تست مجدد صادر شد!');render();return;}}catch{}
-    }
+    if(isUrl(wk)&&tok){try{const r=await fSig(wk.replace(/\/+$/,'')+'/?allow_test='+encodeURIComponent(uid)+'&key='+encodeURIComponent(tok.slice(0,12)),5000);if(r.ok){saveJson(BDBK,S.botDb);toast('اجازه تست مجدد صادر شد!');render();return;}}catch{}}
     await Promise.all([saveBotDbGh(),tok?tgSafe({chat_id:uid,parse_mode:'HTML',text:'🎁 <b>اجازه تست مجدد فعال شد!</b>\n👇 روی دکمه <b>🔮 | سرویس تست</b> بزنید!'}).catch(()=>{}):Promise.resolve()]);
     toast('اجازه ۱ تست دیگر برای '+uid+' ثبت شد!');render();
   }
@@ -742,6 +750,10 @@ export default{
       const usr=S.botDb.users[targetCid]||{balance:0},pls=bc.plans||[];
       if(!pls.length)return tgCall('sendMessage',{chat_id:targetCid,text:'⚠️ هنوز پکیجی تعریف نشده است.',reply_markup:kb});
       return tgSafe({chat_id:targetCid,parse_mode:'HTML',text:'💎 <b>فروشگاه سرویس‌های اختصاصی</b>\n━━━━━━━━━━━━━━━━━━\n💳 <b>موجودی شما:</b> <code>'+tm(usr.balance||0)+'</code>\n\n👇 پکیج مورد نظر را انتخاب کنید:',reply_markup:{inline_keyboard:pls.map((p,i)=>[{text:'💎 '+p.title+' — '+tm(p.price),callback_data:'buy:'+i,style:'success'}])}});
+    }
+    function doAi(targetCid){
+      const aUrl=bc.aiUrl||DEF_AI_URL;
+      return tgSafe({chat_id:targetCid,parse_mode:'HTML',text:String(bc.aiText||DEF_AI_TPL).replace(/{ai_url}/g,hEsc(aUrl)),disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🚀 ورود به هوش مصنوعی رایگان',url:aUrl,style:'success'}]]}});
     }
     if(upd.callback_query){
       const cq=upd.callback_query,cid=String(cq.from.id),d=String(cq.data||'');
@@ -805,15 +817,15 @@ export default{
       await tgSafe({chat_id:cid,parse_mode:'HTML',text:outMsg,disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🌐 ورود به سایت (لینک ساب)',url:sLink,style:'primary'},{text:'💎 خرید سرویس اصلی',callback_data:'open_buy',style:'success'}]]}});
       saveLocal(false,false,true);saveBotDbGh();
     }
-    if(txt==='/start'||txt.startsWith('/start ')){usr.step='';const arg=txt.split(' ')[1]||'';if(arg==='test')return doTest();if(arg==='buy')return doBuy(cid);await tgCall('sendMessage',{chat_id:cid,text:bc.welcomeText||'سلام خوش آمدی',reply_markup:kb});if(isNew)saveBotDbGh();return;}
+    if(txt==='/start'||txt.startsWith('/start ')){usr.step='';const arg=txt.split(' ')[1]||'';if(arg==='test')return doTest();if(arg==='buy')return doBuy(cid);if(arg==='ai')return doAi(cid);await tgCall('sendMessage',{chat_id:cid,text:bc.welcomeText||'سلام خوش آمدی',reply_markup:kb});if(isNew)saveBotDbGh();return;}
     const mb=(bc.buttons||[]).find(b=>b.enabled!==false&&b.text===txt);
     if(usr.step==='receipt'&&!mb&&(m.photo||(txt&&!txt.startsWith('/')))){
       usr.step='';
-      if(adminId){const inf='💳 فیش واریزی از '+usr.name+' ('+cid+')'+(txt?'\n📝 '+txt:''),mk={inline_keyboard:[[{text:'✅ +50k',callback_data:'pay:'+cid+':50000',style:'success'},{text:'✅ +100k',callback_data:'pay:'+cid+':100000',style:'success'},{text:'✅ +200k',callback_data:'pay:'+cid+':200000',style:'success'}],[{text:'❌ رد',callback_data:'pay:'+cid+':0',style:'danger'}]]};await(m.photo?tgCall('sendPhoto',{chat_id:adminId,photo:m.photo[m.photo.length-1].file_id,caption:inf,reply_markup:mk}):tgCall('sendMessage',{chat_id:adminId,text:inf,reply_markup:mk}));}
+      if(adminId){const inf='💳 فیش واریزی از '+usr.name+' ('+cid+')'+(txt?'\n📝 '+txt:''),mk={inline_keyboard:[[{text:'✅ +50k',callback_data:'pay:'+cid+':50000',style:'success'},{text:'✅ +100k',callback_data:'pay:'+cid+':100000',style:'success'},{text:'✅ +200k',callback_data:'pay:'+cid+':200000',style:'success'}],[{text:'❌ رد',callback_data:'pay:'+cid+':0',style:'danger'}]]};await(m.photo?tgCall('sendPhoto',{chat_id:adminId,photo:m.photo[m.photo.length-1].file_id,caption:inf,reply_markup:mk}):tg('sendMessage',{chat_id:adminId,text:inf,reply_markup:mk}));}
       await tgCall('sendMessage',{chat_id:cid,text:'✅ رسید ارسال شد؛ پس از تایید شارژ می‌شوید.',reply_markup:kb});saveBotDbGh();return;
     }
     const act=mb?mb.action:'';
-    if(act==='buy')await doBuy(cid);else if(act==='test')await doTest();
+    if(act==='buy')await doBuy(cid);else if(act==='test')await doTest();else if(act==='ai')await doAi(cid);
     else if(act==='account')await tgSafe({chat_id:cid,parse_mode:'HTML',text:'🧰 <b>حساب کاربری</b>\n👤 '+hEsc(usr.name)+'\n🆔 <code>'+cid+'</code>\n💳 موجودی: <code>'+tm(usr.balance||0)+'</code>\n📦 سرویس‌ها: <code>'+(usr.services||[]).length+'</code>',reply_markup:kb});
     else if(act==='services'){const sv=usr.services||[];await tgCall('sendMessage',{chat_id:cid,text:sv.length?'🪫 سرویس‌های شما:':'🪫 سرویسی ندارید.',reply_markup:sv.length?{inline_keyboard:sv.slice(0,12).map(s=>[{text:'📡 '+(s.name||s.id),callback_data:'svc:'+String(s.id).slice(0,55),style:'primary'}])}:kb});}
     else if(act==='deposit'){usr.step='receipt';await tgSafe({chat_id:cid,parse_mode:'HTML',text:'💸 <b>افزایش موجودی</b>\n💳 کارت: <code>'+hEsc(bc.cardNumber||'-')+'</code>\n👤 به نام: '+hEsc(bc.cardOwner||'-')+'\n\n'+hEsc(bc.depositNote||'عکس فیش را بفرستید.'),reply_markup:kb});saveBotDbGh();}
@@ -843,7 +855,7 @@ export default{
   const L=()=>Object.assign({},DEF_LABELS,(S.remoteSet&&S.remoteSet.labels)||{},S.data.settings.labels||{});
   function qrSvg(txt,px){
     const k=px+'|'+txt;if(qrCache.has(k))return qrCache.get(k);
-    try{if(typeof qrcode==='function'){const q=qrcode(0,'M');q.addData(txt||' ');q.make();const cs=Math.max(2,Math.floor(px/q.getModuleCount())),s=q.createSvgTag(cs,0).replace('<svg ',`<svg style="width:${px}px;height:${px}px" `);qrCache.set(k,s);return s;}}catch{}
+    try{if(typeof qrcode==='function'){const q=qrcode(0,'L');q.addData(txt||' ');q.make();const cs=Math.max(2,Math.floor(px/q.getModuleCount())),s=q.createSvgTag(cs,0).replace('<svg ',`<svg style="width:${px}px;height:${px}px" `);qrCache.set(k,s);return s;}}catch{}
     return`<div style="width:${px}px;height:${px}px" class="flex items-center justify-center bg-slate-100 text-slate-500 text-xs rounded-xl font-bold">QR</div>`;
   }
 
@@ -852,7 +864,7 @@ export default{
     if(S.modal==='proxy'||S.modal==='tgWorker'){
       const isTg=S.modal==='tgWorker',gids=S.newU.gids.length?S.newU.gids:(S.pg.groups.length?S.pg.groups.map(g=>g.id):[1]);
       const code=isTg?buildBotWorker({botToken:S.data.settings.telegramBotToken,chatId:S.data.settings.telegramChatId,panelOrigin:panelOrigin(S.pg.panelUrl),panelUser:S.pg.username,panelPass:S.pg.password,ghRepo:S.gh.repo,ghBranch:S.gh.branch,ghToken:S.gh.token,siteUrl:baseUrl(),botConfig:S.data.settings.botConfig,prefix:S.data.settings.configNamePrefix,gids}):PROXY_WORKER;
-      m.innerHTML=`<div id="mbd" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 fade-up"><div class="cd rounded-3xl p-5 max-w-xl w-full space-y-3"><div class="flex justify-between items-center"><b class="text-sm text-cyan-300">${isTg?'کد ربات ۲۴ ساعته (لینک تست کوتاه + پاسخ آنی)':'کد Worker پروکسی'}</b><button id="mcl" class="w-8 h-8 flex items-center justify-center bg-slate-800 rounded-xl text-sm">×</button></div>${isTg?'<div class="text-[11px] text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3 space-y-1"><p>۱. این کد را در Cloudflare Workers بسازید و Deploy بزنید.</p><p>۲. آدرس Worker را در «آدرس Worker ربات» بگذارید و دکمه <b>اتصال ۲۴ ساعته</b> را بزنید.</p></div>':''}<pre class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-[11px] font-mono text-cyan-200 overflow-x-auto max-h-60" dir="ltr">${esc(code)}</pre><button id="mcp" class="btn-g w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">کپی کد Worker</button></div></div>`;
+      m.innerHTML=`<div id="mbd" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 fade-up"><div class="cd rounded-3xl p-5 max-w-xl w-full space-y-3"><div class="flex justify-between items-center"><b class="text-sm text-cyan-300">${isTg?'کد ربات ۲۴ ساعته (لینک تست کوتاه + هوش مصنوعی + پاسخ آنی)':'کد Worker پروکسی'}</b><button id="mcl" class="w-8 h-8 flex items-center justify-center bg-slate-800 rounded-xl text-sm">×</button></div>${isTg?'<div class="text-[11px] text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3 space-y-1"><p>۱. این کد را در Cloudflare Workers بسازید و Deploy بزنید.</p><p>۲. آدرس Worker را در «آدرس Worker ربات» بگذارید و دکمه <b>اتصال ۲۴ ساعته</b> را بزنید.</p></div>':''}<pre class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-[11px] font-mono text-cyan-200 overflow-x-auto max-h-60" dir="ltr">${esc(code)}</pre><button id="mcp" class="btn-g w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">کپی کد Worker</button></div></div>`;
       document.getElementById('mbd').onclick=e=>{if(e.target.id==='mbd'){S.modal='';renderModals();}};
       document.getElementById('mcl').onclick=()=>{S.modal='';renderModals();};
       document.getElementById('mcp').onclick=()=>copyTxt(code,'کد Worker');
@@ -891,7 +903,7 @@ export default{
     if(!sub){document.getElementById('app').innerHTML=`<div class="min-h-screen flex items-center justify-center p-6"><div class="${card} rounded-3xl p-7 text-center space-y-4 max-w-sm fade-up"><div class="text-3xl">🔍</div><p class="text-sm font-extrabold">اشتراک «${esc(id)}» یافت نشد</p><a href="#/admin" class="btn-g inline-block px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">ورود به پنل مدیریت</a></div></div>`;return;}
 
     if(isUrl(sub.externalSubUrl)&&!S.autoSynced[sub.id]){S.autoSynced[sub.id]=true;setTimeout(()=>syncSub(sub,!isP&&!isD&&!S.remoteMap[sub.id],true,false),0);}
-    const impUrl=isUrl(sub.externalSubUrl)?sub.externalSubUrl:location.href;
+    const hasExt=isUrl(sub.externalSubUrl),impUrl=hasExt?sub.externalSubUrl:location.href;
     const cfgs=(sub.rawConfigs||'').split('\n').map(x=>x.trim()).filter(Boolean).map((uri,i)=>{
       let tag='سرور '+(i+1),pr=(uri.match(/^([a-z0-9]+):\/\//i)||[])[1]||'CFG';
       if(/^vmess:\/\//i.test(uri)){try{const j=JSON.parse(b64d(uri.slice(8)));if(j.ps)tag=j.ps;}catch{}}
@@ -904,23 +916,24 @@ export default{
     const cn=st.creatorName||rs.creatorName||'',sup=st.supportUrl||rs.supportUrl||'',ch=st.channelUrl||rs.channelUrl||'';
     const r=32,circ=2*Math.PI*r,offset=circ-(pct/100)*circ;
 
-    const apps=[
-      {n:'v2rayNG',u:'v2rayng://install-sub?url='+encodeURIComponent(impUrl)+'&name='+encodeURIComponent(sub.name||sub.id),c:'text-emerald-300 border-emerald-500/30 bg-emerald-500/10'},
-      {n:'Hiddify',u:'hiddify://import/'+encodeURIComponent(impUrl)+'#'+encodeURIComponent(sub.name||sub.id),c:'text-cyan-300 border-cyan-500/30 bg-cyan-500/10'},
-      {n:'Streisand',u:'streisand://import/'+impUrl,c:'text-violet-300 border-violet-500/30 bg-violet-500/10'},
-      {n:'V2Box',u:'v2box://install-sub?url='+encodeURIComponent(impUrl)+'&name='+encodeURIComponent(sub.name||sub.id),c:'text-amber-300 border-amber-500/30 bg-amber-500/10'}
-    ];
+    const appBase=hasExt?impUrl:(cfgs[0]?cfgs[0].uri:'');
+    const apps=appBase?[
+      {n:'v2rayNG',u:hasExt?('v2rayng://install-sub?url='+encodeURIComponent(impUrl)+'&name='+encodeURIComponent(sub.name||sub.id)):appBase,c:'text-emerald-300 border-emerald-500/30 bg-emerald-500/10'},
+      {n:'Hiddify',u:'hiddify://import/'+encodeURIComponent(appBase)+'#'+encodeURIComponent(sub.name||sub.id),c:'text-cyan-300 border-cyan-500/30 bg-cyan-500/10'},
+      {n:'Streisand',u:'streisand://import/'+appBase,c:'text-violet-300 border-violet-500/30 bg-violet-500/10'},
+      {n:'V2Box',u:hasExt?('v2box://install-sub?url='+encodeURIComponent(impUrl)+'&name='+encodeURIComponent(sub.name||sub.id)):appBase,c:'text-amber-300 border-amber-500/30 bg-amber-500/10'}
+    ]:[];
 
     document.getElementById('app').innerHTML=`<div class="min-h-screen pb-14"><main class="max-w-xl mx-auto px-3.5 pt-5 space-y-4">
       <div class="${card} rounded-[28px] p-4 sm:p-5 space-y-4 fade-up">
         <div class="flex items-center justify-between border-b ${lt?'border-slate-200':'border-slate-800/80'} pb-3 gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-black shadow-lg shadow-cyan-500/20 shrink-0">⚡</div>
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600 flex items-center justify-center text-white font-black shadow-lg shadow-cyan-500/25 shrink-0">⚡</div>
             <div class="min-w-0"><b class="text-sm font-extrabold block truncate">${esc(l.headerTitle)}</b><span class="text-xs ${mut} truncate block">${esc(sub.name||sub.id)}</span></div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${isWarn?'bg-rose-500/15 text-rose-400 border-rose-500/40':'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'}"><span class="w-1.5 h-1.5 rounded-full pulse-dot bg-current"></span>${esc(sub.status)}</span>
-            ${isUrl(sub.externalSubUrl)?`<button id="rfbtn" class="w-8 h-8 flex items-center justify-center rounded-full ${box} text-xs"><span class="${S.syncing[sub.id]?'inline-block spin':''}">🔄</span></button>`:''}
+            ${hasExt?`<button id="rfbtn" class="w-8 h-8 flex items-center justify-center rounded-full ${box} text-xs"><span class="${S.syncing[sub.id]?'inline-block spin':''}">🔄</span></button>`:''}
             <button id="thbtn" class="w-8 h-8 flex items-center justify-center rounded-full ${box} text-xs">${lt?'🌙':'☀️'}</button>
           </div>
         </div>
@@ -938,30 +951,27 @@ export default{
             </div>
           </div>
           <div class="space-y-1 text-xs">
-            <div class="${mut}">${esc(l.usedLabel)}: <b class="font-mono ${lt?'text-slate-900':'text-white'}" dir="ltr">${esc(sub.used||'0 MB')}</b></div>
-            <div class="${mut}">${esc(l.totalLabel)}: <b class="font-mono ${lt?'text-slate-900':'text-white'}" dir="ltr">${esc(sub.totalSize||'∞')}</b></div>
-            <div class="${mut}">${esc(l.remainingLabel)}: <b class="font-mono text-emerald-400" dir="ltr">${esc(sub.remainingSize||'∞')}</b></div>
+            <div class="${mut}">📊 ${esc(l.usedLabel)}: <b class="font-mono ${lt?'text-slate-900':'text-white'}" dir="ltr">${esc(sub.used||'0 MB')}</b></div>
+            <div class="${mut}">📦 ${esc(l.totalLabel)}: <b class="font-mono ${lt?'text-slate-900':'text-white'}" dir="ltr">${esc(sub.totalSize||'∞')}</b></div>
+            <div class="${mut}">💎 ${esc(l.remainingLabel)}: <b class="font-mono text-emerald-400" dir="ltr">${esc(sub.remainingSize||'∞')}</b></div>
           </div>
         </div>
 
         <div class="${box} rounded-3xl p-4 flex flex-col items-center space-y-3">
-          <div class="bg-white p-3 rounded-2xl qr-box shadow-lg">${qrSvg(impUrl,165)}</div>
+          <div class="bg-white p-3 rounded-2xl qr-box shadow-lg ring-4 ring-cyan-500/10">${qrSvg(impUrl,165)}</div>
           <div class="w-full flex flex-col sm:flex-row gap-2">
-            <button id="cpsub" class="btn-g flex-1 py-2.5 px-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">📋 ${esc(l.copySubBtn)}</button>
-            ${isUrl(sub.externalSubUrl)?`<button id="cppg" class="py-2.5 px-3 ${box} rounded-xl text-xs font-bold">🔗 ${esc(l.copyPageBtn)}</button>`:''}
+            <button id="cpsub" class="btn-g flex-1 py-2.5 px-4 bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">📋 ${esc(l.copySubBtn)}</button>
+            ${hasExt?`<button id="cppg" class="py-2.5 px-3 ${box} rounded-xl text-xs font-bold">🔗 ${esc(l.copyPageBtn)}</button>`:''}
           </div>
-          <div class="w-full pt-1">
-            <span class="text-[10px] ${mut} block text-center mb-1.5">📲 اتصال سریع در اپلیکیشن‌ها:</span>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${apps.map(a=>`<a href="${esc(a.u)}" class="py-1.5 px-2 rounded-xl border ${a.c} text-[11px] font-bold text-center">${esc(a.n)}</a>`).join('')}</div>
-          </div>
+          ${apps.length?`<div class="w-full pt-1"><span class="text-[10px] ${mut} block text-center mb-1.5">📲 اتصال سریع در اپلیکیشن‌ها:</span><div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${apps.map(a=>`<a href="${esc(a.u)}" class="py-1.5 px-2 rounded-xl border ${a.c} text-[11px] font-bold text-center hover:scale-[1.02] transition">${esc(a.n)}</a>`).join('')}</div></div>`:''}
         </div>
 
         <div class="${box} rounded-2xl divide-y ${lt?'divide-slate-200':'divide-slate-800/80'} text-xs">
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">${esc(l.idLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.id)}</span></div>
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">${esc(l.downloadLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.download||'0 MB')}</span></div>
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">${esc(l.uploadLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.upload||'0 MB')}</span></div>
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">${esc(l.lastActivityLabel)}</span><span class="text-[11px]">${esc(sub.lastActivity||nowFa())}</span></div>
-          <div class="flex justify-between px-4 py-2"><span class="${mut}">${esc(l.expireLabel)}</span><span class="text-[11px] font-semibold text-cyan-400">${esc(liveExp)}</span></div>
+          <div class="flex justify-between px-4 py-2"><span class="${mut}">🆔 ${esc(l.idLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.id)}</span></div>
+          <div class="flex justify-between px-4 py-2"><span class="${mut}">📥 ${esc(l.downloadLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.download||'0 MB')}</span></div>
+          <div class="flex justify-between px-4 py-2"><span class="${mut}">📤 ${esc(l.uploadLabel)}</span><span class="font-mono" dir="ltr">${esc(sub.upload||'0 MB')}</span></div>
+          <div class="flex justify-between px-4 py-2"><span class="${mut}">🕒 ${esc(l.lastActivityLabel)}</span><span class="text-[11px]">${esc(sub.lastActivity||nowFa())}</span></div>
+          <div class="flex justify-between px-4 py-2"><span class="${mut}">⏳ ${esc(l.expireLabel)}</span><span class="text-[11px] font-semibold text-cyan-400">${esc(liveExp)}</span></div>
         </div>
       </div>
 
@@ -990,13 +1000,13 @@ export default{
     }
 
     const bc=S.data.settings.botConfig,l=L(),subs=S.data.subscriptions;
-    const tgTabs=[['connect','اتصال ۲۴ ساعته'],['buttons','کلیدهای ربات'],['texts','متن‌ها و پشتیبانی'],['plans','پکیج فروش'],['test','تست و متن جذاب'],['hourly','ارسال ساعتی'],['users','کاربران و تست']];
+    const tgTabs=[['connect','اتصال ۲۴ ساعته'],['buttons','کلیدهای ربات'],['texts','متن‌ها و هوش مصنوعی'],['plans','پکیج فروش'],['test','تست و متن جذاب'],['hourly','ارسال ساعتی'],['users','کاربران و تست']];
     const whOk=Boolean(S.webhookInfo&&S.webhookInfo.url),pgOk=Boolean(S.pg.token),ghOk=Boolean(S.gh.repo&&S.gh.token);
 
     let tgBody='';
     if(S.botTab==='connect') tgBody=`<div class="p-2.5 rounded-xl border text-[11px] flex justify-between items-center flex-wrap gap-2 ${whOk?'bg-emerald-950/50 border-emerald-500/40 text-emerald-300':'bg-amber-950/40 border-amber-500/40 text-amber-200'}"><span>${whOk?('✅ ربات ۲۴ ساعته متصل است: '+esc(S.webhookInfo.url)):'⚠️ برای کارکرد فوری /start حتی وقتی مرورگر بسته است: Worker زیر را Deploy کنید و Webhook را بزنید.'}</span><button id="chkwh" class="px-2.5 py-1 bg-slate-900 text-cyan-300 rounded-lg font-bold shrink-0">بررسی وضعیت</button></div><div class="grid sm:grid-cols-2 gap-2.5"><input id="tgtok" type="password" value="${esc(S.data.settings.telegramBotToken)}" class="inp font-mono" dir="ltr" placeholder="Bot Token"/><input id="tgcid" value="${esc(S.data.settings.telegramChatId)}" class="inp font-mono" dir="ltr" placeholder="Admin Chat ID"/><input id="tgwk" value="${esc(bc.botWorkerUrl||'')}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="آدرس Cloudflare Worker ربات (https://...workers.dev)"/></div><label class="flex items-center gap-2 text-xs"><input id="tgas" type="checkbox" ${S.data.settings.telegramAutoSend?'checked':''}/> ارسال خودکار ساب جدید به تلگرام</label>${bc.botUsername?`<div class="text-xs text-emerald-300">ربات متصل: <a href="https://t.me/${esc(bc.botUsername)}" target="_blank" class="underline font-bold" dir="ltr">@${esc(bc.botUsername)}</a></div>`:''}<div class="flex flex-wrap gap-2"><button id="tgwbtn" class="px-4 py-2 bg-amber-500 text-slate-950 font-extrabold rounded-xl text-xs">۱. دریافت کد Worker ۲۴ ساعته</button><button id="tgwh" class="px-4 py-2 bg-sky-500 text-slate-950 font-extrabold rounded-xl text-xs">۲. اتصال ۲۴ ساعته (Set Webhook)</button><button id="tglive" class="px-3 py-2 ${S.liveBot.on?'bg-rose-600 text-white':'bg-emerald-600 text-white'} font-bold rounded-xl text-xs">${S.liveBot.on?'⏹ توقف تست زنده':'▶️ تست زنده در مرورگر'}</button><button id="tgmenu" class="px-3 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ارسال کلیدها به تلگرام</button></div>`;
-    else if(S.botTab==='buttons') tgBody=`<div class="flex justify-between"><span class="text-slate-400">کلیدهای رنگی ربات:</span><button id="badd" class="px-3 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">+ افزودن کلید</button></div><div class="space-y-2">${bc.buttons.map((b,i)=>`<div class="bd rounded-xl p-2.5 space-y-2"><div class="grid sm:grid-cols-4 gap-2"><input data-bi="${i}" data-bf="text" value="${esc(b.text)}" class="bbin inp sm:col-span-2 !bg-slate-900"/><select data-bi="${i}" data-bf="style" class="bbsl inp !bg-slate-900"><option value="success" ${b.style==='success'?'selected':''}>سبز</option><option value="primary" ${b.style==='primary'?'selected':''}>آبی</option><option value="danger" ${b.style==='danger'?'selected':''}>قرمز</option><option value="default" ${b.style==='default'?'selected':''}>معمولی</option></select><select data-bi="${i}" data-bf="action" class="bbsl inp !bg-slate-900"><option value="buy" ${b.action==='buy'?'selected':''}>خرید</option><option value="test" ${b.action==='test'?'selected':''}>تست</option><option value="account" ${b.action==='account'?'selected':''}>حساب</option><option value="services" ${b.action==='services'?'selected':''}>سرویس‌ها</option><option value="deposit" ${b.action==='deposit'?'selected':''}>افزایش موجودی</option><option value="tutorial" ${b.action==='tutorial'?'selected':''}>آموزش</option><option value="support" ${b.action==='support'?'selected':''}>پشتیبانی</option><option value="custom" ${b.action==='custom'?'selected':''}>دلخواه</option></select></div><div class="flex justify-between items-center text-[11px]"><div class="flex gap-3"><span>ردیف: <input type="number" data-bi="${i}" data-bf="row" value="${b.row||1}" class="bbin w-11 bg-slate-900 border border-slate-700 rounded px-1 text-center"/></span><label><input type="checkbox" data-bi="${i}" class="bben" ${b.enabled!==false?'checked':''}/> فعال</label></div><button data-bd="${i}" class="bdel text-rose-400">حذف</button></div>${b.action==='custom'?`<input data-bi="${i}" data-bf="customReply" value="${esc(b.customReply||'')}" class="bbin inp w-full !bg-slate-900" placeholder="پاسخ دلخواه"/>`:''}</div>`).join('')}</div><div class="flex gap-2"><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره در گیت‌هاب</button><button id="brst" class="px-3 py-2 bg-slate-800 rounded-xl text-xs">بازگردانی پیش‌فرض</button></div>`;
-    else if(S.botTab==='texts') tgBody=`<textarea id="btw" rows="3" class="inp w-full" placeholder="متن /start">${esc(bc.welcomeText||'')}</textarea><div class="grid sm:grid-cols-2 gap-2"><input id="btcn" value="${esc(bc.cardNumber||'')}" class="inp font-mono" dir="ltr" placeholder="شماره کارت"/><input id="btco" value="${esc(bc.cardOwner||'')}" class="inp" placeholder="نام صاحب کارت"/></div><input id="btsu_id" value="${esc(bc.supportUsername||'')}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="آیدی پشتیبانی ربات (مثلا @PV_B4G)"/><textarea id="btsu" rows="2" class="inp w-full" placeholder="متن پشتیبانی">${esc(bc.supportText||'')}</textarea><textarea id="bttu" rows="2" class="inp w-full" placeholder="متن آموزش اتصال">${esc(bc.tutorialText||'')}</textarea><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره متن‌ها</button>`;
+    else if(S.botTab==='buttons') tgBody=`<div class="flex justify-between"><span class="text-slate-400">کلیدهای رنگی ربات:</span><button id="badd" class="px-3 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">+ افزودن کلید</button></div><div class="space-y-2">${bc.buttons.map((b,i)=>`<div class="bd rounded-xl p-2.5 space-y-2"><div class="grid sm:grid-cols-4 gap-2"><input data-bi="${i}" data-bf="text" value="${esc(b.text)}" class="bbin inp sm:col-span-2 !bg-slate-900"/><select data-bi="${i}" data-bf="style" class="bbsl inp !bg-slate-900"><option value="success" ${b.style==='success'?'selected':''}>سبز</option><option value="primary" ${b.style==='primary'?'selected':''}>آبی</option><option value="danger" ${b.style==='danger'?'selected':''}>قرمز</option><option value="default" ${b.style==='default'?'selected':''}>معمولی</option></select><select data-bi="${i}" data-bf="action" class="bbsl inp !bg-slate-900"><option value="buy" ${b.action==='buy'?'selected':''}>خرید</option><option value="test" ${b.action==='test'?'selected':''}>تست</option><option value="ai" ${b.action==='ai'?'selected':''}>هوش مصنوعی</option><option value="account" ${b.action==='account'?'selected':''}>حساب</option><option value="services" ${b.action==='services'?'selected':''}>سرویس‌ها</option><option value="deposit" ${b.action==='deposit'?'selected':''}>افزایش موجودی</option><option value="tutorial" ${b.action==='tutorial'?'selected':''}>آموزش</option><option value="support" ${b.action==='support'?'selected':''}>پشتیبانی</option><option value="custom" ${b.action==='custom'?'selected':''}>دلخواه</option></select></div><div class="flex justify-between items-center text-[11px]"><div class="flex gap-3"><span>ردیف: <input type="number" data-bi="${i}" data-bf="row" value="${b.row||1}" class="bbin w-11 bg-slate-900 border border-slate-700 rounded px-1 text-center"/></span><label><input type="checkbox" data-bi="${i}" class="bben" ${b.enabled!==false?'checked':''}/> فعال</label></div><button data-bd="${i}" class="bdel text-rose-400">حذف</button></div>${b.action==='custom'?`<input data-bi="${i}" data-bf="customReply" value="${esc(b.customReply||'')}" class="bbin inp w-full !bg-slate-900" placeholder="پاسخ دلخواه"/>`:''}</div>`).join('')}</div><div class="flex gap-2"><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره در گیت‌هاب</button><button id="brst" class="px-3 py-2 bg-slate-800 rounded-xl text-xs">بازگردانی پیش‌فرض</button></div>`;
+    else if(S.botTab==='texts') tgBody=`<textarea id="btw" rows="2" class="inp w-full" placeholder="متن /start">${esc(bc.welcomeText||'')}</textarea><div class="bd !border-emerald-500/30 rounded-2xl p-3 space-y-2"><span class="text-emerald-300 font-bold block">🤖 تنظیمات دکمه هوش مصنوعی رایگان ({ai_url}):</span><input id="btaiu" value="${esc(bc.aiUrl||DEF_AI_URL)}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="لینک سایت هوش مصنوعی"/><textarea id="btait" rows="4" class="inp w-full">${esc(bc.aiText||DEF_AI_TPL)}</textarea></div><div class="grid sm:grid-cols-2 gap-2"><input id="btcn" value="${esc(bc.cardNumber||'')}" class="inp font-mono" dir="ltr" placeholder="شماره کارت"/><input id="btco" value="${esc(bc.cardOwner||'')}" class="inp" placeholder="نام صاحب کارت"/></div><input id="btsu_id" value="${esc(bc.supportUsername||'')}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="آیدی پشتیبانی ربات (مثلا @PV_B4G)"/><textarea id="btsu" rows="2" class="inp w-full" placeholder="متن پشتیبانی">${esc(bc.supportText||'')}</textarea><textarea id="bttu" rows="2" class="inp w-full" placeholder="متن آموزش اتصال">${esc(bc.tutorialText||'')}</textarea><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره متن‌ها</button>`;
     else if(S.botTab==='plans') tgBody=`<div class="flex justify-between"><span>پکیج‌های خرید ربات:</span><button id="padd" class="px-3 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">+ افزودن پکیج</button></div>${bc.plans.map((p,i)=>`<div class="grid grid-cols-5 gap-1.5 bd p-2 rounded-xl"><input data-pi="${i}" data-pf="title" value="${esc(p.title)}" class="bpin col-span-2 inp !bg-slate-900"/><input type="number" data-pi="${i}" data-pf="gb" value="${p.gb}" class="bpin inp !bg-slate-900" dir="ltr"/><input type="number" data-pi="${i}" data-pf="days" value="${p.days}" class="bpin inp !bg-slate-900" dir="ltr"/><div class="flex gap-1"><input type="number" data-pi="${i}" data-pf="price" value="${p.price}" class="bpin w-full inp !bg-slate-900 text-emerald-300" dir="ltr"/><button data-pd="${i}" class="bpdel px-2 bg-rose-950 text-rose-300 rounded-lg">×</button></div></div>`).join('')}<button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره پکیج‌ها</button>`;
     else if(S.botTab==='test'){const dl=bc.botUsername?`https://t.me/${bc.botUsername}?start=test`:'',mx=bc.testConfig.maxPerUser!==undefined?Number(bc.testConfig.maxPerUser):0;tgBody=`<label class="flex gap-2"><input id="bten" type="checkbox" ${bc.testConfig.enabled!==false?'checked':''}/> سرویس تست فعال باشد (لینک ساب کوتاه + دکمه ورود به سایت + ۱ کانفیگ)</label><div class="grid grid-cols-3 gap-2"><div><span class="text-[10px] text-slate-400">حجم GB</span><input id="btgb" type="number" step="0.5" value="${bc.testConfig.gb}" class="inp w-full" dir="ltr"/></div><div><span class="text-[10px] text-slate-400">ساعت</span><input id="bthr" type="number" value="${bc.testConfig.hours}" class="inp w-full" dir="ltr"/></div><div><span class="text-[10px] text-emerald-400">تعداد مجاز (0=بی‌نهایت)</span><input id="btmx" type="number" min="0" value="${mx}" class="inp w-full !border-emerald-500/50" dir="ltr"/></div></div><div><span class="text-[10px] text-slate-400 block mb-1">قالب متن پیام تست ({gb} {hours} {sub_url} {config}):</span><textarea id="bttpl" rows="4" class="inp w-full">${esc(bc.testConfig.template||DEF_TEST_TPL)}</textarea></div>${dl?`<div class="bd p-2.5 rounded-xl flex justify-between items-center gap-2"><span class="font-mono text-[11px] text-cyan-300 truncate" dir="ltr">${esc(dl)}</span><button id="cpdl" class="px-2.5 py-1 bg-cyan-500 text-slate-950 font-bold rounded-lg text-[11px] shrink-0">کپی لینک تست</button></div>`:''}<button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره تنظیمات تست</button>`;}
     else if(S.botTab==='hourly'){const h=bc.hourlyPost;tgBody=`<label class="flex gap-2"><input id="hpen" type="checkbox" ${h.enabled?'checked':''}/> هر ۱ ساعت یک سرور فروش جدید یکی‌یکی بفرستد</label><div class="grid sm:grid-cols-4 gap-2"><input id="hpch" value="${esc(h.targetChatId||'')}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="کانال یا Chat ID"/><input id="hpgb" type="number" value="${h.gb}" class="inp" dir="ltr" placeholder="GB"/><input id="hpdy" type="number" value="${h.days}" class="inp" dir="ltr" placeholder="روز"/></div><input id="hppr" type="number" value="${h.price}" class="inp w-48" dir="ltr" placeholder="قیمت تومان"/><textarea id="hptp" rows="3" class="inp w-full">${esc(h.template||'')}</textarea><div class="flex flex-wrap gap-2"><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره</button><button id="hpnow" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl text-xs">ارسال یک سرور جدید الان</button></div>`;}
@@ -1005,8 +1015,8 @@ export default{
     document.getElementById('app').innerHTML=`<div class="min-h-screen p-3 md:p-6 pb-14"><div class="max-w-4xl mx-auto space-y-4">
       <div class="cd rounded-3xl p-5 flex flex-wrap justify-between items-center gap-3 fade-up">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/20">⚡</div>
-          <div><h1 class="text-lg sm:text-xl font-black">پنل مدیریت ساب و ربات</h1><p class="text-xs text-cyan-400">پاسارگاد، ربات ۲۴ ساعته و لینک تست کوتاه</p></div>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/25">⚡</div>
+          <div><h1 class="text-lg sm:text-xl font-black">پنل مدیریت ساب و ربات</h1><p class="text-xs text-cyan-400">پاسارگاد، ربات ۲۴ ساعته، هوش مصنوعی و لینک تست کوتاه</p></div>
         </div>
         <div class="flex flex-wrap gap-2 items-center">
           <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${whOk?'bg-emerald-500/15 text-emerald-300 border-emerald-500/35':(S.liveBot.on?'bg-cyan-500/15 text-cyan-300 border-cyan-500/35':'bg-slate-800/80 text-slate-400 border-slate-700')}">${whOk?'🟢 ۲۴ ساعته متصل':(S.liveBot.on?'🟢 تست زنده':'⚪ ربات آفلاین')}</span>
@@ -1042,7 +1052,7 @@ export default{
       </div>
 
       <div class="cd !border-sky-500/25 rounded-3xl p-4 space-y-3">
-        <button id="ttg" class="w-full flex justify-between text-xs font-bold text-sky-300"><span>🤖 پنل مدیریت ربات تلگرام (لینک تست کوتاه + پاسخ آنی)</span><span>${S.sec.tg?'▲':'▼'}</span></button>
+        <button id="ttg" class="w-full flex justify-between text-xs font-bold text-sky-300"><span>🤖 پنل مدیریت ربات تلگرام (هوش مصنوعی رایگان + لینک تست کوتاه)</span><span>${S.sec.tg?'▲':'▼'}</span></button>
         ${S.sec.tg?`<div class="border-t border-slate-800 pt-3 space-y-3 text-xs"><div class="flex flex-wrap gap-1.5">${tgTabs.map(t=>`<button data-tt="${t[0]}" class="ttb px-3 py-1.5 rounded-xl text-[11px] font-bold ${S.botTab===t[0]?'bg-sky-500 text-slate-950':'bd'}">${t[1]}</button>`).join('')}</div>${tgBody}</div>`:''}
       </div>
 
@@ -1150,7 +1160,8 @@ export default{
     document.querySelectorAll('.bben').forEach(c=>c.onchange=()=>{if(bc.buttons[c.dataset.bi]){bc.buttons[c.dataset.bi].enabled=c.checked;silentSave();}});
     document.querySelectorAll('.bdel').forEach(b=>b.onclick=()=>{bc.buttons.splice(Number(b.dataset.bd),1);silentSave();render();});
 
-    on('btw','oninput',e=>{bc.welcomeText=e.target.value;silentSave();});on('btcn','oninput',e=>{bc.cardNumber=e.target.value;silentSave();});
+    on('btw','oninput',e=>{bc.welcomeText=e.target.value;silentSave();});on('btaiu','oninput',e=>{bc.aiUrl=e.target.value.trim();silentSave();});
+    on('btait','oninput',e=>{bc.aiText=e.target.value;silentSave();});on('btcn','oninput',e=>{bc.cardNumber=e.target.value;silentSave();});
     on('btco','oninput',e=>{bc.cardOwner=e.target.value;silentSave();});on('btsu_id','oninput',e=>{bc.supportUsername=e.target.value.trim();silentSave();});
     on('bttu','oninput',e=>{bc.tutorialText=e.target.value;silentSave();});on('btsu','oninput',e=>{bc.supportText=e.target.value;silentSave();});
 
