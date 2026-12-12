@@ -11,10 +11,10 @@
   <script id="qr-lib" src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js';s.onload=function(){window.dispatchEvent(new Event('qr-ready'));};document.head.appendChild(s);" defer></script>
   <style>
     body{font-family:'Vazirmatn',system-ui,sans-serif;margin:0;min-height:100vh;overflow-x:hidden}
-    .bg-d{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.22),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(139,92,246,.16),transparent 60%),radial-gradient(45rem 30rem at 50% 105%,rgba(16,185,129,.12),transparent 60%),#030712;color:#f1f5f9}
+    .bg-d{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.22),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(139,92,246,.17),transparent 60%),radial-gradient(45rem 30rem at 50% 105%,rgba(16,185,129,.12),transparent 60%),#030712;color:#f1f5f9}
     .bg-l{background:radial-gradient(60rem 40rem at 85% -10%,rgba(6,182,212,.16),transparent 60%),radial-gradient(50rem 35rem at 10% 15%,rgba(59,130,246,.12),transparent 60%),#f1f5f9;color:#0f172a}
     .cd{background:linear-gradient(155deg,rgba(15,23,42,.9),rgba(15,23,42,.68));backdrop-filter:blur(22px);border:1px solid rgba(148,163,184,.18);box-shadow:0 20px 50px -15px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.07)}
-    .cl{background:rgba(255,255,255,.9);backdrop-filter:blur(18px);border:1px solid rgba(15,23,42,.08);box-shadow:0 20px 45px -16px rgba(15,23,42,.13),inset 0 1px 0 rgba(255,255,255,.9)}
+    .cl{background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border:1px solid rgba(15,23,42,.08);box-shadow:0 20px 45px -16px rgba(15,23,42,.13),inset 0 1px 0 rgba(255,255,255,.9)}
     .bd{background:rgba(2,6,23,.65);border:1px solid rgba(148,163,184,.15)}
     .bl{background:rgba(248,250,252,.94);border:1px solid rgba(15,23,42,.08)}
     .inp{background:rgba(2,6,23,.85);border:1px solid rgba(51,65,85,.9);border-radius:.85rem;padding:.55rem .8rem;font-size:.75rem;color:#f1f5f9;outline:none;transition:border-color .15s,box-shadow .15s}
@@ -35,39 +35,54 @@
 <script>
 (function(){
   const SK='hamid_sub_v4',GHK='hamid_sub_panel_gh_auth_v1',PGK='hamid_sub_panel_pg_auth_v1',
-        ULK='hamid_sub_panel_unlocked_hash_v1',THK='hamid_sub_panel_theme_v1',BDBK='hamid_bot_db_v1';
+        PLK='hamid_sub_panels_list_v1',ULK='hamid_sub_panel_unlocked_hash_v1',THK='hamid_sub_panel_theme_v1',BDBK='hamid_bot_db_v1';
   const PROTO_RE=/^(vless|vmess|trojan|ss|ssr|hy2|hysteria2|hysteria|tuic|wireguard|wg):\/\//i;
   const PROTO_EX=/(vless|vmess|trojan|ss|ssr|hy2|hysteria2|hysteria|tuic|wireguard|wg):\/\/[^\s"'<>\\`]+/gi;
   const DEF_AI_URL='https://b4ghub.github.io/Site-ai/';
   const DEF_AI_TPL='🤖 <b>هوش مصنوعی همه‌کاره و کاملاً رایگان!</b> ✨\n╭───────────────────╮\n│ 🎨 <b>تولید عکس حرفه‌ای</b> با متن\n│ 🖼 <b>ویرایش و تحلیل عکس</b> (با ارسال تصویر)\n│ 🌐 <b>طراحی سایت و کدنویسی</b> کامل\n│ 🧠 <b>پاسخ فوری به هر سوالی</b>\n│ 🔓 <b>بدون ثبت‌نام و بدون نیاز به جیمیل!</b>\n│ ⚡ <b>رایگانِ رایگان</b> — فقط پیام بدید و جواب بگیرید!\n╰───────────────────╯\n\n🔗 <b>لینک ورود به هوش مصنوعی (لمس = کپی):</b>\n<code>{ai_url}</code>\n\n👇 <i>برای ورود مستقیم روی دکمه زیر بزنید:</i>';
 
+  const PANEL_TYPES=[
+    ['pasarguard','🛡️ پاسارگاد / مرزبان'],
+    ['zeus','⚡ پنل زئوس (Zeus)'],
+    ['spiderman','🕷️ پنل اسپایدرمن (Spiderman)'],
+    ['3xui','🌐 ثنایی / 3X-UI'],
+    ['hiddify','🔷 هیدیفای منیجر (Hiddify v2)'],
+    ['custom','🔗 ورکر / ساب دلخواه (BPB/Edge)']
+  ];
+
   const PROXY_WORKER=`export default {
   async fetch(request) {
     const target = new URL(request.url).searchParams.get('url');
-    if (request.method === 'OPTIONS') return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS', 'Access-Control-Allow-Headers': '*' } });
+    if (request.method === 'OPTIONS') return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS', 'Access-Control-Allow-Headers': '*', 'Access-Control-Expose-Headers': '*' } });
     if (!target) return new Response('Missing ?url=', { status: 400 });
     const h = new Headers();
-    ['Authorization','Content-Type'].forEach(k => { if (request.headers.get(k)) h.set(k, request.headers.get(k)); });
+    ['Authorization','Content-Type','Hiddify-API-Key','X-API-Key'].forEach(k => { if (request.headers.get(k)) h.set(k, request.headers.get(k)); });
+    if (request.headers.get('X-Proxy-Cookie')) h.set('Cookie', request.headers.get('X-Proxy-Cookie'));
     h.set('Accept','*/*');
     if (request.method === 'GET' && !h.has('Authorization')) h.set('User-Agent', 'v2rayNG/1.8.23');
     const init = { method: request.method, headers: h, redirect: 'follow' };
     if (request.method !== 'GET' && request.method !== 'HEAD') init.body = await request.arrayBuffer();
     const r = await fetch(target, init), rh = new Headers(r.headers);
-    rh.set('Access-Control-Allow-Origin', '*'); rh.set('Access-Control-Expose-Headers', '*');
+    const sc = r.headers.get('set-cookie');
+    if (sc) rh.set('X-Proxy-Set-Cookie', sc);
+    rh.set('Access-Control-Allow-Origin', '*');
+    rh.set('Access-Control-Expose-Headers', '*');
     return new Response(r.body, { status: r.status, headers: rh });
   }
 };`;
 
   function buildBotWorker(c){
-    return `// Cloudflare Worker Turbo Bot (Ultra-Short Test Link + AI Button + Instant Lookup)
+    return `// Cloudflare Worker Turbo Bot (Multi-Panel + Web/Bot Test Approval + AI + Short Link)
 const BOT_TOKEN=${JSON.stringify(c.botToken||'')}, ADMIN_ID=${JSON.stringify(c.chatId||'')};
-const PANEL_URL=${JSON.stringify(c.panelOrigin||'')}, PANEL_USER=${JSON.stringify(c.panelUser||'')}, PANEL_PASS=${JSON.stringify(c.panelPass||'')};
+const PANEL_TYPE=${JSON.stringify(c.panelType||'pasarguard')}, PANEL_URL=${JSON.stringify(c.panelOrigin||'')}, PANEL_BASE=${JSON.stringify(c.panelBase||c.panelOrigin||'')};
+const PANEL_USER=${JSON.stringify(c.panelUser||'')}, PANEL_PASS=${JSON.stringify(c.panelPass||'')}, PANEL_SUB=${JSON.stringify(c.panelSub||'')};
 const GH_REPO=${JSON.stringify(c.ghRepo||'')}, GH_BRANCH=${JSON.stringify(c.ghBranch||'main')}, GH_TOKEN=${JSON.stringify(c.ghToken||'')}, SITE_URL=${JSON.stringify(c.siteUrl||'')};
 const FB_BOT=${JSON.stringify(c.botConfig)}, FB_PREF=${JSON.stringify(c.prefix||'')}, FB_GIDS=${JSON.stringify(c.gids||[1])};
 
 const MEM={subs:null,subsSha:null,subsTs:0,db:null,dbSha:null,dbTs:0,tok:'',tokTs:0,gids:null,ghQ:Promise.resolve()};
 const b64e=s=>{let b='',u=new TextEncoder().encode(s);for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b);};
 const b64d=s=>{let b=atob(s.replace(/\\n/g,'').replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u);};
+const uid4=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});
 const makeD=s=>{
   const o={i:s.id,n:s.name};
   if(s.externalSubUrl)o.u=s.externalSubUrl;
@@ -95,7 +110,7 @@ async function loadState(env){
   }
   const now=Date.now();
   const p1=(MEM.subs&&now-MEM.subsTs<25000)?Promise.resolve():ghGet('subs.json',{settings:{},subscriptions:[]}).then(r=>{if(!MEM.subs||r.sha){MEM.subs=r.data;MEM.subsSha=r.sha;}MEM.subsTs=Date.now();});
-  const p2=(MEM.db&&now-MEM.dbTs<45000)?Promise.resolve():ghGet('bot_db.json',{users:{},hourlyCounter:0}).then(r=>{if(!MEM.db||r.sha){MEM.db=r.data;MEM.dbSha=r.sha;}MEM.dbTs=Date.now();});
+  const p2=(MEM.db&&now-MEM.dbTs<35000)?Promise.resolve():ghGet('bot_db.json',{users:{},hourlyCounter:0}).then(r=>{if(!MEM.db||r.sha){MEM.db=r.data;MEM.dbSha=r.sha;}MEM.dbTs=Date.now();});
   await Promise.all([p1,p2]);
   if(!MEM.subs)MEM.subs={settings:{},subscriptions:[]};
   if(!MEM.db)MEM.db={users:{},hourlyCounter:0};
@@ -137,8 +152,23 @@ function buildKb(bc){
   return{keyboard:Object.keys(rows).sort((a,b)=>a-b).map(k=>rows[k]),resize_keyboard:true,is_persistent:true};
 }
 async function panelTok(force){
-  if(!PANEL_URL)throw new Error('آدرس پنل پاسارگاد تنظیم نشده');
+  if(PANEL_TYPE==='hiddify'||PANEL_TYPE==='custom')return PANEL_PASS;
+  if(!PANEL_URL)throw new Error('آدرس پنل تنظیم نشده');
   if(!force&&MEM.tok&&Date.now()-MEM.tokTs<900000)return MEM.tok;
+  if(PANEL_TYPE==='3xui'){
+    const r=await fetch(PANEL_BASE+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:PANEL_USER,password:PANEL_PASS})});
+    const sc=r.headers.get('set-cookie')||'';if(!r.ok||!sc)throw new Error('خطای ورود 3X-UI');
+    MEM.tok=sc.split(';')[0];MEM.tokTs=Date.now();return MEM.tok;
+  }
+  if(PANEL_TYPE==='zeus'||PANEL_TYPE==='spiderman'){
+    for(const ep of ['/api/login','/login']){
+      try{
+        const r=await fetch(PANEL_BASE+ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:PANEL_USER,password:PANEL_PASS})});
+        if(r.ok){const j=await r.json().catch(()=>({}));const t=j.token||j.access_token||(j.data&&j.data.token)||(r.headers.get('set-cookie')||'').split(';')[0];if(t){MEM.tok=t;MEM.tokTs=Date.now();return t;}}
+      }catch{}
+    }
+    MEM.tok=PANEL_PASS;MEM.tokTs=Date.now();return MEM.tok;
+  }
   const r=await fetch(PANEL_URL+'/api/admin/token',{method:'POST',body:new URLSearchParams({username:PANEL_USER,password:PANEL_PASS,grant_type:'password'})});
   const j=await r.json();if(!j.access_token)throw new Error('خطای ورود پنل');
   MEM.tok=j.access_token;MEM.tokTs=Date.now();return MEM.tok;
@@ -149,26 +179,54 @@ async function getGids(tok){
   return[1];
 }
 async function createAcc(pUser,gb,days,dispId,dispName,prefix,subsData,maxLinks){
-  let tok=await panelTok(false);const dl=gb>0?Math.round(gb*1073741824):0,exp=days>0?new Date(Date.now()+days*86400000).toISOString():null;
-  let gids=await getGids(tok),un=pUser;
-  const postU=(t,uName,g,ex)=>fetch(PANEL_URL+'/api/user',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({username:uName,data_limit:dl,expire:ex,status:'active',group_ids:g,proxy_settings:{}})});
-  let r=await postU(tok,un,gids,exp);
-  if(r.status===401){tok=await panelTok(true);r=await postU(tok,un,gids,exp);}
-  if(r.status===409){un=pUser+'_'+Math.floor(100+Math.random()*900);r=await postU(tok,un,gids,exp);}
-  if(r.status===400||r.status===422){
-    let cloneErr='';try{cloneErr=await r.clone().text();}catch{}
-    if(/exist|already|duplicate/i.test(cloneErr)){un=pUser+'_'+Math.floor(100+Math.random()*900);r=await postU(tok,un,gids,exp);}
-    if(r.status===400||r.status===422){
-      try{const gr=await fetch(PANEL_URL+'/api/groups?offset=0&limit=50',{headers:{Authorization:'Bearer '+tok}});if(gr.ok){const gd=await gr.json(),gl=Array.isArray(gd)?gd:(gd.groups||gd.items||[]);if(gl.length){MEM.gids=[gl[0].id];gids=MEM.gids;}}}catch{}
-      r=await postU(tok,un,gids,days>0?exp:0);
-      if(r.status===422)r=await fetch(PANEL_URL+'/api/user',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?Math.floor(Date.now()/1000)+Math.round(days*86400):0,status:'active',proxies:{vless:{}}})});
+  const dl=gb>0?Math.round(gb*1073741824):0,dName=dispName||dispId,expTs=days>0?Math.floor((Date.now()+days*86400000)/1000):0;
+  let ext='',links=[],pUsername=pUser;
+
+  if(PANEL_TYPE==='3xui'){
+    const ck=await panelTok(false),ibId=Number((FB_GIDS&&FB_GIDS[0])||1),id=uid4(),subId=Math.random().toString(36).slice(2,10);
+    const r=await fetch(PANEL_BASE+'/panel/api/inbounds/addClient',{method:'POST',headers:{'Content-Type':'application/json',Cookie:ck},body:JSON.stringify({id:ibId,settings:JSON.stringify({clients:[{id,email:pUser,totalGB:dl,expiryTime:days>0?Date.now()+days*86400000:0,enable:true,subId}]})})});
+    const j=await r.json();if(!j.success)throw new Error(j.msg||'3X-UI Error');
+    ext=(PANEL_SUB||PANEL_URL+'/sub')+'/'+subId;
+  }else if(PANEL_TYPE==='hiddify'){
+    const r=await fetch(PANEL_BASE+'/api/v2/admin/user/',{method:'POST',headers:{'Content-Type':'application/json','Hiddify-API-Key':PANEL_PASS},body:JSON.stringify({name:dName,usage_limit_GB:gb>0?gb:10000,package_days:days>0?Math.ceil(days):10000,mode:'no_reset'})});
+    const u=await r.json();if(!r.ok)throw new Error(u.message||JSON.stringify(u));
+    pUsername=u.uuid||pUser;ext=(PANEL_SUB||PANEL_URL)+'/'+(u.uuid||'')+'/sub/';
+  }else if(PANEL_TYPE==='zeus'||PANEL_TYPE==='spiderman'||PANEL_TYPE==='custom'){
+    const tok=await panelTok(false),id=uid4();let created=false;
+    for(const ep of ['/api/users','/api/user']){
+      try{
+        const r=await fetch(PANEL_BASE+ep,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,'X-API-Key':tok,Cookie:tok},body:JSON.stringify({username:pUser,name:dName,uuid:id,data_limit:dl,traffic:gb,days:days,expire:expTs})});
+        if(r.ok){const j=await r.json().catch(()=>({}));ext=j.subscription_url||j.sub_url||j.url||'';if(Array.isArray(j.links))links=j.links;created=true;break;}
+      }catch{}
     }
+    if(!created&&PANEL_SUB){ext=PANEL_SUB.replace(/{uuid}/g,id).replace(/{user}/g,pUser);}
+    if(!ext&&!links.length)throw new Error('لینک ساب پنل یا دسترسی API تنظیم نشده');
+  }else{
+    let tok=await panelTok(false);const exp=days>0?new Date(Date.now()+days*86400000).toISOString():null;
+    let gids=await getGids(tok),un=pUser;
+    const postU=(t,uName,g,ex)=>fetch(PANEL_URL+'/api/user',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({username:uName,data_limit:dl,expire:ex,status:'active',group_ids:g,proxy_settings:{}})});
+    let r=await postU(tok,un,gids,exp);
+    if(r.status===401){tok=await panelTok(true);r=await postU(tok,un,gids,exp);}
+    if(r.status===409){un=pUser+'_'+Math.floor(100+Math.random()*900);r=await postU(tok,un,gids,exp);}
+    if(r.status===400||r.status===422){
+      let cloneErr='';try{cloneErr=await r.clone().text();}catch{}
+      if(/exist|already|duplicate/i.test(cloneErr)){un=pUser+'_'+Math.floor(100+Math.random()*900);r=await postU(tok,un,gids,exp);}
+      if(r.status===400||r.status===422){
+        try{const gr=await fetch(PANEL_URL+'/api/groups?offset=0&limit=50',{headers:{Authorization:'Bearer '+tok}});if(gr.ok){const gd=await gr.json(),gl=Array.isArray(gd)?gd:(gd.groups||gd.items||[]);if(gl.length){MEM.gids=[gl[0].id];gids=MEM.gids;}}}catch{}
+        r=await postU(tok,un,gids,days>0?exp:0);
+        if(r.status===422)r=await fetch(PANEL_URL+'/api/user',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?Math.floor(Date.now()/1000)+Math.round(days*86400):0,status:'active',proxies:{vless:{}}})});
+      }
+    }
+    let u=await r.json();if(!r.ok)throw new Error(typeof u.detail==='string'?u.detail:JSON.stringify(u.detail||'Create failed'));
+    if(!u.links||!u.links.length){const g=await fetch(PANEL_URL+'/api/user/'+encodeURIComponent(u.username),{headers:{Authorization:'Bearer '+tok}});if(g.ok)u=await g.json();}
+    ext=String(u.subscription_url||'');if(ext.startsWith('/'))ext=PANEL_URL+ext;
+    links=u.links||[];pUsername=u.username;
   }
-  let u=await r.json();if(!r.ok)throw new Error(typeof u.detail==='string'?u.detail:JSON.stringify(u.detail||'Create failed'));
-  if(!u.links||!u.links.length){const g=await fetch(PANEL_URL+'/api/user/'+encodeURIComponent(u.username),{headers:{Authorization:'Bearer '+tok}});if(g.ok)u=await g.json();}
-  let ext=String(u.subscription_url||'');if(ext.startsWith('/'))ext=PANEL_URL+ext;
-  const dName=dispName||dispId,expTs=days>0?Math.floor((Date.now()+days*86400000)/1000):0;
-  const sub={id:dispId,name:dName,panelUsername:u.username,status:'فعال',download:'0 MB',upload:'0 MB',used:'0 MB',totalSize:gb>0?gb+' GB':'∞',remainingSize:gb>0?gb+' GB':'∞',usedBytes:0,totalBytes:dl,expireDate:days>0?(days<1?Math.round(days*24)+' ساعت':Math.ceil(days)+' روز'):'بدون انقضا',expireTimestamp:expTs,externalSubUrl:ext,maxConfigs:maxLinks||0,rawConfigs:renameLinks(u.links||[],prefix,dName,maxLinks||0),updatedAt:Date.now()};
+
+  if(!links.length&&ext&&/^https?:\\/\\//i.test(ext)){
+    try{const sr=await fetch(ext,{headers:{'User-Agent':'v2rayNG/1.8.23'}});if(sr.ok){const st=await sr.text();try{links=atob(st.trim()).split(/\\r?\\n/).filter(x=>/^(vless|vmess|trojan|ss|hy2|tuic):\\/\\//i.test(x));}catch{links=st.split(/\\r?\\n/).filter(x=>/^(vless|vmess|trojan|ss|hy2|tuic):\\/\\//i.test(x));}}}catch{}
+  }
+  const sub={id:dispId,name:dName,panelUsername:pUsername,status:'فعال',download:'0 MB',upload:'0 MB',used:'0 MB',totalSize:gb>0?gb+' GB':'∞',remainingSize:gb>0?gb+' GB':'∞',usedBytes:0,totalBytes:dl,expireDate:days>0?(days<1?Math.round(days*24)+' ساعت':Math.ceil(days)+' روز'):'بدون انقضا',expireTimestamp:expTs,externalSubUrl:ext,maxConfigs:maxLinks||0,rawConfigs:renameLinks(links,prefix,dName,maxLinks||0),updatedAt:Date.now()};
   subsData.subscriptions=subsData.subscriptions||[];
   const idx=subsData.subscriptions.findIndex(s=>s.id===dispId);
   if(idx!==-1)subsData.subscriptions[idx]=sub;else subsData.subscriptions.unshift(sub);
@@ -200,13 +258,22 @@ export default{
       const sid=String(u.searchParams.get('sub')).trim(),{subs}=await loadState(env),f=(subs.subscriptions||[]).find(s=>s.id===sid);
       return new Response(JSON.stringify(f?{ok:true,sub:f}:{ok:false}),{headers:cors});
     }
+    if(u.searchParams.get('botdb')==='1'&&u.searchParams.get('key')===BOT_TOKEN.slice(0,12)){
+      const{db}=await loadState(env);return new Response(JSON.stringify({ok:true,db}),{headers:cors});
+    }
     if(u.searchParams.get('cron')==='1'){try{return new Response(JSON.stringify(await runHourly(env,true)),{headers:cors});}catch(e){return new Response(JSON.stringify({ok:false,error:e.message}),{headers:cors});}}
     if(u.searchParams.get('allow_test')&&u.searchParams.get('key')===BOT_TOKEN.slice(0,12)){
       const tid=String(u.searchParams.get('allow_test')).trim(),{db}=await loadState(env);
       const tu=db.users[tid]||(db.users[tid]={id:tid,name:'کاربر',balance:0,testUsed:0,testBonus:0,services:[]});
-      tu.testBonus=(Number(tu.testBonus)||0)+1;
-      await Promise.all([queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Allow '+tid),tgSafe({chat_id:tid,parse_mode:'HTML',text:'🎁 <b>اجازه تست مجدد فعال شد!</b>\\n👇 روی دکمه <b>🔮 | سرویس تست</b> بزنید!'})]);
+      tu.testBonus=(Number(tu.testBonus)||0)+1;tu.testPending=false;
+      await Promise.all([queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Allow '+tid),tgSafe({chat_id:tid,parse_mode:'HTML',text:'🎉 <b>درخواست تست مجدد شما تایید شد!</b>\\n👇 روی دکمه <b>🔮 | سرویس تست</b> بزنید!'})]);
       return new Response(JSON.stringify({ok:true,testBonus:tu.testBonus}),{headers:cors});
+    }
+    if(u.searchParams.get('deny_test')&&u.searchParams.get('key')===BOT_TOKEN.slice(0,12)){
+      const tid=String(u.searchParams.get('deny_test')).trim(),{db}=await loadState(env);
+      const tu=db.users[tid];if(tu)tu.testPending=false;
+      await Promise.all([queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Deny '+tid),tgSafe({chat_id:tid,parse_mode:'HTML',text:'❌ <b>درخواست تست مجدد شما توسط ادمین تایید نشد.</b>'})]);
+      return new Response(JSON.stringify({ok:true}),{headers:cors});
     }
     if(req.method!=='POST')return new Response('Turbo Bot Online');
 
@@ -217,7 +284,7 @@ export default{
         cid=String(m.chat.id);
         const bcNow=mergeBotCfg(MEM.subs&&MEM.subs.settings&&MEM.subs.settings.botConfig);
         await tg('sendMessage',{chat_id:cid,text:bcNow.welcomeText||'سلام خوش آمدی',reply_markup:buildKb(bcNow)});
-        bg((async()=>{await loadState(env);if(!MEM.db.users[cid]){MEM.db.users[cid]={id:cid,name:m.from.first_name||'کاربر',username:m.from.username||'',balance:0,testUsed:0,testBonus:0,services:[],step:''};await queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Start '+cid);}await panelTok(false).then(t=>getGids(t)).catch(()=>{});})());
+        bg((async()=>{await loadState(env);if(!MEM.db.users[cid]){MEM.db.users[cid]={id:cid,name:m.from.first_name||'کاربر',username:m.from.username||'',balance:0,testUsed:0,testBonus:0,services:[],step:''};await queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Start '+cid);}await panelTok(false).catch(()=>{});})());
         return new Response('ok');
       }
       const{subs,db}=await loadState(env),st=subs.settings||{},bc=mergeBotCfg(st.botConfig),kb=buildKb(bc),pref=st.configNamePrefix!==undefined?st.configNamePrefix:FB_PREF;
@@ -235,14 +302,16 @@ export default{
         const usr=db.users[cid]||(db.users[cid]={id:cid,name:cq.from.first_name||'کاربر',username:cq.from.username||'',balance:0,testUsed:0,testBonus:0,services:[]});
         if(d==='open_buy'){await Promise.all([tg('answerCallbackQuery',{callback_query_id:cq.id}),doBuy(cid)]);return new Response('ok');}
         if(d==='req_test'){
-          await Promise.all([tg('answerCallbackQuery',{callback_query_id:cq.id,text:'ارسال شد!'}),tg('sendMessage',{chat_id:cid,text:'✅ درخواست تست مجدد برای ادمین ارسال شد.',reply_markup:kb}),ADMIN_ID?tgSafe({chat_id:ADMIN_ID,parse_mode:'HTML',text:'🙏 <b>درخواست تست مجدد</b>\\n👤 '+hEsc(usr.name)+'\\n🆔 <code>'+cid+'</code>',reply_markup:{inline_keyboard:[[{text:'🎁 اجازه ۱ تست دیگر',callback_data:'allow_test:'+cid,style:'success'}]]}}):Promise.resolve()]);
+          usr.testPending=true;usr.testReqAt=Date.now();
+          await Promise.all([tg('answerCallbackQuery',{callback_query_id:cq.id,text:'درخواست ثبت شد!'}),tg('sendMessage',{chat_id:cid,text:'✅ درخواست تست مجدد شما ثبت شد؛ پس از تایید ادمین اطلاع داده می‌شود.',reply_markup:kb}),ADMIN_ID?tgSafe({chat_id:ADMIN_ID,parse_mode:'HTML',text:'🙏 <b>درخواست تست مجدد</b>\\n👤 '+hEsc(usr.name)+(usr.username?' (@'+hEsc(usr.username)+')':'')+'\\n🆔 <code>'+cid+'</code>',reply_markup:{inline_keyboard:[[{text:'✅ تایید (+۱ تست)',callback_data:'allow_test:'+cid,style:'success'},{text:'❌ رد درخواست',callback_data:'deny_test:'+cid,style:'danger'}]]}}):Promise.resolve()]);
+          bg(queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Req '+cid));
           return new Response('ok');
         }
-        if(d.startsWith('allow_test:')&&cid===String(ADMIN_ID)){
-          const tid=d.split(':')[1],tu=db.users[tid]||(db.users[tid]={id:tid,name:'کاربر',balance:0,testUsed:0,testBonus:0,services:[]});
-          tu.testBonus=(Number(tu.testBonus)||0)+1;
-          await Promise.all([tg('answerCallbackQuery',{callback_query_id:cq.id,text:'انجام شد!'}),tgSafe({chat_id:tid,parse_mode:'HTML',text:'🎉 <b>اجازه ۱ تست دیگر فعال شد!</b>\\n👇 روی دکمه <b>🔮 | سرویس تست</b> بزنید.'}),tg('sendMessage',{chat_id:ADMIN_ID,text:'✅ انجام شد.'})]);
-          bg(queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db','Allow '+tid));return new Response('ok');
+        if((d.startsWith('allow_test:')||d.startsWith('deny_test:'))&&cid===String(ADMIN_ID)){
+          const allow=d.startsWith('allow_test:'),tid=d.split(':')[1],tu=db.users[tid]||(db.users[tid]={id:tid,name:'کاربر',balance:0,testUsed:0,testBonus:0,services:[]});
+          tu.testPending=false;if(allow)tu.testBonus=(Number(tu.testBonus)||0)+1;
+          await Promise.all([tg('answerCallbackQuery',{callback_query_id:cq.id,text:allow?'تایید شد!':'رد شد'}),tgSafe({chat_id:tid,parse_mode:'HTML',text:allow?'🎉 <b>درخواست تست مجدد شما تایید شد!</b>\\n👇 روی دکمه <b>🔮 | سرویس تست</b> بزنید.':'❌ <b>درخواست تست مجدد شما توسط ادمین رد شد.</b>'}),tg('sendMessage',{chat_id:ADMIN_ID,text:allow?'✅ تایید شد.':'❌ رد شد.'})]);
+          bg(queueSave(env,'bot_db.json',()=>MEM.db,'dbSha','bot_db',(allow?'Allow ':'Deny ')+tid));return new Response('ok');
         }
         if(d.startsWith('buy:')){
           const p=(bc.plans||[])[Number(d.split(':')[1])];if(!p)return new Response('ok');
@@ -260,7 +329,7 @@ export default{
         if(d.startsWith('svc:')){
           const sid=d.slice(4),f=(subs.subscriptions||[]).find(s=>s.id===sid),sLink=f?siteSubUrl(f,env):(SITE_URL+'#/sub/'+encodeURIComponent(sid));
           let liveTxt='';
-          if(f&&f.panelUsername&&PANEL_URL){try{const tok=await panelTok(false),ur=await fetch(PANEL_URL+'/api/user/'+encodeURIComponent(f.panelUsername),{headers:{Authorization:'Bearer '+tok}});if(ur.ok){const pu=await ur.json();liveTxt='\\n📦 <b>مصرف:</b> <code>'+fmtB(pu.used_traffic)+' / '+(pu.data_limit>0?fmtB(pu.data_limit):'∞')+'</code>';}}catch{}}
+          if(f&&f.panelUsername&&PANEL_URL&&PANEL_TYPE==='pasarguard'){try{const tok=await panelTok(false),ur=await fetch(PANEL_URL+'/api/user/'+encodeURIComponent(f.panelUsername),{headers:{Authorization:'Bearer '+tok}});if(ur.ok){const pu=await ur.json();liveTxt='\\n📦 <b>مصرف:</b> <code>'+fmtB(pu.used_traffic)+' / '+(pu.data_limit>0?fmtB(pu.data_limit):'∞')+'</code>';}}catch{}}
           await Promise.all([tg('answerCallbackQuery',{callback_query_id:cq.id}),tgSafe({chat_id:cid,parse_mode:'HTML',text:'📡 <b>سرویس:</b> <code>'+hEsc(f?f.name:sid)+'</code>'+(liveTxt||(f?'\\n📦 <b>مصرف:</b> <code>'+hEsc(f.used)+' / '+hEsc(f.totalSize)+'</code>':''))+(f?'\\n⏳ <b>انقضا:</b> '+hEsc(f.expireDate):'')+'\\n\\n🔗 <b>لینک ساب:</b>\\n<code>'+hEsc(sLink)+'</code>'+(f&&f.rawConfigs?'\\n\\n<pre>'+hEsc(f.rawConfigs.slice(0,2400))+'</pre>':''),disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🌐 ورود به سایت (لینک ساب)',url:sLink,style:'primary'}]]}})]);
           return new Response('ok');
         }
@@ -281,12 +350,12 @@ export default{
         if(tc.enabled===false)return tg('sendMessage',{chat_id:cid,text:'⚠️ سرویس تست غیرفعال است.',reply_markup:kb});
         const baseMax=tc.maxPerUser!==undefined?Number(tc.maxPerUser):0;
         if(baseMax>0&&Number(usr.testUsed||0)>=baseMax+(Number(usr.testBonus)||0)){
-          return tgSafe({chat_id:cid,parse_mode:'HTML',text:'⛔️ <b>سقف دریافت سرویس تست پر شده!</b>',reply_markup:{inline_keyboard:[[{text:'💎 خرید سرویس',callback_data:'open_buy',style:'success'},{text:'🙏 درخواست تست مجدد',callback_data:'req_test',style:'primary'}]]}});
+          return tgSafe({chat_id:cid,parse_mode:'HTML',text:'⛔️ <b>سقف دریافت سرویس تست پر شده!</b>\\nبرای دریافت مجدد درخواست بدهید تا ادمین تایید کند:',reply_markup:{inline_keyboard:[[{text:'💎 خرید سرویس',callback_data:'open_buy',style:'success'},{text:'🙏 درخواست تست مجدد',callback_data:'req_test',style:'primary'}]]}});
         }
         bg(tg('sendChatAction',{chat_id:cid,action:'typing'}));
         const nextNum=(Number(usr.testUsed)||0)+1,shortId='t'+Date.now().toString(36).slice(-4),dispName='تست '+(usr.username||usr.name||cid.slice(-4))+' #'+nextNum;
         const sub=await createAcc('test_'+cid+'_'+Date.now().toString(36).slice(-3),Number(tc.gb)||1,(Number(tc.hours)||24)/24,shortId,dispName,pref,subs,1);
-        usr.testUsed=nextNum;usr.services=usr.services||[];usr.services.unshift({id:sub.id,name:sub.name,panelUsername:sub.panelUsername,plan:'تست'});
+        usr.testUsed=nextNum;usr.testPending=false;usr.services=usr.services||[];usr.services.unshift({id:sub.id,name:sub.name,panelUsername:sub.panelUsername,plan:'تست'});
         const sLink=siteSubUrl(sub,env),singleCfg=(sub.rawConfigs||'').split('\\n')[0]||'';
         const outMsg=(tc.template||'').replace(/{gb}/g,hEsc(tc.gb||1)).replace(/{hours}/g,hEsc(tc.hours||24)).replace(/{sub_url}/g,hEsc(sLink)).replace(/{config}/g,hEsc(singleCfg));
         await tgSafe({chat_id:cid,parse_mode:'HTML',text:outMsg,disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🌐 ورود به سایت (لینک ساب)',url:sLink,style:'primary'},{text:'💎 خرید سرویس اصلی',callback_data:'open_buy',style:'success'}]]}});
@@ -348,7 +417,7 @@ export default{
       {title:'۱ ماهه ۱۰۰ گیگ',gb:100,days:30,price:150000},
       {title:'۱ ماهه نامحدود',gb:0,days:30,price:220000}
     ],
-    testConfig:{enabled:true,gb:1,hours:24,maxPerUser:0,template:DEF_TEST_TPL},
+    testConfig:{enabled:true,gb:1,hours:24,maxPerUser:1,template:DEF_TEST_TPL},
     hourlyPost:{enabled:false,targetChatId:'',gb:30,days:30,price:60000,template:'🔥 سرور فروش #{num} آماده شد!\n📦 حجم: {gb} GB\n⏳ {days} روز\n💰 {price}\n🔗 {sub_url}'}
   };
 
@@ -369,22 +438,37 @@ export default{
   };
 
   const qrCache=new Map();
+  const defPg=()=>({id:'p1',title:'پنل اصلی',type:'pasarguard',panelUrl:'',subBase:'',username:'',password:'',token:'',groups:[]});
+  function loadPanels(){
+    const cur=loadJson(PGK,defPg());
+    let list=loadJson(PLK,null);
+    if(!Array.isArray(list)||!list.length)list=[Object.assign(defPg(),cur)];
+    return{cur:Object.assign(defPg(),cur),list:list.map(x=>Object.assign(defPg(),x))};
+  }
+  const initP=loadPanels();
+
   let S={
     data:loadData(),gh:loadJson(GHK,{repo:detectRepo(),branch:'main',token:''}),
-    pg:loadJson(PGK,{panelUrl:'',username:'',password:'',token:'',groups:[]}),
+    pg:initP.cur,pgList:initP.list,
     unlocked:localStorage.getItem(ULK)||sessionStorage.getItem(ULK)||'',
     theme:localStorage.getItem(THK)==='light'?'light':'dark',
     remoteLoaded:false,remoteMap:{},remoteSet:null,directMap:{},remoteSub:null,
     editIds:{},delIds:{},qrUri:null,modal:'',
     sec:{quick:true,panel:false,tg:false,sec:false,lbl:false,adv:false,subs:true},botTab:'connect',
-    busy:{gh:false,pgLog:false,pgNew:false,pgUsers:false,quick:false},pgInit:false,
+    busy:{gh:false,pgLog:false,pgNew:false,pgUsers:false,quick:false,botDb:false},pgInit:false,
     pgUsers:[],pgSearch:'',pgErr:'',pgImp:'',newU:{u:'',gb:'50',days:'30',gids:[]},
     qUrl:'',qId:'',botDb:loadJson(BDBK,{users:{},hourlyCounter:0}),botDbSha:null,secPass:'',toastT:null,syncing:{},autoSynced:{},
-    liveBot:{on:false,offset:0,timer:null},webhookInfo:null,manualAllowUid:''
+    liveBot:{on:false,offset:0,timer:null},webhookInfo:null,manualAllowUid:'',botDbInit:false
   };
   if(S.pg.groups.length)S.newU.gids=S.pg.groups.map(g=>g.id);
 
-  function loadJson(k,fb){try{const r=localStorage.getItem(k);return r?Object.assign({},fb,JSON.parse(r)):fb;}catch{return fb;}}
+  function savePanels(){
+    saveJson(PGK,S.pg);
+    const i=S.pgList.findIndex(x=>x.id===S.pg.id);
+    if(i!==-1)S.pgList[i]=Object.assign({},S.pg);else S.pgList.unshift(Object.assign({},S.pg));
+    try{localStorage.setItem(PLK,JSON.stringify(S.pgList));}catch{}
+  }
+  function loadJson(k,fb){try{const r=localStorage.getItem(k);if(!r)return fb;const p=JSON.parse(r);return Array.isArray(fb)?(Array.isArray(p)?p:fb):Object.assign({},fb,p);}catch{return fb;}}
   function saveJson(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
   function detectRepo(){try{const h=location.hostname;if(h.endsWith('.github.io')){const o=h.replace('.github.io',''),p=location.pathname.split('/').filter(Boolean);return o+'/'+(p[0]||o+'.github.io');}}catch{}return'';}
   const cleanRepo=v=>String(v||'').trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/^\/+|\/+$/g,'');
@@ -433,10 +517,10 @@ export default{
   function b64e(s){const u=new TextEncoder().encode(String(s));let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b);}
   function b64u(s){return b64e(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
   function b64d(s){const n=String(s||'').trim().replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');if(!n)return'';const pad=n.length%4?'='.repeat(4-n.length%4):'',bin=atob(n+pad),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
+  const uid4=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});
   function makeD(s){
     const o={i:s.id,n:s.name};
-    if(s.externalSubUrl)o.u=s.externalSubUrl;
-    else if(s.rawConfigs)o.rc=s.rawConfigs;
+    if(s.externalSubUrl)o.u=s.externalSubUrl;else if(s.rawConfigs)o.rc=s.rawConfigs;
     if(s.totalBytes)o.tb=s.totalBytes;if(s.usedBytes)o.ub=s.usedBytes;
     if(s.expireTimestamp)o.et=s.expireTimestamp;if(s.maxConfigs)o.mc=s.maxConfigs;
     return b64u(JSON.stringify(o));
@@ -460,6 +544,14 @@ export default{
   const baseUrl=()=>location.origin+location.pathname;
   const subUrl=id=>baseUrl()+'#/sub/'+encodeURIComponent(id);
   const panelOrigin=u=>{const r=String(u||'').trim();if(!r)return'';try{return new URL(/^https?:\/\//i.test(r)?r:'https://'+r).origin;}catch{return'';}};
+  function panelBaseUrl(u){
+    const r=String(u||'').trim();if(!r)return'';
+    try{
+      const url=new URL(/^https?:\/\//i.test(r)?r:'https://'+r);
+      let p=url.pathname.replace(/\/+(dashboard|panel|admin|login|users).*$/i,'').replace(/\/+$/,'');
+      return url.origin+p;
+    }catch{return'';}
+  }
   function toPanelUser(inp){
     const r=String(inp||'').trim();if(/^[a-zA-Z0-9._@-]{3,}$/.test(r))return r;
     const mp={'ا':'a','آ':'a','ب':'b','پ':'p','ت':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'gh','ک':'k','ك':'k','گ':'g','ل':'l','م':'m','ن':'n','و':'o','ه':'h','ی':'i','ي':'i','ئ':'y',' ':'_'};
@@ -579,41 +671,108 @@ export default{
     return up;
   }
 
-  async function pgReq(path,opts,retry){
-    const org=panelOrigin(S.pg.panelUrl);if(!org)throw new Error('آدرس پنل وارد نشده');
-    const url=org+path,o=Object.assign({method:'GET',headers:{}},opts||{});
-    if(S.pg.token&&!o.noAuth)o.headers=Object.assign({Authorization:'Bearer '+S.pg.token},o.headers);
-    let r=null;try{r=await fSig(url,5000,null,o);}catch{}
+  // ==================== MULTI-PANEL REQUEST ENGINE ====================
+  async function rawPanelFetch(fullUrl,opts){
+    const o=Object.assign({method:'GET',headers:{}},opts||{});
+    const proxy=S.data.settings.proxyUrl;
+    let r=null;
+    if(!o.forceProxy){try{r=await fSig(fullUrl,5000,null,o);}catch{}}
     if(!r){
-      if(isUrl(S.data.settings.proxyUrl)){try{r=await fSig(pUrl(S.data.settings.proxyUrl,url),7000,null,o);}catch{}}
-      if(!r)throw new Error('اتصال به پنل برقرار نشد (CORS یا تایم‌اوت). Worker پروکسی را در تنظیمات بگذارید.');
+      if(!isUrl(proxy))throw new Error('خطای CORS یا تایم‌اوت! کد Worker پروکسی را در تنظیمات پایین بگذارید.');
+      r=await fSig(pUrl(proxy,fullUrl),7500,null,o);
     }
-    if(r.status===401&&!o.noAuth&&!retry&&S.pg.username&&S.pg.password){
+    return r;
+  }
+  async function pgReq(path,opts,retry){
+    const base=S.pg.type==='pasarguard'?panelOrigin(S.pg.panelUrl):panelBaseUrl(S.pg.panelUrl);
+    if(!base)throw new Error('آدرس پنل وارد نشده');
+    const url=path.startsWith('http')?path:(base+path),o=Object.assign({method:'GET',headers:{}},opts||{});
+    if(S.pg.token&&!o.noAuth){
+      if(S.pg.type==='hiddify')o.headers=Object.assign({'Hiddify-API-Key':S.pg.token},o.headers);
+      else if(S.pg.type==='3xui'){o.headers=Object.assign({'X-Proxy-Cookie':S.pg.token},o.headers);o.forceProxy=true;}
+      else o.headers=Object.assign({Authorization:'Bearer '+S.pg.token,'X-API-Key':S.pg.token},o.headers);
+    }
+    const r=await rawPanelFetch(url,o);
+    if(r.status===401&&!o.noAuth&&!retry&&S.pg.type==='pasarguard'&&S.pg.username&&S.pg.password){
       try{
         const lr=await pgReq('/api/admin/token',{method:'POST',noAuth:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:S.pg.username,password:S.pg.password,grant_type:'password'}).toString()},true);
-        if(lr.access_token){S.pg.token=lr.access_token;saveJson(PGK,S.pg);return pgReq(path,opts,true);}
+        if(lr.access_token){S.pg.token=lr.access_token;savePanels();return pgReq(path,opts,true);}
       }catch{}
     }
     const txt=await r.text();let d={};try{d=txt?JSON.parse(txt):{};}catch{d={detail:txt};}
-    if(!r.ok){if(r.status===401){S.pg.token='';saveJson(PGK,S.pg);}const e=new Error(typeof d.detail==='string'?d.detail:(d.message||JSON.stringify(d.detail)||('HTTP '+r.status)));e.status=r.status;throw e;}
+    if(!r.ok){if(r.status===401){S.pg.token='';savePanels();}const e=new Error(typeof d.detail==='string'?d.detail:(d.message||d.msg||JSON.stringify(d.detail)||('HTTP '+r.status)));e.status=r.status;throw e;}
+    if(o.withHeaders)d._sc=r.headers.get('x-proxy-set-cookie')||r.headers.get('set-cookie')||'';
     return d;
   }
 
   async function pgLogin(){
-    if(!panelOrigin(S.pg.panelUrl)||!S.pg.username||!S.pg.password)return toast('لینک، نام کاربری و رمز پنل را وارد کنید',true);
+    const base=panelBaseUrl(S.pg.panelUrl);
+    if(!base&&!isUrl(S.pg.subBase))return toast('آدرس پنل را وارد کنید',true);
     S.busy.pgLog=true;S.pgErr='';render();
     try{
-      const res=await pgReq('/api/admin/token',{method:'POST',noAuth:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:S.pg.username,password:S.pg.password,grant_type:'password'}).toString()});
-      S.pg.token=res.access_token;saveJson(PGK,S.pg);toast('به پنل متصل شدید!');
+      if(S.pg.type==='pasarguard'){
+        if(!S.pg.username||!S.pg.password)throw new Error('نام کاربری و رمز پنل را وارد کنید');
+        const res=await pgReq('/api/admin/token',{method:'POST',noAuth:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:S.pg.username,password:S.pg.password,grant_type:'password'}).toString()});
+        S.pg.token=res.access_token;
+      }else if(S.pg.type==='3xui'){
+        if(!isUrl(S.data.settings.proxyUrl))throw new Error('برای ورود به 3X-UI از مرورگر، کد Worker پروکسی را در تنظیمات قرار دهید');
+        const res=await pgReq('/login',{method:'POST',noAuth:true,forceProxy:true,withHeaders:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({username:S.pg.username,password:S.pg.password})});
+        if(!res.success)throw new Error(res.msg||'نام کاربری یا رمز اشتباه');
+        S.pg.token=(res._sc||'').split(';')[0]||'ok';
+      }else if(S.pg.type==='hiddify'){
+        if(!S.pg.password)throw new Error('کلید API (Hiddify-API-Key) را در فیلد رمز وارد کنید');
+        S.pg.token=S.pg.password.trim();
+        await pgReq('/api/v2/admin/user/');
+      }else{
+        let tok=S.pg.password.trim();
+        for(const ep of ['/api/login','/login']){
+          try{const r=await pgReq(ep,{method:'POST',noAuth:true,withHeaders:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({username:S.pg.username,password:S.pg.password})});const t=r.token||r.access_token||(r.data&&r.data.token)||(r._sc||'').split(';')[0];if(t){tok=t;break;}}catch{}
+        }
+        S.pg.token=tok||'sub-mode';
+      }
+      savePanels();toast('به پنل متصل شدید!');
       await Promise.all([pgLoadGroups(),pgLoadUsers()]);
     }catch(e){S.pgErr=e.message;toast('خطای ورود: '+e.message,true);}
     finally{S.busy.pgLog=false;render();}
   }
-  async function pgLoadGroups(){try{const r=await pgReq('/api/groups?offset=0&limit=100'),l=Array.isArray(r)?r:(r.groups||r.items||[]);S.pg.groups=l.map(g=>({id:g.id,name:g.name||('گروه '+g.id)}));if(!S.newU.gids.length)S.newU.gids=S.pg.groups.map(g=>g.id);saveJson(PGK,S.pg);}catch{}}
-  async function pgLoadUsers(){S.busy.pgUsers=true;S.pgInit=true;render();try{const r=await pgReq('/api/users?offset=0&limit=100');S.pgUsers=Array.isArray(r)?r:(r.users||r.items||[]);}catch(e){S.pgErr=e.message;}finally{S.busy.pgUsers=false;render();}}
+
+  async function pgLoadGroups(){
+    try{
+      if(S.pg.type==='pasarguard'){
+        const r=await pgReq('/api/groups?offset=0&limit=100'),l=Array.isArray(r)?r:(r.groups||r.items||[]);
+        S.pg.groups=l.map(g=>({id:g.id,name:g.name||('گروه '+g.id)}));
+      }else if(S.pg.type==='3xui'){
+        const r=await pgReq('/panel/api/inbounds/list'),l=Array.isArray(r.obj)?r.obj:[];
+        S.pg.groups=l.map(ib=>({id:ib.id,name:(ib.remark||ib.protocol)+' :'+ib.port}));
+      }else S.pg.groups=[];
+      if(!S.newU.gids.length&&S.pg.groups.length)S.newU.gids=[S.pg.groups[0].id];
+      savePanels();
+    }catch{}
+  }
+
+  async function pgLoadUsers(){
+    S.busy.pgUsers=true;S.pgInit=true;render();
+    try{
+      if(S.pg.type==='pasarguard'){
+        const r=await pgReq('/api/users?offset=0&limit=100');S.pgUsers=Array.isArray(r)?r:(r.users||r.items||[]);
+      }else if(S.pg.type==='3xui'){
+        const r=await pgReq('/panel/api/inbounds/list'),ibs=Array.isArray(r.obj)?r.obj:[],out=[];
+        ibs.forEach(ib=>(ib.clientStats||[]).forEach(c=>out.push({username:c.email,used_traffic:(c.up||0)+(c.down||0),data_limit:c.total||0,expire:c.expiryTime||0,status:c.enable?'active':'disabled',subscription_url:(S.pg.subBase||panelOrigin(S.pg.panelUrl)+'/sub')+'/'+(c.subId||c.email)})));
+        S.pgUsers=out;
+      }else if(S.pg.type==='hiddify'){
+        const r=await pgReq('/api/v2/admin/user/'),l=Array.isArray(r)?r:(r.users||[]);
+        S.pgUsers=l.map(u=>({username:u.name||u.uuid,uuid:u.uuid,used_traffic:Math.round((Number(u.current_usage_GB)||0)*1073741824),data_limit:Math.round((Number(u.usage_limit_GB)||0)*1073741824),expire:u.package_days?Date.now()+u.package_days*86400000:0,status:u.is_active===false?'disabled':'active',subscription_url:(S.pg.subBase||panelOrigin(S.pg.panelUrl))+'/'+u.uuid+'/sub/'}));
+      }else{
+        let got=[];
+        for(const ep of ['/api/users','/users']){try{const r=await pgReq(ep);const l=Array.isArray(r)?r:(r.users||r.items||r.data||[]);if(l.length){got=l;break;}}catch{}}
+        S.pgUsers=got;
+      }
+    }catch(e){if(S.pg.type==='pasarguard'||S.pg.type==='3xui'||S.pg.type==='hiddify')S.pgErr=e.message;}
+    finally{S.busy.pgUsers=false;render();}
+  }
 
   function mapPgUser(u,dispId,maxLinks,dispName){
-    const org=panelOrigin(S.pg.panelUrl);let ext=String(u.subscription_url||'').trim();if(ext.startsWith('/'))ext=org+ext;
+    const org=panelOrigin(S.pg.panelUrl);let ext=String(u.subscription_url||u.sub_url||'').trim();if(ext.startsWith('/'))ext=org+ext;
     const id=cleanId(dispId||u.username)||'sub-'+Math.random().toString(36).slice(2,6),nm=String(dispName||dispId||u.username||'اشتراک').trim();
     const us=Number(u.used_traffic)||0,tot=Number(u.data_limit)||0,exp=parseExp(u.expire);
     let rawArr=Array.isArray(u.links)?u.links.filter(l=>PROTO_RE.test(l)):[];
@@ -628,7 +787,7 @@ export default{
   }
   async function fillPgConfigs(sub,pUser,maxLinks){
     if(sub.rawConfigs&&sub.rawConfigs.trim())return sub;
-    if(pUser&&S.pg.token){
+    if(pUser&&S.pg.token&&S.pg.type==='pasarguard'){
       try{const fu=await pgReq('/api/user/'+encodeURIComponent(pUser));if(fu&&Array.isArray(fu.links)&&fu.links.length){let l=fu.links.filter(x=>PROTO_RE.test(x));if(maxLinks>0)l=l.slice(0,maxLinks);sub.rawConfigs=S.data.settings.autoRenameConfigs?renameList(l.join('\n'),startNumFor(sub.id),sub.name,maxLinks||0):l.join('\n');return sub;}}catch{}
     }
     if(isUrl(sub.externalSubUrl)){
@@ -639,22 +798,42 @@ export default{
   }
 
   async function pgCreateRaw(pUser,gb,days,dispId,maxLinks,dispName){
-    const dl=gb>0?Math.round(gb*1073741824):0,expIso=days>0?new Date(Date.now()+days*86400000).toISOString():null;
-    let gids=S.newU.gids.length?S.newU.gids:(S.pg.groups.length?S.pg.groups.map(g=>g.id):[1]);
-    async function attempt(un,gArr){
-      try{return await pgReq('/api/user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:expIso,status:'active',group_ids:gArr,proxy_settings:{}})});}
-      catch(e){
-        if(/exist|already|duplicate/i.test(String(e.message)))throw Object.assign(e,{dup:true});
-        if(e.status===400||e.status===422){
-          await pgLoadGroups();const allG=S.pg.groups.map(x=>x.id);
-          if(allG.length&&JSON.stringify(gArr)!==JSON.stringify(allG))return pgReq('/api/user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?expIso:0,status:'active',group_ids:allG,proxy_settings:{}})});
-          if(e.status===422)return pgReq('/api/user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?Math.floor(Date.now()/1000)+Math.round(days*86400):0,status:'active',proxies:{vless:{}}})});
-        }
-        throw e;
+    const dl=gb>0?Math.round(gb*1073741824):0,dName=dispName||dispId,expTs=days>0?Math.floor((Date.now()+days*86400000)/1000):0;
+    let cr=null;
+    if(S.pg.type==='3xui'){
+      const ibId=Number(S.newU.gids[0]||(S.pg.groups[0]&&S.pg.groups[0].id)||1),id=uid4(),subId=Math.random().toString(36).slice(2,10);
+      const r=await pgReq('/panel/api/inbounds/addClient',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:ibId,settings:JSON.stringify({clients:[{id,email:pUser,totalGB:dl,expiryTime:days>0?Date.now()+days*86400000:0,enable:true,subId}]})})});
+      if(!r.success)throw new Error(r.msg||'3X-UI Add Error');
+      cr={username:pUser,data_limit:dl,used_traffic:0,expire:expTs,status:'active',subscription_url:(S.pg.subBase||panelOrigin(S.pg.panelUrl)+'/sub')+'/'+subId};
+    }else if(S.pg.type==='hiddify'){
+      const u=await pgReq('/api/v2/admin/user/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:dName,usage_limit_GB:gb>0?gb:10000,package_days:days>0?Math.ceil(days):10000,mode:'no_reset'})});
+      cr={username:u.uuid||pUser,data_limit:dl,used_traffic:0,expire:expTs,status:'active',subscription_url:(S.pg.subBase||panelOrigin(S.pg.panelUrl))+'/'+(u.uuid||'')+'/sub/'};
+    }else if(S.pg.type==='zeus'||S.pg.type==='spiderman'||S.pg.type==='custom'){
+      const id=uid4();let res=null;
+      for(const ep of ['/api/users','/api/user']){
+        try{res=await pgReq(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:pUser,name:dName,uuid:id,data_limit:dl,traffic:gb,days:days,expire:expTs})});break;}catch{}
       }
+      const ext=(res&&(res.subscription_url||res.sub_url||res.url))||(S.pg.subBase?S.pg.subBase.replace(/{uuid}/g,id).replace(/{user}/g,pUser):'');
+      if(!ext&&!(res&&res.links))throw new Error('لینک ساب/تمپلیت پنل زئوس/اسپایدرمن را در کادر «لینک ساب پایه» وارد کنید');
+      cr={username:pUser,data_limit:dl,used_traffic:0,expire:expTs,status:'active',subscription_url:ext,links:(res&&res.links)||[]};
+    }else{
+      const expIso=days>0?new Date(Date.now()+days*86400000).toISOString():null;
+      let gids=S.newU.gids.length?S.newU.gids:(S.pg.groups.length?S.pg.groups.map(g=>g.id):[1]);
+      async function attempt(un,gArr){
+        try{return await pgReq('/api/user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:expIso,status:'active',group_ids:gArr,proxy_settings:{}})});}
+        catch(e){
+          if(/exist|already|duplicate/i.test(String(e.message)))throw Object.assign(e,{dup:true});
+          if(e.status===400||e.status===422){
+            await pgLoadGroups();const allG=S.pg.groups.map(x=>x.id);
+            if(allG.length&&JSON.stringify(gArr)!==JSON.stringify(allG))return pgReq('/api/user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?expIso:0,status:'active',group_ids:allG,proxy_settings:{}})});
+            if(e.status===422)return pgReq('/api/user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,data_limit:dl,expire:days>0?Math.floor(Date.now()/1000)+Math.round(days*86400):0,status:'active',proxies:{vless:{}}})});
+          }
+          throw e;
+        }
+      }
+      try{cr=await attempt(pUser,gids);}catch(e){if(e.status===409||e.dup)cr=await attempt(pUser+'_'+Math.floor(100+Math.random()*900),gids);else throw e;}
     }
-    let cr;try{cr=await attempt(pUser,gids);}catch(e){if(e.status===409||e.dup)cr=await attempt(pUser+'_'+Math.floor(100+Math.random()*900),gids);else throw e;}
-    const sub=await fillPgConfigs(mapPgUser(cr,dispId,maxLinks||0,dispName),cr.username,maxLinks||0);
+    const sub=await fillPgConfigs(mapPgUser(cr,dispId,maxLinks||0,dName),cr.username,maxLinks||0);
     delete S.delIds[sub.id];
     const i=S.data.subscriptions.findIndex(s=>s.id===sub.id);if(i!==-1)S.data.subscriptions[i]=sub;else S.data.subscriptions.unshift(sub);
     return sub;
@@ -716,14 +895,42 @@ export default{
     }catch{}
   }
 
-  async function allowTestForUser(uid){
+  async function loadBotDbRemote(silent){
+    const wk=String((S.data.settings.botConfig&&S.data.settings.botConfig.botWorkerUrl)||'').trim();
+    const tok=String(S.data.settings.telegramBotToken||'').trim();
+    let loaded=false;
+    if(isUrl(wk)&&tok){
+      try{
+        const r=await fSig(wk.replace(/\/+$/,'')+'/?botdb=1&key='+encodeURIComponent(tok.slice(0,12)),4500);
+        if(r.ok){const j=await r.json();if(j.ok&&j.db){S.botDb=j.db;saveJson(BDBK,S.botDb);loaded=true;}}
+      }catch{}
+    }
+    if(!loaded&&S.gh.repo&&S.gh.token){
+      try{
+        const r=await fetch(`https://api.github.com/repos/${S.gh.repo}/contents/bot_db.json?ref=${encodeURIComponent(S.gh.branch||'main')}&t=${Date.now()}`,{headers:{Authorization:'Bearer '+S.gh.token}});
+        if(r.ok){const f=await r.json();S.botDbSha=f.sha;S.botDb=JSON.parse(b64d(f.content));saveJson(BDBK,S.botDb);loaded=true;}
+      }catch{}
+    }
+    if(loaded)render();else if(!silent)toast('دیتابیسی از ربات یا گیت‌هاب یافت نشد',true);
+    if(loaded&&!silent)toast('لیست کاربران و درخواست‌ها بروز شد!');
+  }
+
+  async function decideTest(uid,allow){
     uid=String(uid||'').trim();if(!uid)return toast('آیدی عددی کاربر را وارد کنید',true);
     const tu=S.botDb.users[uid]||(S.botDb.users[uid]={id:uid,name:'کاربر',balance:0,testUsed:0,testBonus:0,services:[]});
-    tu.testBonus=(Number(tu.testBonus)||0)+1;
+    tu.testPending=false;if(allow)tu.testBonus=(Number(tu.testBonus)||0)+1;
     const wk=String((S.data.settings.botConfig&&S.data.settings.botConfig.botWorkerUrl)||'').trim(),tok=String(S.data.settings.telegramBotToken||'').trim();
-    if(isUrl(wk)&&tok){try{const r=await fSig(wk.replace(/\/+$/,'')+'/?allow_test='+encodeURIComponent(uid)+'&key='+encodeURIComponent(tok.slice(0,12)),5000);if(r.ok){saveJson(BDBK,S.botDb);toast('اجازه تست مجدد صادر شد!');render();return;}}catch{}}
-    await Promise.all([saveBotDbGh(),tok?tgSafe({chat_id:uid,parse_mode:'HTML',text:'🎁 <b>اجازه تست مجدد فعال شد!</b>\n👇 روی دکمه <b>🔮 | سرویس تست</b> بزنید!'}).catch(()=>{}):Promise.resolve()]);
-    toast('اجازه ۱ تست دیگر برای '+uid+' ثبت شد!');render();
+    if(isUrl(wk)&&tok){
+      try{
+        const r=await fSig(wk.replace(/\/+$/,'')+'/?'+(allow?'allow_test':'deny_test')+'='+encodeURIComponent(uid)+'&key='+encodeURIComponent(tok.slice(0,12)),5000);
+        if(r.ok){saveJson(BDBK,S.botDb);toast(allow?'تایید شد و به کاربر پیام داده شد!':'درخواست رد شد!');render();return;}
+      }catch{}
+    }
+    await Promise.all([
+      saveBotDbGh(),
+      tok?tgSafe({chat_id:uid,parse_mode:'HTML',text:allow?'🎉 <b>درخواست تست مجدد شما تایید شد!</b>\n👇 روی دکمه <b>🔮 | سرویس تست</b> بزنید!':'❌ <b>درخواست تست مجدد شما توسط ادمین تایید نشد.</b>'}).catch(()=>{}):Promise.resolve()
+    ]);
+    toast(allow?('اجازه تست مجدد برای '+uid+' تایید شد!'):('درخواست '+uid+' رد شد!'));render();
   }
 
   async function tgCall(m,b){
@@ -764,13 +971,14 @@ export default{
       const usr=S.botDb.users[cid]||(S.botDb.users[cid]={id:cid,name:cq.from.first_name||'کاربر',username:cq.from.username||'',balance:0,testUsed:0,testBonus:0,services:[]});
       if(d==='open_buy'){await Promise.all([tgCall('answerCallbackQuery',{callback_query_id:cq.id}),doBuy(cid)]);return;}
       if(d==='req_test'){
-        await Promise.all([tgCall('answerCallbackQuery',{callback_query_id:cq.id,text:'ارسال شد!'}),tgCall('sendMessage',{chat_id:cid,text:'✅ درخواست تست مجدد ارسال شد.',reply_markup:kb}),adminId?tgSafe({chat_id:adminId,parse_mode:'HTML',text:'🙏 <b>درخواست تست مجدد</b>\n👤 '+hEsc(usr.name)+'\n🆔 <code>'+cid+'</code>',reply_markup:{inline_keyboard:[[{text:'🎁 اجازه ۱ تست دیگر',callback_data:'allow_test:'+cid,style:'success'}]]}}):Promise.resolve()]);
-        return;
+        usr.testPending=true;usr.testReqAt=Date.now();
+        await Promise.all([tgCall('answerCallbackQuery',{callback_query_id:cq.id,text:'ثبت شد!'}),tgCall('sendMessage',{chat_id:cid,text:'✅ درخواست تست مجدد ثبت شد؛ پس از تایید ادمین (در ربات یا پنل مدیریت) اطلاع داده می‌شود.',reply_markup:kb}),adminId?tgSafe({chat_id:adminId,parse_mode:'HTML',text:'🙏 <b>درخواست تست مجدد</b>\n👤 '+hEsc(usr.name)+(usr.username?' (@'+hEsc(usr.username)+')':'')+'\n🆔 <code>'+cid+'</code>',reply_markup:{inline_keyboard:[[{text:'✅ تایید (+۱ تست)',callback_data:'allow_test:'+cid,style:'success'},{text:'❌ رد درخواست',callback_data:'deny_test:'+cid,style:'danger'}]]}}):Promise.resolve()]);
+        saveBotDbGh();render();return;
       }
-      if(d.startsWith('allow_test:')&&cid===adminId){
-        const tid=d.split(':')[1],tu=S.botDb.users[tid]||(S.botDb.users[tid]={id:tid,name:'کاربر',balance:0,testUsed:0,testBonus:0,services:[]});
-        tu.testBonus=(Number(tu.testBonus)||0)+1;
-        await Promise.all([tgCall('answerCallbackQuery',{callback_query_id:cq.id,text:'انجام شد!'}),tgSafe({chat_id:tid,parse_mode:'HTML',text:'🎉 <b>اجازه ۱ تست دیگر فعال شد!</b>\n👇 روی <b>🔮 | سرویس تست</b> بزنید.'}),tgCall('sendMessage',{chat_id:adminId,text:'✅ انجام شد.'})]);
+      if((d.startsWith('allow_test:')||d.startsWith('deny_test:'))&&cid===adminId){
+        const allow=d.startsWith('allow_test:'),tid=d.split(':')[1],tu=S.botDb.users[tid]||(S.botDb.users[tid]={id:tid,name:'کاربر',balance:0,testUsed:0,testBonus:0,services:[]});
+        tu.testPending=false;if(allow)tu.testBonus=(Number(tu.testBonus)||0)+1;
+        await Promise.all([tgCall('answerCallbackQuery',{callback_query_id:cq.id,text:allow?'تایید شد!':'رد شد'}),tgSafe({chat_id:tid,parse_mode:'HTML',text:allow?'🎉 <b>درخواست تست مجدد شما تایید شد!</b>\n👇 روی <b>🔮 | سرویس تست</b> بزنید.':'❌ <b>درخواست تست مجدد شما توسط ادمین رد شد.</b>'}),tgCall('sendMessage',{chat_id:adminId,text:allow?'✅ تایید شد.':'❌ رد شد.'})]);
         saveBotDbGh();render();return;
       }
       if(d.startsWith('buy:')){
@@ -788,7 +996,7 @@ export default{
       }
       if(d.startsWith('svc:')){
         const sid=d.slice(4),f=S.data.subscriptions.find(s=>s.id===sid),sLink=f?siteSubUrl(f):subUrl(sid);
-        let liveTxt='';if(f&&f.panelUsername&&S.pg.token){try{const pu=await pgReq('/api/user/'+encodeURIComponent(f.panelUsername));liveTxt='\n📦 <b>مصرف:</b> <code>'+fmtB(pu.used_traffic)+' / '+(pu.data_limit>0?fmtB(pu.data_limit):'∞')+'</code>';}catch{}}
+        let liveTxt='';if(f&&f.panelUsername&&S.pg.token&&S.pg.type==='pasarguard'){try{const pu=await pgReq('/api/user/'+encodeURIComponent(f.panelUsername));liveTxt='\n📦 <b>مصرف:</b> <code>'+fmtB(pu.used_traffic)+' / '+(pu.data_limit>0?fmtB(pu.data_limit):'∞')+'</code>';}catch{}}
         await Promise.all([tgCall('answerCallbackQuery',{callback_query_id:cq.id}),tgSafe({chat_id:cid,parse_mode:'HTML',text:'📡 <b>سرویس:</b> <code>'+hEsc(f?f.name:sid)+'</code>'+(liveTxt||(f?'\n📦 <b>مصرف:</b> <code>'+hEsc(f.used)+' / '+hEsc(f.totalSize)+'</code>':''))+(f?'\n⏳ <b>انقضا:</b> '+hEsc(f.expireDate):'')+'\n\n🔗 <b>لینک ساب:</b>\n<code>'+hEsc(sLink)+'</code>'+(f&&f.rawConfigs?'\n\n<pre>'+hEsc(f.rawConfigs.slice(0,2400))+'</pre>':''),disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🌐 ورود به سایت (لینک ساب)',url:sLink,style:'primary'}]]}})]);
         return;
       }
@@ -805,17 +1013,17 @@ export default{
     const usr=S.botDb.users[cid]||(S.botDb.users[cid]={id:cid,name:m.from.first_name||'کاربر',username:m.from.username||'',balance:0,testUsed:0,testBonus:0,services:[],step:''});
     usr.name=m.from.first_name||usr.name;usr.username=m.from.username||usr.username;
     async function doTest(){
-      const tc=bc.testConfig||{enabled:true,gb:1,hours:24,maxPerUser:0};
+      const tc=bc.testConfig||{enabled:true,gb:1,hours:24,maxPerUser:1};
       if(tc.enabled===false)return tgCall('sendMessage',{chat_id:cid,text:'⚠️ سرویس تست غیرفعال است.',reply_markup:kb});
-      const baseMax=tc.maxPerUser!==undefined?Number(tc.maxPerUser):0;
+      const baseMax=tc.maxPerUser!==undefined?Number(tc.maxPerUser):1;
       if(baseMax>0&&Number(usr.testUsed||0)>=baseMax+(Number(usr.testBonus)||0)){
-        return tgSafe({chat_id:cid,parse_mode:'HTML',text:'⛔️ <b>سقف دریافت سرویس تست پر شده!</b>',reply_markup:{inline_keyboard:[[{text:'💎 خرید سرویس',callback_data:'open_buy',style:'success'},{text:'🙏 درخواست تست مجدد',callback_data:'req_test',style:'primary'}]]}});
+        return tgSafe({chat_id:cid,parse_mode:'HTML',text:'⛔️ <b>سقف دریافت سرویس تست پر شده!</b>\nدرخواست دهید تا ادمین تایید کند:',reply_markup:{inline_keyboard:[[{text:'💎 خرید سرویس',callback_data:'open_buy',style:'success'},{text:'🙏 درخواست تست مجدد',callback_data:'req_test',style:'primary'}]]}});
       }
-      if(!S.pg.token)return tgCall('sendMessage',{chat_id:cid,text:'⚠️ پنل پاسارگاد هنوز متصل نشده است.',reply_markup:kb});
+      if(!S.pg.token&&!isUrl(S.pg.subBase))return tgCall('sendMessage',{chat_id:cid,text:'⚠️ هنوز پنلی متصل نشده است.',reply_markup:kb});
       tgCall('sendChatAction',{chat_id:cid,action:'typing'}).catch(()=>{});
       const nextNum=(Number(usr.testUsed)||0)+1,shortId='t'+Date.now().toString(36).slice(-4),dispName='تست '+(usr.username||usr.name||cid.slice(-4))+' #'+nextNum;
       const sub=await pgCreateRaw('test_'+cid+'_'+Date.now().toString(36).slice(-3),Number(tc.gb)||1,(Number(tc.hours)||24)/24,shortId,1,dispName);
-      usr.testUsed=nextNum;usr.services.unshift({id:sub.id,name:sub.name,panelUsername:sub.panelUsername,plan:'تست'});
+      usr.testUsed=nextNum;usr.testPending=false;usr.services.unshift({id:sub.id,name:sub.name,panelUsername:sub.panelUsername,plan:'تست'});
       const sLink=siteSubUrl(sub),singleCfg=(sub.rawConfigs||'').split('\n')[0]||'';
       const outMsg=(tc.template||DEF_TEST_TPL).replace(/{gb}/g,hEsc(tc.gb||1)).replace(/{hours}/g,hEsc(tc.hours||24)).replace(/{sub_url}/g,hEsc(sLink)).replace(/{config}/g,hEsc(singleCfg));
       await tgSafe({chat_id:cid,parse_mode:'HTML',text:outMsg,disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:'🌐 ورود به سایت (لینک ساب)',url:sLink,style:'primary'},{text:'💎 خرید سرویس اصلی',callback_data:'open_buy',style:'success'}]]}});
@@ -867,8 +1075,8 @@ export default{
     const m=document.getElementById('modal');if(!m)return;
     if(S.modal==='proxy'||S.modal==='tgWorker'){
       const isTg=S.modal==='tgWorker',gids=S.newU.gids.length?S.newU.gids:(S.pg.groups.length?S.pg.groups.map(g=>g.id):[1]);
-      const code=isTg?buildBotWorker({botToken:S.data.settings.telegramBotToken,chatId:S.data.settings.telegramChatId,panelOrigin:panelOrigin(S.pg.panelUrl),panelUser:S.pg.username,panelPass:S.pg.password,ghRepo:S.gh.repo,ghBranch:S.gh.branch,ghToken:S.gh.token,siteUrl:baseUrl(),botConfig:S.data.settings.botConfig,prefix:S.data.settings.configNamePrefix,gids}):PROXY_WORKER;
-      m.innerHTML=`<div id="mbd" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 fade-up"><div class="cd rounded-3xl p-5 max-w-xl w-full space-y-3"><div class="flex justify-between items-center"><b class="text-sm text-cyan-300">${isTg?'کد ربات ۲۴ ساعته (لینک تست کوتاه + هوش مصنوعی)':'کد Worker پروکسی'}</b><button id="mcl" class="w-8 h-8 flex items-center justify-center bg-slate-800 rounded-xl text-sm">×</button></div>${isTg?'<div class="text-[11px] text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3 space-y-1"><p>۱. این کد را در Cloudflare Workers بسازید و Deploy بزنید.</p><p>۲. آدرس Worker را در «آدرس Worker ربات» بگذارید و دکمه <b>اتصال ۲۴ ساعته</b> را بزنید.</p></div>':''}<pre class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-[11px] font-mono text-cyan-200 overflow-x-auto max-h-60" dir="ltr">${esc(code)}</pre><button id="mcp" class="btn-g w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">کپی کد Worker</button></div></div>`;
+      const code=isTg?buildBotWorker({botToken:S.data.settings.telegramBotToken,chatId:S.data.settings.telegramChatId,panelType:S.pg.type,panelOrigin:panelOrigin(S.pg.panelUrl),panelBase:panelBaseUrl(S.pg.panelUrl),panelUser:S.pg.username,panelPass:S.pg.password,panelSub:S.pg.subBase,ghRepo:S.gh.repo,ghBranch:S.gh.branch,ghToken:S.gh.token,siteUrl:baseUrl(),botConfig:S.data.settings.botConfig,prefix:S.data.settings.configNamePrefix,gids}):PROXY_WORKER;
+      m.innerHTML=`<div id="mbd" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 fade-up"><div class="cd rounded-3xl p-5 max-w-xl w-full space-y-3"><div class="flex justify-between items-center"><b class="text-sm text-cyan-300">${isTg?'کد ربات ۲۴ ساعته (چند پنل + تایید تست + هوش مصنوعی)':'کد Worker پروکسی (پشتیبانی کوکی و همه پنل‌ها)'}</b><button id="mcl" class="w-8 h-8 flex items-center justify-center bg-slate-800 rounded-xl text-sm">×</button></div>${isTg?'<div class="text-[11px] text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3 space-y-1"><p>۱. این کد را در Cloudflare Workers بسازید و Deploy بزنید.</p><p>۲. آدرس Worker را در «آدرس Worker ربات» بگذارید و دکمه <b>اتصال ۲۴ ساعته</b> را بزنید.</p></div>':''}<pre class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-[11px] font-mono text-cyan-200 overflow-x-auto max-h-60" dir="ltr">${esc(code)}</pre><button id="mcp" class="btn-g w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold rounded-xl text-xs">کپی کد Worker</button></div></div>`;
       document.getElementById('mbd').onclick=e=>{if(e.target.id==='mbd'){S.modal='';renderModals();}};
       document.getElementById('mcl').onclick=()=>{S.modal='';renderModals();};
       document.getElementById('mcp').onclick=()=>copyTxt(code,'کد Worker');
@@ -1006,14 +1214,14 @@ export default{
     document.querySelectorAll('.cbtn').forEach(b=>b.onclick=()=>{const x=cfgs[b.dataset.c];copyTxt(x.uri,x.tag);});
   }
 
-  function accCard(key,icon,title,badge,borderCls,titleCls,bodyHtml){
+  function accCard(key,icon,title,badge,borderCls,titleCls,bodyHtml,badgeCls){
     const open=Boolean(S.sec[key]);
     return `<div class="cd ${borderCls} rounded-3xl overflow-hidden fade-up">
       <button type="button" data-acc="${key}" class="acc-btn acc-h w-full flex items-center justify-between gap-2 px-4 sm:px-5 py-4 text-right">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="text-base shrink-0">${icon}</span>
           <span class="text-xs sm:text-sm font-extrabold ${titleCls} truncate">${title}</span>
-          ${badge?`<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/90 text-slate-300 border border-slate-700/80 shrink-0">${badge}</span>`:''}
+          ${badge?`<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${badgeCls||'bg-slate-800/90 text-slate-300 border-slate-700/80'}">${badge}</span>`:''}
         </div>
         <span class="w-7 h-7 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-center text-[11px] text-slate-300 shrink-0 transition-transform duration-200 ${open?'rotate-180':''}">▼</span>
       </button>
@@ -1032,23 +1240,47 @@ export default{
     }
 
     const bc=S.data.settings.botConfig,l=L(),subs=S.data.subscriptions;
-    const tgTabs=[['connect','اتصال ۲۴ ساعته'],['buttons','کلیدهای ربات'],['texts','متن‌ها و هوش مصنوعی'],['plans','پکیج فروش'],['test','تست و متن جذاب'],['hourly','ارسال ساعتی'],['users','کاربران و تست']];
+    const allBotUsers=Object.values(S.botDb.users||{}),pendingUsers=allBotUsers.filter(u=>u.testPending);
+    const tgTabs=[['connect','اتصال ۲۴ ساعته'],['buttons','کلیدهای ربات'],['texts','متن‌ها و هوش مصنوعی'],['plans','پکیج فروش'],['test','تست و متن جذاب'],['hourly','ارسال ساعتی'],['users',pendingUsers.length?('کاربران و تست ('+pendingUsers.length+' 🔔)'):'کاربران و تست']];
     const whOk=Boolean(S.webhookInfo&&S.webhookInfo.url),pgOk=Boolean(S.pg.token),ghOk=Boolean(S.gh.repo&&S.gh.token);
     if(pgOk&&!S.pgInit&&!S.busy.pgUsers){S.pgInit=true;setTimeout(()=>{pgLoadGroups();pgLoadUsers();},50);}
+    if(!S.botDbInit){S.botDbInit=true;setTimeout(()=>loadBotDbRemote(true),120);}
 
     let tgBody='';
     if(S.botTab==='connect') tgBody=`<div class="p-2.5 rounded-xl border text-[11px] flex justify-between items-center flex-wrap gap-2 ${whOk?'bg-emerald-950/50 border-emerald-500/40 text-emerald-300':'bg-amber-950/40 border-amber-500/40 text-amber-200'}"><span>${whOk?('✅ ربات ۲۴ ساعته متصل است: '+esc(S.webhookInfo.url)):'⚠️ برای کارکرد فوری /start حتی وقتی مرورگر بسته است: Worker زیر را Deploy کنید و Webhook را بزنید.'}</span><button id="chkwh" class="px-2.5 py-1 bg-slate-900 text-cyan-300 rounded-lg font-bold shrink-0">بررسی وضعیت</button></div><div class="grid sm:grid-cols-2 gap-2.5"><input id="tgtok" type="password" value="${esc(S.data.settings.telegramBotToken)}" class="inp font-mono" dir="ltr" placeholder="Bot Token"/><input id="tgcid" value="${esc(S.data.settings.telegramChatId)}" class="inp font-mono" dir="ltr" placeholder="Admin Chat ID"/><input id="tgwk" value="${esc(bc.botWorkerUrl||'')}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="آدرس Cloudflare Worker ربات (https://...workers.dev)"/></div><label class="flex items-center gap-2 text-xs"><input id="tgas" type="checkbox" ${S.data.settings.telegramAutoSend?'checked':''}/> ارسال خودکار ساب جدید به تلگرام</label>${bc.botUsername?`<div class="text-xs text-emerald-300">ربات متصل: <a href="https://t.me/${esc(bc.botUsername)}" target="_blank" class="underline font-bold" dir="ltr">@${esc(bc.botUsername)}</a></div>`:''}<div class="flex flex-wrap gap-2"><button id="tgwbtn" class="px-4 py-2 bg-amber-500 text-slate-950 font-extrabold rounded-xl text-xs">۱. دریافت کد Worker ۲۴ ساعته</button><button id="tgwh" class="px-4 py-2 bg-sky-500 text-slate-950 font-extrabold rounded-xl text-xs">۲. اتصال ۲۴ ساعته (Set Webhook)</button><button id="tglive" class="px-3 py-2 ${S.liveBot.on?'bg-rose-600 text-white':'bg-emerald-600 text-white'} font-bold rounded-xl text-xs">${S.liveBot.on?'⏹ توقف تست زنده':'▶️ تست زنده در مرورگر'}</button><button id="tgmenu" class="px-3 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ارسال کلیدها به تلگرام</button></div>`;
     else if(S.botTab==='buttons') tgBody=`<div class="flex justify-between"><span class="text-slate-400">کلیدهای رنگی ربات:</span><button id="badd" class="px-3 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">+ افزودن کلید</button></div><div class="space-y-2">${bc.buttons.map((b,i)=>`<div class="bd rounded-xl p-2.5 space-y-2"><div class="grid sm:grid-cols-4 gap-2"><input data-bi="${i}" data-bf="text" value="${esc(b.text)}" class="bbin inp sm:col-span-2 !bg-slate-900"/><select data-bi="${i}" data-bf="style" class="bbsl inp !bg-slate-900"><option value="success" ${b.style==='success'?'selected':''}>سبز</option><option value="primary" ${b.style==='primary'?'selected':''}>آبی</option><option value="danger" ${b.style==='danger'?'selected':''}>قرمز</option><option value="default" ${b.style==='default'?'selected':''}>معمولی</option></select><select data-bi="${i}" data-bf="action" class="bbsl inp !bg-slate-900"><option value="buy" ${b.action==='buy'?'selected':''}>خرید</option><option value="test" ${b.action==='test'?'selected':''}>تست</option><option value="ai" ${b.action==='ai'?'selected':''}>هوش مصنوعی</option><option value="account" ${b.action==='account'?'selected':''}>حساب</option><option value="services" ${b.action==='services'?'selected':''}>سرویس‌ها</option><option value="deposit" ${b.action==='deposit'?'selected':''}>افزایش موجودی</option><option value="tutorial" ${b.action==='tutorial'?'selected':''}>آموزش</option><option value="support" ${b.action==='support'?'selected':''}>پشتیبانی</option><option value="custom" ${b.action==='custom'?'selected':''}>دلخواه</option></select></div><div class="flex justify-between items-center text-[11px]"><div class="flex gap-3"><span>ردیف: <input type="number" data-bi="${i}" data-bf="row" value="${b.row||1}" class="bbin w-11 bg-slate-900 border border-slate-700 rounded px-1 text-center"/></span><label><input type="checkbox" data-bi="${i}" class="bben" ${b.enabled!==false?'checked':''}/> فعال</label></div><button data-bd="${i}" class="bdel text-rose-400">حذف</button></div>${b.action==='custom'?`<input data-bi="${i}" data-bf="customReply" value="${esc(b.customReply||'')}" class="bbin inp w-full !bg-slate-900" placeholder="پاسخ دلخواه"/>`:''}</div>`).join('')}</div><div class="flex gap-2"><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره در گیت‌هاب</button><button id="brst" class="px-3 py-2 bg-slate-800 rounded-xl text-xs">بازگردانی پیش‌فرض</button></div>`;
     else if(S.botTab==='texts') tgBody=`<textarea id="btw" rows="2" class="inp w-full" placeholder="متن /start">${esc(bc.welcomeText||'')}</textarea><div class="bd !border-emerald-500/30 rounded-2xl p-3 space-y-2"><span class="text-emerald-300 font-bold block">🤖 تنظیمات دکمه هوش مصنوعی رایگان ({ai_url}):</span><input id="btaiu" value="${esc(bc.aiUrl||DEF_AI_URL)}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="لینک سایت هوش مصنوعی"/><textarea id="btait" rows="4" class="inp w-full">${esc(bc.aiText||DEF_AI_TPL)}</textarea></div><div class="grid sm:grid-cols-2 gap-2"><input id="btcn" value="${esc(bc.cardNumber||'')}" class="inp font-mono" dir="ltr" placeholder="شماره کارت"/><input id="btco" value="${esc(bc.cardOwner||'')}" class="inp" placeholder="نام صاحب کارت"/></div><input id="btsu_id" value="${esc(bc.supportUsername||'')}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="آیدی پشتیبانی ربات (مثلا @PV_B4G)"/><textarea id="btsu" rows="2" class="inp w-full" placeholder="متن پشتیبانی">${esc(bc.supportText||'')}</textarea><textarea id="bttu" rows="2" class="inp w-full" placeholder="متن آموزش اتصال">${esc(bc.tutorialText||'')}</textarea><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره متن‌ها</button>`;
     else if(S.botTab==='plans') tgBody=`<div class="flex justify-between"><span>پکیج‌های خرید ربات:</span><button id="padd" class="px-3 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">+ افزودن پکیج</button></div>${bc.plans.map((p,i)=>`<div class="grid grid-cols-5 gap-1.5 bd p-2 rounded-xl"><input data-pi="${i}" data-pf="title" value="${esc(p.title)}" class="bpin col-span-2 inp !bg-slate-900"/><input type="number" data-pi="${i}" data-pf="gb" value="${p.gb}" class="bpin inp !bg-slate-900" dir="ltr"/><input type="number" data-pi="${i}" data-pf="days" value="${p.days}" class="bpin inp !bg-slate-900" dir="ltr"/><div class="flex gap-1"><input type="number" data-pi="${i}" data-pf="price" value="${p.price}" class="bpin w-full inp !bg-slate-900 text-emerald-300" dir="ltr"/><button data-pd="${i}" class="bpdel px-2 bg-rose-950 text-rose-300 rounded-lg">×</button></div></div>`).join('')}<button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره پکیج‌ها</button>`;
-    else if(S.botTab==='test'){const dl=bc.botUsername?`https://t.me/${bc.botUsername}?start=test`:'',mx=bc.testConfig.maxPerUser!==undefined?Number(bc.testConfig.maxPerUser):0;tgBody=`<label class="flex gap-2"><input id="bten" type="checkbox" ${bc.testConfig.enabled!==false?'checked':''}/> سرویس تست فعال باشد (لینک ساب کوتاه + دکمه ورود به سایت + ۱ کانفیگ)</label><div class="grid grid-cols-3 gap-2"><div><span class="text-[10px] text-slate-400">حجم GB</span><input id="btgb" type="number" step="0.5" value="${bc.testConfig.gb}" class="inp w-full" dir="ltr"/></div><div><span class="text-[10px] text-slate-400">ساعت</span><input id="bthr" type="number" value="${bc.testConfig.hours}" class="inp w-full" dir="ltr"/></div><div><span class="text-[10px] text-emerald-400">تعداد مجاز (0=بی‌نهایت)</span><input id="btmx" type="number" min="0" value="${mx}" class="inp w-full !border-emerald-500/50" dir="ltr"/></div></div><div><span class="text-[10px] text-slate-400 block mb-1">قالب متن پیام تست ({gb} {hours} {sub_url} {config}):</span><textarea id="bttpl" rows="4" class="inp w-full">${esc(bc.testConfig.template||DEF_TEST_TPL)}</textarea></div>${dl?`<div class="bd p-2.5 rounded-xl flex justify-between items-center gap-2"><span class="font-mono text-[11px] text-cyan-300 truncate" dir="ltr">${esc(dl)}</span><button id="cpdl" class="px-2.5 py-1 bg-cyan-500 text-slate-950 font-bold rounded-lg text-[11px] shrink-0">کپی لینک تست</button></div>`:''}<button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره تنظیمات تست</button>`;}
+    else if(S.botTab==='test'){const dl=bc.botUsername?`https://t.me/${bc.botUsername}?start=test`:'',mx=bc.testConfig.maxPerUser!==undefined?Number(bc.testConfig.maxPerUser):1;tgBody=`<label class="flex gap-2"><input id="bten" type="checkbox" ${bc.testConfig.enabled!==false?'checked':''}/> سرویس تست فعال باشد (با تایید درخواست در پنل یا ربات)</label><div class="grid grid-cols-3 gap-2"><div><span class="text-[10px] text-slate-400">حجم GB</span><input id="btgb" type="number" step="0.5" value="${bc.testConfig.gb}" class="inp w-full" dir="ltr"/></div><div><span class="text-[10px] text-slate-400">ساعت</span><input id="bthr" type="number" value="${bc.testConfig.hours}" class="inp w-full" dir="ltr"/></div><div><span class="text-[10px] text-emerald-400">سقف تست (0=بی‌نهایت)</span><input id="btmx" type="number" min="0" value="${mx}" class="inp w-full !border-emerald-500/50" dir="ltr"/></div></div><div><span class="text-[10px] text-slate-400 block mb-1">قالب متن پیام تست ({gb} {hours} {sub_url} {config}):</span><textarea id="bttpl" rows="4" class="inp w-full">${esc(bc.testConfig.template||DEF_TEST_TPL)}</textarea></div>${dl?`<div class="bd p-2.5 rounded-xl flex justify-between items-center gap-2"><span class="font-mono text-[11px] text-cyan-300 truncate" dir="ltr">${esc(dl)}</span><button id="cpdl" class="px-2.5 py-1 bg-cyan-500 text-slate-950 font-bold rounded-lg text-[11px] shrink-0">کپی لینک تست</button></div>`:''}<button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره تنظیمات تست</button>`;}
     else if(S.botTab==='hourly'){const h=bc.hourlyPost;tgBody=`<label class="flex gap-2"><input id="hpen" type="checkbox" ${h.enabled?'checked':''}/> هر ۱ ساعت یک سرور فروش جدید یکی‌یکی بفرستد</label><div class="grid sm:grid-cols-4 gap-2"><input id="hpch" value="${esc(h.targetChatId||'')}" class="inp sm:col-span-2 font-mono" dir="ltr" placeholder="کانال یا Chat ID"/><input id="hpgb" type="number" value="${h.gb}" class="inp" dir="ltr" placeholder="GB"/><input id="hpdy" type="number" value="${h.days}" class="inp" dir="ltr" placeholder="روز"/></div><input id="hppr" type="number" value="${h.price}" class="inp w-48" dir="ltr" placeholder="قیمت تومان"/><textarea id="hptp" rows="3" class="inp w-full">${esc(h.template||'')}</textarea><div class="flex flex-wrap gap-2"><button id="bsave" class="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs">ذخیره</button><button id="hpnow" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl text-xs">ارسال یک سرور جدید الان</button></div>`;}
-    else if(S.botTab==='users'){const ua=Object.values(S.botDb.users||{});tgBody=`<div class="bd !border-emerald-500/30 rounded-xl p-3 space-y-2"><span class="text-emerald-300 font-bold block">🎁 اجازه تست مجدد با آیدی عددی کاربر:</span><div class="flex gap-2"><input id="manuid" value="${esc(S.manualAllowUid)}" class="inp flex-1 font-mono" dir="ltr" placeholder="آیدی عددی تلگرام"/><button id="manubtn" class="px-3.5 py-1.5 bg-emerald-500 text-slate-950 font-extrabold rounded-xl text-xs">اجازه (+۱)</button></div></div><div class="flex justify-between items-center"><span>کاربران ربات (${ua.length})</span><button id="blddb" class="px-3 py-1 bg-slate-800 rounded-lg text-xs text-cyan-300">بارگذاری از گیت‌هاب</button></div><div class="max-h-60 overflow-y-auto divide-y divide-slate-800 bd rounded-xl">${ua.length?ua.map(u=>{const bm=bc.testConfig.maxPerUser!==undefined?Number(bc.testConfig.maxPerUser):0,mx=bm>0?(bm+(Number(u.testBonus)||0)):'∞',us=Number(u.testUsed)||0;return`<div class="flex justify-between items-center p-2.5 gap-2 flex-wrap"><div><b>${esc(u.name)}</b> ${u.username?`<span class="text-cyan-400 font-mono text-[10px]">@${esc(u.username)}</span>`:''}<div class="text-[10px] text-slate-400 font-mono">ID: ${esc(u.id)} | تست: ${us}/${mx}</div></div><div class="flex gap-1.5 items-center flex-wrap"><button data-at="${esc(u.id)}" class="atbtn px-2.5 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-lg text-[11px] font-bold">🎁 تست (+۱)</button><input type="number" data-bu="${esc(u.id)}" value="${u.balance||0}" class="buin w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs" dir="ltr"/><button data-bs="${esc(u.id)}" class="busv px-2.5 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">ثبت پول</button></div></div>`;}).join(''):'<p class="p-3 text-slate-400 text-[11px]">کاربری ثبت نشده.</p>'}</div>`;}
+    else if(S.botTab==='users'){
+      tgBody=`${pendingUsers.length?`<div class="bg-amber-950/35 border border-amber-500/45 rounded-2xl p-3 space-y-2"><div class="flex justify-between items-center"><b class="text-amber-300">🔔 درخواست‌های تست در انتظار تایید شما (${pendingUsers.length})</b></div><div class="space-y-2">${pendingUsers.map(u=>`<div class="flex justify-between items-center bg-slate-950/85 border border-slate-800 rounded-xl p-2.5 gap-2 flex-wrap"><div><b class="text-white">${esc(u.name)}</b> ${u.username?`<span class="text-cyan-400 font-mono text-[10px]">@${esc(u.username)}</span>`:''}<div class="text-[10px] text-slate-400 font-mono">ID: ${esc(u.id)} | تست مصرف‌شده: ${Number(u.testUsed)||0}</div></div><div class="flex gap-1.5"><button data-at="${esc(u.id)}" class="atbtn px-3 py-1.5 bg-emerald-500 text-slate-950 font-extrabold rounded-xl text-[11px]">✅ تایید (+۱ تست)</button><button data-dt="${esc(u.id)}" class="dtbtn px-3 py-1.5 bg-rose-600 text-white font-bold rounded-xl text-[11px]">❌ رد</button></div></div>`).join('')}</div></div>`:''}
+      <div class="bd !border-emerald-500/30 rounded-xl p-3 space-y-2"><span class="text-emerald-300 font-bold block">🎁 تایید دستی تست مجدد با آیدی عددی کاربر:</span><div class="flex gap-2"><input id="manuid" value="${esc(S.manualAllowUid)}" class="inp flex-1 font-mono" dir="ltr" placeholder="آیدی عددی تلگرام"/><button id="manubtn" class="px-3.5 py-1.5 bg-emerald-500 text-slate-950 font-extrabold rounded-xl text-xs">تایید (+۱)</button></div></div>
+      <div class="flex justify-between items-center"><span>کل کاربران ربات (${allBotUsers.length})</span><button id="blddb" class="px-3 py-1 bg-slate-800 rounded-lg text-xs text-cyan-300">🔄 بروزرسانی از ربات / گیت‌هاب</button></div>
+      <div class="max-h-60 overflow-y-auto divide-y divide-slate-800 bd rounded-xl">${allBotUsers.length?allBotUsers.map(u=>{const bm=bc.testConfig.maxPerUser!==undefined?Number(bc.testConfig.maxPerUser):1,mx=bm>0?(bm+(Number(u.testBonus)||0)):'∞',us=Number(u.testUsed)||0;return`<div class="flex justify-between items-center p-2.5 gap-2 flex-wrap"><div><b>${esc(u.name)}</b> ${u.username?`<span class="text-cyan-400 font-mono text-[10px]">@${esc(u.username)}</span>`:''} ${u.testPending?'<span class="px-1.5 py-0.5 bg-amber-500/20 text-amber-300 rounded text-[9px] font-bold">در انتظار تایید</span>':''}<div class="text-[10px] text-slate-400 font-mono">ID: ${esc(u.id)} | تست: ${us}/${mx}</div></div><div class="flex gap-1.5 items-center flex-wrap"><button data-at="${esc(u.id)}" class="atbtn px-2.5 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-lg text-[11px] font-bold">🎁 تست (+۱)</button><input type="number" data-bu="${esc(u.id)}" value="${u.balance||0}" class="buin w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs" dir="ltr"/><button data-bs="${esc(u.id)}" class="busv px-2.5 py-1 bg-emerald-600 rounded-lg text-[11px] font-bold">ثبت پول</button></div></div>`;}).join(''):'<p class="p-3 text-slate-400 text-[11px]">کاربری ثبت نشده.</p>'}</div>`;
+    }
 
     const quickBody=`<div class="flex flex-col sm:flex-row gap-2"><input id="qurl" value="${esc(S.qUrl)}" class="inp flex-1 font-mono" dir="ltr" placeholder="https://panel.../sub/..."/><input id="qid" value="${esc(S.qId)}" class="inp sm:w-36" placeholder="نام ساب (مثلا حمید)"/><button id="qgo" class="btn-g px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold rounded-xl text-xs">${S.busy.quick?'در حال دریافت...':'گذاشتن روی ساب'}</button></div>`;
 
-    const panelBody=`<input id="pgu" value="${esc(S.pg.panelUrl)}" class="inp w-full font-mono" dir="ltr" placeholder="https://panel.../dashboard/#/users"/>
-      <div class="grid sm:grid-cols-3 gap-2"><input id="pgun" value="${esc(S.pg.username)}" class="inp" dir="ltr" placeholder="admin"/><input id="pgpw" type="password" value="${esc(S.pg.password)}" class="inp" dir="ltr" placeholder="password"/><div class="flex gap-1.5"><button id="pglog" class="flex-1 py-2 bg-emerald-600 text-white font-bold rounded-xl">${S.busy.pgLog?'...':(pgOk?'بروزرسانی ورود':'ورود به پنل')}</button>${pgOk?'<button id="pgout" class="px-3 bg-slate-800 rounded-xl">خروج</button>':''}</div></div>
+    const isNeedUser=S.pg.type==='pasarguard'||S.pg.type==='3xui'||S.pg.type==='zeus'||S.pg.type==='spiderman';
+    const isNeedSubBase=S.pg.type!=='pasarguard';
+    const panelBody=`
+      <div class="flex flex-wrap items-center gap-1.5 pb-1">
+        ${S.pgList.map(p=>`<button type="button" data-psel="${esc(p.id)}" class="psel px-3 py-1.5 rounded-xl text-[11px] font-bold border transition ${p.id===S.pg.id?'bg-emerald-500/20 text-emerald-300 border-emerald-500/50':'bd text-slate-400 hover:text-white'}">${esc(p.title||p.type)} ${p.token?'●':''}</button>`).join('')}
+        <button type="button" id="paddp" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 rounded-xl text-[11px] font-bold">+ پنل جدید</button>
+        ${S.pgList.length>1?'<button type="button" id="pdelp" class="px-2.5 py-1.5 bg-rose-950/70 text-rose-300 rounded-xl text-[11px]">حذف این پنل</button>':''}
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2">
+        <input id="pgtitle" value="${esc(S.pg.title||'')}" class="inp" placeholder="نام دلخواه پنل (مثلا سرور زئوس)"/>
+        <select id="pgtype" class="inp">${PANEL_TYPES.map(t=>`<option value="${t[0]}" ${S.pg.type===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select>
+      </div>
+      <input id="pgu" value="${esc(S.pg.panelUrl)}" class="inp w-full font-mono" dir="ltr" placeholder="${S.pg.type==='hiddify'?'https://panel.com/admin_path/':(S.pg.type==='3xui'?'https://ip:2053/path':'https://panel.../dashboard/#/users')}"/>
+      ${isNeedSubBase?`<input id="pgsub" value="${esc(S.pg.subBase||'')}" class="inp w-full font-mono text-cyan-200" dir="ltr" placeholder="${S.pg.type==='3xui'?'آدرس ساب (اختیاری: https://ip:2096/sub)':(S.pg.type==='hiddify'?'آدرس پایه ساب (اختیاری)':'لینک ساب / تمپلیت پنل زئوس یا اسپایدرمن (مثلا https://zeus.workers.dev/sub/{uuid})')}"/>`:''}
+      <div class="grid sm:grid-cols-3 gap-2">
+        ${isNeedUser?`<input id="pgun" value="${esc(S.pg.username)}" class="inp" dir="ltr" placeholder="${S.pg.type==='zeus'||S.pg.type==='spiderman'?'نام کاربری (اختیاری)':'admin'}"/>`:'<div></div>'}
+        <input id="pgpw" type="password" value="${esc(S.pg.password)}" class="inp" dir="ltr" placeholder="${S.pg.type==='hiddify'?'Hiddify-API-Key':(S.pg.type==='zeus'||S.pg.type==='spiderman'||S.pg.type==='custom'?'رمز یا توکن API':'password')}"/>
+        <div class="flex gap-1.5"><button id="pglog" class="flex-1 py-2 bg-emerald-600 text-white font-bold rounded-xl">${S.busy.pgLog?'...':(pgOk?'بروزرسانی اتصال':'اتصال به پنل')}</button>${pgOk?'<button id="pgout" class="px-3 bg-slate-800 rounded-xl">قطع</button>':''}</div>
+      </div>
       ${S.pgErr?`<div class="bg-rose-950/60 border border-rose-700 text-rose-200 p-2.5 rounded-xl flex justify-between items-center gap-2"><span>${esc(S.pgErr)}</span><button id="errwk" class="px-2.5 py-1 bg-cyan-500 text-slate-950 rounded-lg font-bold shrink-0">کد Worker</button></div>`:''}
       ${pgOk?`<div class="bg-emerald-950/20 border border-emerald-500/30 rounded-2xl p-3.5 space-y-2.5">
         <div class="flex flex-wrap gap-1.5">${[[30,30,'۳۰ گیگ / ۳۰ روز'],[50,30,'۵۰ گیگ / ۳۰ روز'],[100,30,'۱۰۰ گیگ / ۳۰ روز'],[0,30,'نامحدود / ۳۰ روز']].map(x=>`<button data-pgb="${x[0]}" data-pdy="${x[1]}" class="pgpre px-2.5 py-1 bg-slate-900 border border-emerald-500/30 rounded-lg text-[11px]">${x[2]}</button>`).join('')}</div>
@@ -1078,15 +1310,18 @@ export default{
       <div class="flex flex-wrap gap-2 items-center justify-between bg-slate-900 p-2.5 rounded-xl"><button data-cu="${esc(u)}" class="cubtn px-4 py-1.5 bg-cyan-500 text-slate-950 font-bold rounded-xl">کپی لینک ساب (${esc(s.id)})</button><div class="flex gap-2"><button data-tg="${esc(s.id)}" class="tgbtn px-3 py-1.5 bg-sky-600 text-white font-bold rounded-xl">ارسال تلگرام</button><a href="${esc(u)}" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white font-bold rounded-xl">مشاهده</a></div></div>
     </div>`;}).join(''):'<p class="text-center text-slate-400 py-3">هنوز اشتراکی اضافه نشده است.</p>'}`;
 
+    const tgBadge=pendingUsers.length?('🔔 '+pendingUsers.length+' درخواست تست'):'';
+    const tgBadgeCls=pendingUsers.length?'bg-rose-500/25 text-rose-300 border-rose-500/50 animate-pulse':'';
+
     document.getElementById('app').innerHTML=`<div class="min-h-screen p-3 md:p-6 pb-14"><div class="max-w-4xl mx-auto space-y-3.5">
       <div class="cd rounded-3xl p-5 flex flex-wrap justify-between items-center gap-3 fade-up">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/25">⚡</div>
-          <div><h1 class="text-lg sm:text-xl font-black">پنل مدیریت ساب و ربات</h1><p class="text-xs text-cyan-400">پاسارگاد، ربات ۲۴ ساعته، هوش مصنوعی و لینک تست کوتاه</p></div>
+          <div><h1 class="text-lg sm:text-xl font-black">پنل مدیریت ساب و ربات</h1><p class="text-xs text-cyan-400">چندپنله (پاسارگاد/زئوس/اسپایدرمن)، تایید تست، هوش مصنوعی</p></div>
         </div>
         <div class="flex flex-wrap gap-2 items-center">
           <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${whOk?'bg-emerald-500/15 text-emerald-300 border-emerald-500/35':(S.liveBot.on?'bg-cyan-500/15 text-cyan-300 border-cyan-500/35':'bg-slate-800/80 text-slate-400 border-slate-700')}">${whOk?'🟢 ۲۴ ساعته متصل':(S.liveBot.on?'🟢 تست زنده':'⚪ ربات آفلاین')}</span>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${pgOk?'bg-emerald-500/15 text-emerald-300 border-emerald-500/35':'bg-slate-800/80 text-slate-400 border-slate-700'}">${pgOk?'🛡️ پنل متصل':'🛡️ پنل قطع'}</span>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${pgOk?'bg-emerald-500/15 text-emerald-300 border-emerald-500/35':'bg-slate-800/80 text-slate-400 border-slate-700'}">${pgOk?'🛡️ '+esc(S.pg.title||'پنل متصل'):'🛡️ پنل قطع'}</span>
           <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${ghOk?'bg-cyan-500/15 text-cyan-300 border-cyan-500/35':'bg-slate-800/80 text-slate-400 border-slate-700'}">${ghOk?'☁️ گیت‌هاب':'☁️ لوکال'}</span>
           ${ah?'<button id="lkbtn" class="px-3 py-1.5 bg-amber-500/20 text-amber-300 rounded-xl text-xs font-bold">🔒 قفل</button>':''}
           ${subs[0]?`<a href="${esc(subUrl(subs[0].id))}" target="_blank" class="px-3.5 py-1.5 bg-slate-800 text-cyan-300 rounded-xl text-xs font-bold">👁️ مشاهده ساب</a>`:''}
@@ -1094,8 +1329,8 @@ export default{
       </div>
 
       ${accCard('quick','🚀','گذاشتن سریع لینک روی ساب','','!border-cyan-500/30','text-cyan-300',quickBody)}
-      ${accCard('panel','🛡️','اتصال به پنل پاسارگاد / مرزبان',pgOk?'متصل':'','!border-emerald-500/25','text-emerald-300',panelBody)}
-      ${accCard('tg','🤖','پنل مدیریت ربات تلگرام (هوش مصنوعی + لینک تست کوتاه)','','!border-sky-500/25','text-sky-300',`<div class="flex flex-wrap gap-1.5">${tgTabs.map(t=>`<button data-tt="${t[0]}" class="ttb px-3 py-1.5 rounded-xl text-[11px] font-bold ${S.botTab===t[0]?'bg-sky-500 text-slate-950':'bd'}">${t[1]}</button>`).join('')}</div>${tgBody}`)}
+      ${accCard('panel','🛡️','اتصال به پنل‌ها (پاسارگاد، زئوس، اسپایدرمن، 3X-UI، هیدیفای)',pgOk?esc(S.pg.title||'متصل'):'','!border-emerald-500/25','text-emerald-300',panelBody,pgOk?'bg-emerald-500/15 text-emerald-300 border-emerald-500/40':'')}
+      ${accCard('tg','🤖','پنل مدیریت ربات تلگرام (تایید تست، هوش مصنوعی، لینک کوتاه)',tgBadge,'!border-sky-500/25','text-sky-300',`<div class="flex flex-wrap gap-1.5">${tgTabs.map(t=>`<button data-tt="${t[0]}" class="ttb px-3 py-1.5 rounded-xl text-[11px] font-bold ${S.botTab===t[0]?'bg-sky-500 text-slate-950':'bd'}">${t[1]}</button>`).join('')}</div>${tgBody}`,tgBadgeCls)}
       ${accCard('sec','🔐','رمز عبور پنل مدیریت، لینک ورود (#/admin) و صفحه اول',ah?'قفل فعال':'','!border-amber-500/25','text-amber-300',secBody)}
       ${accCard('lbl','✏️','نام‌گذاری کانفیگ‌ها، سازنده/پشتیبانی/چنل و متن‌های ساب','','!border-violet-500/25','text-violet-300',lblBody)}
       ${accCard('adv','⚙️','تنظیمات گیت‌هاب (subs.json) و Worker پروکسی',ghOk?'متصل':'','!border-slate-700/80','text-slate-200',advBody)}
@@ -1133,11 +1368,17 @@ export default{
       location.hash='#/sub/'+encodeURIComponent(sub.id);
     });
 
-    on('pgu','oninput',e=>{S.pg.panelUrl=e.target.value.trim();saveJson(PGK,S.pg);});
-    on('pgun','oninput',e=>{S.pg.username=e.target.value.trim();saveJson(PGK,S.pg);});
-    on('pgpw','oninput',e=>{S.pg.password=e.target.value;saveJson(PGK,S.pg);});
+    document.querySelectorAll('.psel').forEach(b=>b.onclick=()=>{const f=S.pgList.find(x=>x.id===b.dataset.psel);if(f){S.pg=Object.assign(defPg(),f);S.pgUsers=[];S.pgErr='';S.pgInit=false;S.newU.gids=S.pg.groups.map(g=>g.id);savePanels();render();}});
+    on('paddp','onclick',()=>{const np=Object.assign(defPg(),{id:'p'+Date.now().toString(36),title:'پنل جدید',type:'zeus'});S.pgList.push(np);S.pg=np;S.pgUsers=[];S.pgErr='';S.pgInit=false;savePanels();render();});
+    on('pdelp','onclick',()=>{if(S.pgList.length<=1)return;S.pgList=S.pgList.filter(x=>x.id!==S.pg.id);S.pg=Object.assign(defPg(),S.pgList[0]);S.pgUsers=[];S.pgErr='';S.pgInit=false;savePanels();render();});
+    on('pgtitle','oninput',e=>{S.pg.title=e.target.value;savePanels();});
+    on('pgtype','onchange',e=>{S.pg.type=e.target.value;S.pg.token='';S.pg.groups=[];S.pgUsers=[];S.pgErr='';savePanels();render();});
+    on('pgu','oninput',e=>{S.pg.panelUrl=e.target.value.trim();savePanels();});
+    on('pgsub','oninput',e=>{S.pg.subBase=e.target.value.trim();savePanels();});
+    on('pgun','oninput',e=>{S.pg.username=e.target.value.trim();savePanels();});
+    on('pgpw','oninput',e=>{S.pg.password=e.target.value;savePanels();});
     on('pglog','onclick',pgLogin);
-    on('pgout','onclick',()=>{S.pg.token='';S.pgUsers=[];saveJson(PGK,S.pg);render();});
+    on('pgout','onclick',()=>{S.pg.token='';S.pgUsers=[];savePanels();render();});
     on('errwk','onclick',()=>{S.modal='proxy';renderModals();});
     document.querySelectorAll('.pgpre').forEach(b=>b.onclick=()=>{S.newU.gb=b.dataset.pgb;S.newU.days=b.dataset.pdy;if($('nug'))$('nug').value=S.newU.gb;if($('nud'))$('nud').value=S.newU.days;});
     on('nuu','oninput',e=>S.newU.u=e.target.value);on('nug','oninput',e=>S.newU.gb=e.target.value);on('nud','oninput',e=>S.newU.days=e.target.value);
@@ -1146,7 +1387,7 @@ export default{
     on('pgsrc','oninput',e=>{S.pgSearch=e.target.value;if($('pgulist')){$('pgulist').innerHTML=renderPgUsers();bindPgUsers();}});
     on('pgref','onclick',pgLoadUsers);bindPgUsers();
 
-    document.querySelectorAll('.ttb').forEach(b=>b.onclick=()=>{S.botTab=b.dataset.tt;render();});
+    document.querySelectorAll('.ttb').forEach(b=>b.onclick=()=>{S.botTab=b.dataset.tt;if(S.botTab==='users')loadBotDbRemote(true);render();});
     const bc=S.data.settings.botConfig;
     on('chkwh','onclick',checkWebhookStatus);
     on('tgtok','oninput',e=>{S.data.settings.telegramBotToken=e.target.value.trim();silentSave();});
@@ -1185,12 +1426,10 @@ export default{
     on('hpnow','onclick',async()=>{if(isUrl(bc.botWorkerUrl)){try{const r=await(await fSig(bc.botWorkerUrl.replace(/\/+$/,'')+'/?cron=1',9000)).json();toast(r.ok?'سرور #'+r.num+' ارسال شد!':(r.error||'خطا'),!r.ok);}catch(e){toast(e.message,true);}}else toast('ابتدا آدرس Worker ربات را وارد کنید',true);});
 
     on('manuid','oninput',e=>S.manualAllowUid=e.target.value);
-    on('manubtn','onclick',()=>{allowTestForUser(S.manualAllowUid);S.manualAllowUid='';});
-    on('blddb','onclick',async()=>{
-      if(!S.gh.repo||!S.gh.token)return toast('توکن گیت‌هاب را وارد کنید',true);
-      try{const r=await fetch(`https://api.github.com/repos/${S.gh.repo}/contents/bot_db.json?ref=${encodeURIComponent(S.gh.branch||'main')}&t=${Date.now()}`,{headers:{Authorization:'Bearer '+S.gh.token}});if(r.ok){const f=await r.json();S.botDbSha=f.sha;S.botDb=JSON.parse(b64d(f.content));saveJson(BDBK,S.botDb);render();toast('بارگذاری شد');}}catch(e){toast(e.message,true);}
-    });
-    document.querySelectorAll('.atbtn').forEach(b=>b.onclick=()=>allowTestForUser(b.dataset.at));
+    on('manubtn','onclick',()=>{decideTest(S.manualAllowUid,true);S.manualAllowUid='';});
+    on('blddb','onclick',()=>loadBotDbRemote(false));
+    document.querySelectorAll('.atbtn').forEach(b=>b.onclick=()=>decideTest(b.dataset.at,true));
+    document.querySelectorAll('.dtbtn').forEach(b=>b.onclick=()=>decideTest(b.dataset.dt,false));
     document.querySelectorAll('.busv').forEach(b=>b.onclick=async()=>{const uid=b.dataset.bs,inp=Array.from(document.querySelectorAll('.buin')).find(x=>x.dataset.bu===uid);if(inp&&S.botDb.users[uid]){S.botDb.users[uid].balance=Number(inp.value)||0;await saveBotDbGh();toast('موجودی ثبت شد');}});
     on('bsave','onclick',()=>saveLocal(true,'در گیت‌هاب ذخیره شد!',true));
 
